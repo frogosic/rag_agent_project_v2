@@ -84,6 +84,8 @@ rag_agent_project_v2/
 
     indexing/
       embedding_service.py
+
+    stores/
       qdrant_store.py
 
   scripts/
@@ -316,7 +318,7 @@ This is not full semantic reconciliation. If chunking or source text changes sig
 Canonical ingestion command:
 
 ```bash
-uv run python scripts/ingest.py
+uv run python -m scripts.ingest
 ```
 
 Output:
@@ -367,7 +369,7 @@ normalize_embeddings=True
 Run:
 
 ```bash
-uv run python scripts/embed_chunks.py
+uv run python -m scripts.embed_chunks
 ```
 
 Input:
@@ -399,7 +401,7 @@ Each embedded chunk includes:
 Qdrant store:
 
 ```text
-rag/indexing/qdrant_store.py
+rag/stores/qdrant_store.py
 ```
 
 Current collection:
@@ -419,7 +421,7 @@ distance: cosine
 Run:
 
 ```bash
-uv run python scripts/index_qdrant.py
+uv run python -m scripts.index_qdrant
 ```
 
 This reads:
@@ -453,13 +455,13 @@ Later, this can be split into:
 Basic dense retrieval script:
 
 ```bash
-uv run python scripts/query_qdrant.py "How do refresh tokens work?"
+uv run python -m scripts.query_qdrant "How do refresh tokens work?"
 ```
 
 With custom top-k:
 
 ```bash
-uv run python scripts/query_qdrant.py "Who is eligible for medical leave?" --top-k 3
+uv run python -m scripts.query_qdrant "Who is eligible for medical leave?" --top-k 3
 ```
 
 Current retrieval mode:
@@ -485,7 +487,7 @@ data/eval/retrieval_eval.yaml
 Run:
 
 ```bash
-uv run python scripts/eval_retrieval.py
+uv run python -m scripts.eval_retrieval
 ```
 
 Output:
@@ -708,13 +710,13 @@ retrieval_context
 Run:
 
 ```bash
-uv run python scripts/ask.py "How do refresh tokens work?"
+uv run python -m scripts.ask "How do refresh tokens work?"
 ```
 
 With filters:
 
 ```bash
-uv run python scripts/ask.py "Who is eligible for medical leave?" --domain hr --doc-role faq
+uv run python -m scripts.ask "Who is eligible for medical leave?" --domain hr --doc-role faq
 ```
 
 This writes a run file to:
@@ -817,22 +819,22 @@ From a clean local setup:
 docker compose up -d qdrant
 
 # 2. Validate config
-uv run python scripts/check_config.py
+uv run python -m scripts.check_config
 
 # 3. Ingest raw documents
-uv run python scripts/ingest.py
+uv run python -m scripts.ingest
 
 # 4. Embed chunks
-uv run python scripts/embed_chunks.py
+uv run python -m scripts.embed_chunks
 
 # 5. Index Qdrant
-uv run python scripts/index_qdrant.py
+uv run python -m scripts.index_qdrant
 
 # 6. Run retrieval eval
-uv run python scripts/eval_retrieval.py
+uv run python -m scripts.eval_retrieval
 
 # 7. Ask through CLI
-uv run python scripts/ask.py "How do refresh tokens work?"
+uv run python -m scripts.ask "How do refresh tokens work?"
 
 # 8. Start API
 uv run python -m uvicorn rag.api.app:app --reload
