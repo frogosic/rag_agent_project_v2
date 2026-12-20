@@ -133,34 +133,21 @@ The project is built around a few constraints:
 
 ## Environment setup
 
-Create and activate a virtual environment.
+This project uses [uv](https://docs.astral.sh/uv/) for Python packaging and installs. It requires Python 3.14.
 
-Example:
-
-```bash
-python -m venv venv
-source venv/bin/activate
-```
-
-Install dependencies.
-
-If using `pip`:
+Install uv if needed, then from the repository root:
 
 ```bash
-pip install \
-  pydantic \
-  pydantic-settings \
-  pyyaml \
-  markdown-it-py \
-  sentence-transformers \
-  qdrant-client \
-  fastapi \
-  uvicorn \
-  anthropic \
-  openai \
-  requests \
-  python-dotenv
+uv sync
 ```
+
+Run project commands through uv so they use the locked environment:
+
+```bash
+uv run python -c "import rag"
+```
+
+`uv sync` creates `.venv` and installs the pinned dependencies from `pyproject.toml` and `uv.lock`.
 
 ---
 
@@ -329,7 +316,7 @@ This is not full semantic reconciliation. If chunking or source text changes sig
 Canonical ingestion command:
 
 ```bash
-python scripts/ingest.py
+uv run python scripts/ingest.py
 ```
 
 Output:
@@ -380,7 +367,7 @@ normalize_embeddings=True
 Run:
 
 ```bash
-python scripts/embed_chunks.py
+uv run python scripts/embed_chunks.py
 ```
 
 Input:
@@ -432,7 +419,7 @@ distance: cosine
 Run:
 
 ```bash
-python scripts/index_qdrant.py
+uv run python scripts/index_qdrant.py
 ```
 
 This reads:
@@ -466,13 +453,13 @@ Later, this can be split into:
 Basic dense retrieval script:
 
 ```bash
-python scripts/query_qdrant.py "How do refresh tokens work?"
+uv run python scripts/query_qdrant.py "How do refresh tokens work?"
 ```
 
 With custom top-k:
 
 ```bash
-python scripts/query_qdrant.py "Who is eligible for medical leave?" --top-k 3
+uv run python scripts/query_qdrant.py "Who is eligible for medical leave?" --top-k 3
 ```
 
 Current retrieval mode:
@@ -498,7 +485,7 @@ data/eval/retrieval_eval.yaml
 Run:
 
 ```bash
-python scripts/eval_retrieval.py
+uv run python scripts/eval_retrieval.py
 ```
 
 Output:
@@ -721,13 +708,13 @@ retrieval_context
 Run:
 
 ```bash
-python scripts/ask.py "How do refresh tokens work?"
+uv run python scripts/ask.py "How do refresh tokens work?"
 ```
 
 With filters:
 
 ```bash
-python scripts/ask.py "Who is eligible for medical leave?" --domain hr --doc-role faq
+uv run python scripts/ask.py "Who is eligible for medical leave?" --domain hr --doc-role faq
 ```
 
 This writes a run file to:
@@ -755,10 +742,10 @@ rag/api/schemas.py
 Run:
 
 ```bash
-python -m uvicorn rag.api.app:app --reload
+uv run python -m uvicorn rag.api.app:app --reload
 ```
 
-Use `python -m uvicorn`, not bare `uvicorn`, to ensure the project virtual environment is used.
+Use `uv run python -m uvicorn`, not bare `uvicorn`, to ensure the project environment is used.
 
 Health check:
 
@@ -830,25 +817,25 @@ From a clean local setup:
 docker compose up -d qdrant
 
 # 2. Validate config
-python scripts/check_config.py
+uv run python scripts/check_config.py
 
 # 3. Ingest raw documents
-python scripts/ingest.py
+uv run python scripts/ingest.py
 
 # 4. Embed chunks
-python scripts/embed_chunks.py
+uv run python scripts/embed_chunks.py
 
 # 5. Index Qdrant
-python scripts/index_qdrant.py
+uv run python scripts/index_qdrant.py
 
 # 6. Run retrieval eval
-python scripts/eval_retrieval.py
+uv run python scripts/eval_retrieval.py
 
 # 7. Ask through CLI
-python scripts/ask.py "How do refresh tokens work?"
+uv run python scripts/ask.py "How do refresh tokens work?"
 
 # 8. Start API
-python -m uvicorn rag.api.app:app --reload
+uv run python -m uvicorn rag.api.app:app --reload
 ```
 
 ---

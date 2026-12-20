@@ -2,6 +2,8 @@
 .qdrant
 *.sqlite
 venv
+.venv
+REPORT_AND_ROADMAP.md
 /data/processed/
 /data/runs/ask_runs/
 /data/eval/results/
