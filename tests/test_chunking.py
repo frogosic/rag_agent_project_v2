@@ -37,6 +37,36 @@ def test_faq_ticket_and_runbook_carry_context(project_root: Path) -> None:
     ticket_chunks = [
         chunk for chunk in chunks if chunk.metadata.get("source") == "SUP-1108.txt"
     ]
+    ticket_header_chunks = [
+        chunk
+        for chunk in ticket_chunks
+        if chunk.metadata.get("section_heading") == "HEADER"
+    ]
+    ticket_body_chunks = [
+        chunk
+        for chunk in chunks
+        if chunk.metadata.get("source") == "SUP-1156.txt"
+        and "allkeys-lru" in chunk.text
+    ]
+    split_header_chunks = [
+        chunk
+        for chunk in chunks
+        if chunk.metadata.get("source") == "SUP-1156.txt"
+        and chunk.metadata.get("section_heading")
+        in {"STATUS", "DATE", "TICKET ID", "CATEGORY", "PRIORITY"}
+    ]
+    parental_eligibility_chunks = [
+        chunk
+        for chunk in chunks
+        if chunk.metadata.get("source") == "parental_leave_policy.txt"
+        and chunk.metadata.get("section_heading") == "2 ELIGIBILITY"
+    ]
+    parental_preamble_chunks = [
+        chunk
+        for chunk in chunks
+        if chunk.metadata.get("source") == "parental_leave_policy.txt"
+        and chunk.metadata.get("section_heading") is None
+    ]
     runbook_chunks = [
         chunk
         for chunk in chunks
@@ -47,6 +77,18 @@ def test_faq_ticket_and_runbook_carry_context(project_root: Path) -> None:
     assert all("MEDICAL LEAVE" in chunk.text for chunk in faq_tail)
     assert ticket_chunks
     assert all("SUP-1108" in chunk.text for chunk in ticket_chunks)
+    assert len(ticket_header_chunks) == 1
+    assert "STATUS: resolved" in ticket_header_chunks[0].text
+    assert ticket_body_chunks
+    assert split_header_chunks == []
+    assert parental_eligibility_chunks
+    assert all(
+        "PARENTAL LEAVE POLICY" in chunk.text
+        and "six months of continuous employment" in chunk.text
+        for chunk in parental_eligibility_chunks
+    )
+    assert parental_preamble_chunks
+    assert all("PARENTAL LEAVE POLICY" in chunk.text for chunk in parental_preamble_chunks)
     assert runbook_chunks
     assert all("auth troubleshooting runbook" in chunk.text.lower() for chunk in runbook_chunks)
 

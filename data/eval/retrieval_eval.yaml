@@ -94,10 +94,10 @@ cases:
     expected:
       evidence_any:
         - source: SUP-1108.txt
-          text_contains: 'SUP-1108'
+          text_contains: 'kid not found'
     checks:
       require_rank_lte: 1
-    notes: 'Exact support ticket identifier should retrieve the actual ticket, not only related runbook references.'
+    notes: 'Exact support ticket identifier should retrieve incident body evidence, not only a header or ID string.'
 
   - id: eval_008_exact_env_var_refresh_ttl
     query: 'AUTH_REFRESH_TOKEN_TTL'
@@ -170,3 +170,13 @@ cases:
     checks:
       require_rank_lte: 1
     notes: 'Exact endpoint lookup should retrieve the logout section, not another auth endpoint.'
+
+  - id: eval_014_parental_leave_eligibility
+    query: 'Who is eligible for parental leave?'
+    category: hr_policy
+    expected:
+      evidence_any:
+        - source: parental_leave_policy.txt
+          heading: 2 ELIGIBILITY
+          text_contains: 'six months of continuous employment'
+    notes: 'Development eligibility probe. Distinct from the held-out parental versus medical tenure comparison.'

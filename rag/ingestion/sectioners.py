@@ -74,6 +74,7 @@ class PolicySectioner:
 
         sections: list[Section] = []
         ordinal = 0
+        policy_title = raw.splitlines()[0].strip()
 
         preamble = raw[: matches[0].start()].strip()
         if preamble and config.sectioning.preserve_preamble:
@@ -115,7 +116,7 @@ class PolicySectioner:
                     ordinal=ordinal,
                     heading=heading,
                     level=level,
-                    text=f"{heading}\n\n{body}".strip(),
+                    text=f"{policy_title}\n\n{heading}\n\n{body}".strip(),
                 )
             )
             ordinal += 1
@@ -402,6 +403,7 @@ class TicketSectioner:
         r"INVESTIGATION|ROOT CAUSE|RESOLUTION|PREVENTION):\s*(.*)$",
         re.MULTILINE,
     )
+    _HEADER_FIELDS = {"TICKET ID", "DATE", "CATEGORY", "STATUS", "PRIORITY"}
 
     def section(self, document: Document, config: ContentTypeConfig) -> list[Section]:
         _ = config
@@ -416,7 +418,8 @@ class TicketSectioner:
             return PlaintextSectioner().section(document, config)
 
         ticket_id = document.metadata.get("source", document.title or "ticket")
-        sections: list[Section] = []
+        grouped_fields: list[tuple[str, str]] = []
+        header_parts: list[str] = []
 
         for index, match in enumerate(matches):
             heading = match.group(1)
@@ -425,6 +428,19 @@ class TicketSectioner:
                 matches[index + 1].start() if index + 1 < len(matches) else len(raw)
             )
             body = raw[body_start:body_end].strip()
+            if heading in self._HEADER_FIELDS:
+                header_parts.append(body)
+                continue
+            if header_parts:
+                grouped_fields.append(("HEADER", "\n".join(header_parts)))
+                header_parts = []
+            grouped_fields.append((heading, body))
+
+        if header_parts:
+            grouped_fields.append(("HEADER", "\n".join(header_parts)))
+
+        sections: list[Section] = []
+        for index, (heading, body) in enumerate(grouped_fields):
             text = f"{ticket_id}\n\n{body}".strip()
             sections.append(
                 Section(
