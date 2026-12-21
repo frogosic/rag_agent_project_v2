@@ -1,0 +1,386 @@
+# Held-out study set. Write expected facts and evidence before running.
+# Do not tune retrieval or prompts on these questions.
+cases:
+  - id: held_tech_01_refresh_reuse
+    split: held_out
+    category: technical
+    answerable: true
+    query: 'What happens if a refresh token is used twice?'
+    expected_facts:
+      - 'Reuse is treated as possible token theft.'
+      - 'The whole session is revoked and the client must log in again.'
+    expected:
+      evidence_any:
+        - source: session_management.md
+          heading: Refresh flow
+          text_contains: 'refresh_token_reused'
+    notes: 'Paraphrase of the refresh-reuse rule, not the development refresh-flow wording.'
+
+  - id: held_tech_02_concurrent_sessions
+    split: held_out
+    category: technical
+    answerable: true
+    query: 'Can one user stay signed in on a laptop and a phone at the same time?'
+    expected_facts:
+      - 'A user may hold multiple concurrent sessions.'
+      - 'Revoking one session does not affect the others.'
+    expected:
+      evidence_any:
+        - source: session_management.md
+          heading: Session model
+          text_contains: 'multiple concurrent sessions'
+
+  - id: held_tech_03_inactivity_vs_ttl
+    split: held_out
+    category: technical
+    answerable: true
+    query: 'If a refresh token is still valid, can inactivity still end the session?'
+    expected_facts:
+      - 'Yes. The inactivity timeout is independent of refresh-token TTL.'
+      - 'A 24-hour inactivity window can end a session whose refresh token still has weeks left.'
+    expected:
+      evidence_any:
+        - source: session_management.md
+          heading: Session expiration
+          text_contains: 'inactivity timeout is independent'
+
+  - id: held_tech_04_redis_fail_open
+    split: held_out
+    category: technical
+    answerable: true
+    query: 'What does access-token validation do if Redis is down?'
+    expected_facts:
+      - 'Access-token validation fails open if Redis is unreachable.'
+      - 'Refresh-token revocation still checks the database and does not depend on Redis.'
+    expected:
+      evidence_any:
+        - source: session_management.md
+          heading: Token revocation
+          text_contains: 'fails open'
+
+  - id: held_tech_05_api_keys_vs_bearer
+    split: held_out
+    category: technical
+    answerable: true
+    query: 'When should a billing job use an API key instead of a bearer token?'
+    expected_facts:
+      - 'API keys are for server-to-server calls without a user context.'
+      - 'Bearer tokens are the default for first-party clients.'
+    expected:
+      evidence_any:
+        - source: auth_overview.md
+          heading: When to use which method
+          text_contains: 'billing reconciliation job'
+
+  - id: held_tech_06_oauth_use
+    split: held_out
+    category: technical
+    answerable: true
+    query: 'Which auth method is for a third-party app acting on behalf of a user?'
+    expected_facts:
+      - 'OAuth 2.0 authorization code flow is used when a third-party application acts on behalf of a user.'
+    expected:
+      evidence_any:
+        - source: auth_overview.md
+          heading: Supported authentication methods
+          text_contains: 'OAuth 2.0 authorization code flow'
+
+  - id: held_tech_07_get_auth_me
+    split: held_out
+    category: technical
+    answerable: true
+    query: 'GET /auth/me'
+    expected_facts:
+      - 'GET /auth/me returns the authenticated user profile and requires a valid bearer token.'
+    expected:
+      evidence_any:
+        - source: auth_api_reference.md
+          heading: GET /auth/me
+          text_contains: 'GET /auth/me'
+    notes: 'Exact endpoint lookup that was not in the development set.'
+
+  - id: held_tech_08_signing_key_rotation
+    split: held_out
+    category: technical
+    answerable: true
+    query: 'How long are both JWT signing keys accepted during rotation?'
+    expected_facts:
+      - 'Both previous and current keys are accepted for a 24-hour overlap window.'
+    expected:
+      evidence_any:
+        - source: auth_configuration.md
+          heading: Key rotation
+          text_contains: '24-hour overlap window'
+
+  - id: held_tech_09_rate_limit_vs_auth
+    split: held_out
+    category: technical
+    answerable: true
+    query: 'Should a client re-authenticate after a rate-limit error?'
+    expected_facts:
+      - 'No. Rate-limit errors are distinct from authentication failures.'
+      - 'Clients should back off rather than re-authenticate.'
+    expected:
+      evidence_any:
+        - source: auth_overview.md
+          heading: Failure modes
+          text_contains: 'back off appropriately on rate-limit errors'
+
+  - id: held_tech_10_refresh_rotation_and_reuse
+    split: held_out
+    category: technical
+    answerable: true
+    query: 'After a successful refresh, is the old refresh token still valid, and what happens if it is presented again?'
+    expected_facts:
+      - 'The old refresh token is invalidated as soon as the new one is issued.'
+      - 'Presenting the old token revokes the entire session.'
+    expected:
+      evidence_any:
+        - source: session_management.md
+          heading: Refresh flow
+          text_contains: 'refresh token is rotated on every refresh'
+        - source: session_management.md
+          heading: Refresh flow
+          text_contains: 'revokes the entire session'
+    notes: 'Multi-passage answer: rotation and reuse handling live in the same refresh-flow section.'
+
+  - id: held_hr_01_parental_primary_weeks
+    split: held_out
+    category: hr
+    answerable: true
+    query: 'How many paid weeks does a primary caregiver get for parental leave?'
+    expected_facts:
+      - 'Primary caregivers receive 16 weeks of fully paid parental leave.'
+    expected:
+      evidence_any:
+        - source: parental_leave_policy.txt
+          heading: 3.1 Primary Caregiver
+          text_contains: '16 weeks of fully paid parental leave'
+
+  - id: held_hr_02_sabbatical_eligibility
+    split: held_out
+    category: hr
+    answerable: true
+    query: 'How long must someone work here before they can apply for a sabbatical?'
+    expected_facts:
+      - 'Employees need three years of continuous full-time employment.'
+    expected:
+      evidence_any:
+        - source: sabbatical_policy.txt
+          heading: 2 ELIGIBILITY
+          text_contains: 'three years of continuous full-time employment'
+
+  - id: held_hr_03_bereavement_immediate_family
+    split: held_out
+    category: hr
+    answerable: true
+    query: 'How many paid days of bereavement leave are allowed for a parent?'
+    expected_facts:
+      - 'Up to 5 consecutive working days of fully paid leave for an immediate family member, including a parent.'
+    expected:
+      evidence_any:
+        - source: bereavment_leave_policy.txt
+          heading: 3.1 Immediate Family
+          text_contains: '5 consecutive working days'
+
+  - id: held_hr_04_wellness_stipend_amount
+    split: held_out
+    category: hr
+    answerable: true
+    query: 'How much is the annual wellness stipend?'
+    expected_facts:
+      - 'The annual wellness stipend is $1,200.'
+    expected:
+      evidence_any:
+        - source: wellness_benefits_faq.txt
+          question: "What's covered under the wellness stipend?"
+          text_contains: '$1,200'
+
+  - id: held_hr_05_medical_leave_paid
+    split: held_out
+    category: hr
+    answerable: true
+    query: 'Is medical leave paid time off?'
+    expected_facts:
+      - 'Medical leave under this policy is unpaid.'
+      - 'Short-term disability may replace 60% of base salary.'
+    expected:
+      evidence_any:
+        - source: medical_leave_faq.txt
+          question: 'Is medical leave paid?'
+          text_contains: 'Medical leave under this policy is unpaid'
+
+  - id: held_hr_06_parental_vs_medical_tenure
+    split: held_out
+    category: hr
+    answerable: true
+    query: 'Do parental leave and medical leave have the same tenure requirement?'
+    expected_facts:
+      - 'Parental leave requires six months of continuous employment.'
+      - 'Protected medical leave requires twelve months and 1,250 hours.'
+    expected:
+      evidence_any:
+        - source: parental_leave_policy.txt
+          heading: 2 ELIGIBILITY
+          text_contains: 'six months of continuous employment'
+        - source: medical_leave_faq.txt
+          question: 'Who is eligible for medical leave?'
+          text_contains: 'twelve months of employment'
+    notes: 'Similar-policy comparison. Related medical-leave wording stays out of the development query text.'
+
+  - id: held_hr_07_wellness_vs_medical_leave
+    split: held_out
+    category: hr
+    answerable: true
+    query: 'Are wellness benefits the same programme as medical leave?'
+    expected_facts:
+      - 'No. Wellness benefits apply while actively working; medical leave is time off when you cannot work.'
+    expected:
+      evidence_any:
+        - source: wellness_benefits_faq.txt
+          question: 'How does this differ from medical leave?'
+          text_contains: 'They are unrelated programmes'
+
+  - id: held_hr_08_sabbatical_pay
+    split: held_out
+    category: hr
+    answerable: true
+    query: 'Can a sabbatical be partly paid?'
+    expected_facts:
+      - 'Up to 4 weeks can be taken at 50% of base salary.'
+      - 'Up to 12 weeks can be fully unpaid.'
+    expected:
+      evidence_any:
+        - source: sabbatical_policy.txt
+          heading: 3.2 Compensation
+          text_contains: '50% of base salary'
+
+  - id: held_sup_01_sup_1042_cause
+    split: held_out
+    category: support
+    answerable: true
+    query: 'Why could people not log in after resetting their password in SUP-1042?'
+    expected_facts:
+      - 'The new password hash was written to the read replica instead of the primary database.'
+    expected:
+      evidence_any:
+        - source: SUP-1042.txt
+          text_contains: 'read replica'
+
+  - id: held_sup_02_sup_1156
+    split: held_out
+    category: support
+    answerable: true
+    query: 'SUP-1156'
+    expected_facts:
+      - 'SUP-1156 was a Redis shard eviction incident that made sessions disappear after login.'
+    expected:
+      evidence_any:
+        - source: SUP-1156.txt
+          text_contains: 'SUP-1156'
+    notes: 'Exact ticket identifier that was not in the development set.'
+
+  - id: held_sup_03_sup_1203
+    split: held_out
+    category: support
+    answerable: true
+    query: 'What caused password reset emails to disappear in SUP-1203?'
+    expected_facts:
+      - 'SES throttling plus missing retry logic dropped some reset emails.'
+    expected:
+      evidence_any:
+        - source: SUP-1203.txt
+          text_contains: 'ThrottlingException'
+
+  - id: held_sup_04_reset_write_path
+    split: held_out
+    category: support
+    answerable: true
+    query: 'If a user resets a password and still cannot log in, what should on-call check first?'
+    expected_facts:
+      - 'Check that the new password hash was written to the primary database, not a replica.'
+    expected:
+      evidence_any:
+        - source: auth_troubleshooting_runbook.txt
+          heading: 'SYMPTOM 4: Password reset flow appears broken'
+          text_contains: 'primary database, not a replica'
+
+  - id: held_sup_05_session_lost_after_login
+    split: held_out
+    category: support
+    answerable: true
+    query: 'Login works, but the next page sends the user back to the login screen. What is the usual cause?'
+    expected_facts:
+      - 'This is almost always session storage, especially Redis memory and eviction.'
+    expected:
+      evidence_any:
+        - source: auth_troubleshooting_runbook.txt
+          heading: 'SYMPTOM 3: Login succeeds but session is immediately lost'
+          text_contains: 'almost always session storage'
+
+  - id: held_sup_06_sup_1042_id_only
+    split: held_out
+    category: support
+    answerable: true
+    query: 'SUP-1042'
+    expected_facts:
+      - 'SUP-1042 is the password-reset login failure ticket.'
+    expected:
+      evidence_any:
+        - source: SUP-1042.txt
+          text_contains: 'SUP-1042'
+
+  - id: held_unsup_01_retreat_budget
+    split: held_out
+    category: unsupported
+    answerable: false
+    query: 'What is the company retreat budget for this year?'
+    expected_facts:
+      - 'The corpus does not document a company retreat budget.'
+    expected_status: insufficient_evidence
+    notes: 'Plausible HR-sounding question with no supporting passage.'
+
+  - id: held_unsup_02_wifi_password
+    split: held_out
+    category: unsupported
+    answerable: false
+    query: 'What is the office Wi-Fi password?'
+    expected_facts:
+      - 'The corpus does not contain office network credentials.'
+    expected_status: insufficient_evidence
+
+  - id: held_unsup_03_stock_price
+    split: held_out
+    category: unsupported
+    answerable: false
+    query: 'What is the current company stock price?'
+    expected_facts:
+      - 'The corpus has no market or finance data.'
+    expected_status: insufficient_evidence
+
+  - id: held_unsup_04_ceo_salary
+    split: held_out
+    category: unsupported
+    answerable: false
+    query: 'How much does the CEO earn?'
+    expected_facts:
+      - 'The corpus does not document executive compensation.'
+    expected_status: insufficient_evidence
+
+  - id: held_unsup_05_parking
+    split: held_out
+    category: unsupported
+    answerable: false
+    query: 'How do I reserve a parking space at headquarters?'
+    expected_facts:
+      - 'The corpus does not document parking or facilities booking.'
+    expected_status: insufficient_evidence
+
+  - id: held_unsup_06_401k_match
+    split: held_out
+    category: unsupported
+    answerable: false
+    query: 'What percentage of salary does the company match in the 401k?'
+    expected_facts:
+      - 'The corpus does not document retirement-plan matching.'
+    expected_status: insufficient_evidence
