@@ -5,10 +5,10 @@ from typing import Any
 from rag.indexing.embedding_service import EmbeddingService
 from rag.retrieval.hybrid_retriever import HybridRetriever
 from rag.retrieval.modes import DEFAULT_RETRIEVAL_MODE
+from rag.retrieval.protocols import EmbeddingClient, LexicalStore, VectorStore
 from rag.retrieval.query_classifier import is_exact_lookup_query
-from rag.retrieval.reranker import CrossEncoderReranker
+from rag.retrieval.reranker import CrossEncoderReranker, Reranker
 from rag.retrieval.reranker_config import DEFAULT_RERANKER_MODEL_NAME
-from rag.retrieval.reranked_hybrid_retriever import RerankedHybridRetriever
 from rag.stores.qdrant_store import QdrantStore
 from rag.stores.sqlite_lexical_store import SQLiteLexicalStore
 
@@ -32,11 +32,11 @@ class Retriever:
 
     def __init__(
         self,
-        embedding_service: EmbeddingService | None = None,
-        qdrant_store: QdrantStore | None = None,
-        lexical_store: SQLiteLexicalStore | None = None,
+        embedding_service: EmbeddingClient | None = None,
+        qdrant_store: VectorStore | None = None,
+        lexical_store: LexicalStore | None = None,
         hybrid_retriever: HybridRetriever | None = None,
-        reranker: CrossEncoderReranker | None = None,
+        reranker: Reranker | None = None,
         collection_name: str = "rag_chunks",
         vector_name: str = "dense",
         qdrant_url: str = "http://localhost:6333",
@@ -52,13 +52,13 @@ class Retriever:
         self.qdrant_url = qdrant_url
 
     @property
-    def embedding_service(self) -> EmbeddingService:
+    def embedding_service(self) -> EmbeddingClient:
         if self._embedding_service is None:
             self._embedding_service = EmbeddingService()
         return self._embedding_service
 
     @property
-    def qdrant_store(self) -> QdrantStore:
+    def qdrant_store(self) -> VectorStore:
         if self._qdrant_store is None:
             self._qdrant_store = QdrantStore(
                 url=self.qdrant_url,
@@ -69,7 +69,7 @@ class Retriever:
         return self._qdrant_store
 
     @property
-    def lexical_store(self) -> SQLiteLexicalStore:
+    def lexical_store(self) -> LexicalStore:
         return self._lexical_store
 
     @property
@@ -135,7 +135,7 @@ class Retriever:
                 filters=request.filters,
                 candidate_limit=request.branch_depth,
             )
-            diagnostics = {
+            diagnostics: dict[str, Any] = {
                 "branch_depth": request.branch_depth,
                 "fused_depth": request.fused_depth,
                 "final_k": request.top_k,
@@ -166,7 +166,7 @@ class Retriever:
 
         raise ValueError(f"Unsupported retrieval mode: {request.mode}")
 
-    def _get_reranker(self) -> CrossEncoderReranker:
+    def _get_reranker(self) -> Reranker:
         if self._reranker is None:
             self._reranker = CrossEncoderReranker(
                 model_name=DEFAULT_RERANKER_MODEL_NAME,

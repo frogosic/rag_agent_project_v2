@@ -11,7 +11,12 @@ class FakeEmbedding:
 
 
 class FakeQdrant:
-    def search(self, query_vector, limit, filters):
+    def search(
+        self,
+        query_vector: list[float],
+        limit: int = 5,
+        filters: dict[str, Any] | None = None,
+    ) -> list[dict[str, Any]]:
         return [
             {
                 "score": 0.9,
@@ -27,7 +32,12 @@ class FakeQdrant:
 
 
 class FakeLexical:
-    def search(self, query, limit, filters):
+    def search(
+        self,
+        query: str,
+        limit: int = 5,
+        filters: dict[str, Any] | None = None,
+    ) -> list[dict[str, Any]]:
         return [
             {
                 "score": 1.2,
@@ -46,9 +56,17 @@ class FakeLexical:
 class RecordingReranker:
     def __init__(self) -> None:
         self.calls = 0
+        self.last_query: str | None = None
 
-    def rerank(self, *, query: str, candidates: list[dict[str, Any]], limit: int):
+    def rerank(
+        self,
+        *,
+        query: str,
+        candidates: list[dict[str, Any]],
+        limit: int,
+    ) -> list[dict[str, Any]]:
         self.calls += 1
+        self.last_query = query
         return candidates[:limit]
 
 
@@ -90,4 +108,5 @@ def test_rerank_bypass_does_not_call_reranker() -> None:
     assert diagnostics["rerank_applied"] is False
     assert diagnostics["rerank_bypass_reason"] == "exact_lookup_query"
     assert reranker.calls == 0
+    assert reranker.last_query is None
     assert hits

@@ -1,7 +1,6 @@
 import json
 import logging
 from collections import Counter
-from dataclasses import asdict
 from pathlib import Path
 
 from rag.config.content_types import load_content_types_config
@@ -22,7 +21,7 @@ def write_chunks_jsonl(chunks: list[Chunk], output_path: Path) -> None:
 
     with output_path.open("w", encoding="utf-8") as file:
         for chunk in chunks:
-            file.write(json.dumps(asdict(chunk), ensure_ascii=False) + "\n")
+            file.write(json.dumps(chunk.to_dict(), ensure_ascii=False) + "\n")
 
 
 def log_ingestion_summary(chunks: list[Chunk]) -> None:

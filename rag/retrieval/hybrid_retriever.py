@@ -4,8 +4,9 @@ from typing import Any
 
 from rag.indexing.build_manifest import assert_index_builds_match
 from rag.indexing.embedding_service import EmbeddingService
-from rag.stores.qdrant_store import QdrantStore
+from rag.retrieval.protocols import EmbeddingClient, LexicalStore, VectorStore
 from rag.retrieval.rrf import reciprocal_rank_fusion
+from rag.stores.qdrant_store import QdrantStore
 from rag.stores.sqlite_lexical_store import SQLiteLexicalStore
 
 logger = logging.getLogger(__name__)
@@ -16,9 +17,9 @@ class HybridRetriever:
 
     def __init__(
         self,
-        embedding_service: EmbeddingService | None = None,
-        qdrant_store: QdrantStore | None = None,
-        lexical_store: SQLiteLexicalStore | None = None,
+        embedding_service: EmbeddingClient | None = None,
+        qdrant_store: VectorStore | None = None,
+        lexical_store: LexicalStore | None = None,
         collection_name: str = "rag_chunks",
         vector_name: str = "dense",
         qdrant_url: str = "http://localhost:6333",
@@ -27,17 +28,17 @@ class HybridRetriever:
         dense_weight: float = 1.0,
         lexical_weight: float = 0.6,
     ) -> None:
-        self.embedding_service: EmbeddingService = (
+        self.embedding_service: EmbeddingClient = (
             embedding_service or EmbeddingService()
         )
-        self.qdrant_store: QdrantStore = qdrant_store or QdrantStore(
+        self.qdrant_store: VectorStore = qdrant_store or QdrantStore(
             url=qdrant_url,
             collection_name=collection_name,
             vector_name=vector_name,
             vector_size=self.embedding_service.dimension,
         )
 
-        self.lexical_store: SQLiteLexicalStore = lexical_store or SQLiteLexicalStore(
+        self.lexical_store: LexicalStore = lexical_store or SQLiteLexicalStore(
             db_path=lexical_db_path,
         )
 

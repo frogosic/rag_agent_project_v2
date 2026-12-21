@@ -1,6 +1,5 @@
 import json
 import logging
-from dataclasses import asdict
 from pathlib import Path
 
 from rag.config.content_types import load_content_types_config
@@ -34,7 +33,7 @@ def main() -> None:
 
     with output_path.open("w", encoding="utf-8") as file:
         for chunk in chunks:
-            file.write(json.dumps(asdict(chunk), ensure_ascii=False) + "\n")
+            file.write(json.dumps(chunk.to_dict(), ensure_ascii=False) + "\n")
 
     logger.info("Wrote %s chunks to %s", len(chunks), output_path)
 

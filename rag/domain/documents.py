@@ -50,3 +50,14 @@ class Chunk:
     ordinal: int
     text: str
     metadata: dict[str, Any] = field(default_factory=dict)
+
+    def to_dict(self) -> dict[str, Any]:
+        """Return a JSON-serializable chunk record."""
+        return {
+            "id": self.id,
+            "document_id": self.document_id,
+            "section_id": self.section_id,
+            "ordinal": self.ordinal,
+            "text": self.text,
+            "metadata": dict(self.metadata),
+        }
