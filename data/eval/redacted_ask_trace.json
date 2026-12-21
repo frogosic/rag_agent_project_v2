@@ -1,0 +1,50 @@
+{
+  "note": "Redacted example from the held-out answer run. Passage text, scores, and local absolute paths are omitted.",
+  "source_case": "held_hr_04_wellness_stipend_amount",
+  "query": "How much is the annual wellness stipend?",
+  "retrieval_mode": "dense",
+  "top_k": 5,
+  "answer_model": "claude-haiku-5-5",
+  "build_id": "fb4396b045be8006",
+  "status": "answered",
+  "answer": "The annual wellness stipend is $1,200 per eligible employee, reimbursable against qualifying expenses [1]. Unused amounts do not roll over; the stipend resets on January 1 each year [2].",
+  "citations": [
+    {
+      "passage": 1,
+      "source": "wellness_benefits_faq.txt",
+      "chunk_id": "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0002_what-s-covered-under-the-wellness-stipend_b048c799d22e_0000_b048c799d22e"
+    },
+    {
+      "passage": 2,
+      "source": "wellness_benefits_faq.txt",
+      "chunk_id": "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0005_does-the-stipend-roll-over-year-to-year_f02dce898624_0000_f02dce898624"
+    }
+  ],
+  "retrieved_chunks": [
+    {
+      "rank": 1,
+      "source": "wellness_benefits_faq.txt",
+      "chunk_id": "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0002_what-s-covered-under-the-wellness-stipend_b048c799d22e_0000_b048c799d22e"
+    },
+    {
+      "rank": 2,
+      "source": "wellness_benefits_faq.txt",
+      "chunk_id": "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0005_does-the-stipend-roll-over-year-to-year_f02dce898624_0000_f02dce898624"
+    },
+    {
+      "rank": 3,
+      "source": "wellness_benefits_faq.txt",
+      "chunk_id": "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0009_is-the-stipend-taxable_807cd4023527_0000_807cd4023527"
+    },
+    {
+      "rank": 4,
+      "source": "wellness_benefits_faq.txt",
+      "chunk_id": "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0003_what-is-not-covered_1fb979ae6c47_0000_1fb979ae6c47"
+    },
+    {
+      "rank": 5,
+      "source": "wellness_benefits_faq.txt",
+      "chunk_id": "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0007_are-mental-health-benefits-covered_84b7348a7085_0000_84b7348a7085"
+    }
+  ]
+}

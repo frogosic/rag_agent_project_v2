@@ -112,6 +112,9 @@ rag_agent_project_v2/
 
     eval/
       retrieval_eval.yaml
+      held_out.yaml
+      held_out_report.md
+      redacted_ask_trace.json
       results/
         retrieval_eval_dense.json
 
@@ -168,6 +171,76 @@ uv run python -m scripts.eval_all_modes
 ```
 
 GitHub Actions runs the same deterministic checks on pushes and pull requests. The model and Qdrant integration workflow is opt-in and starts only from `workflow_dispatch`.
+
+---
+
+## Quickstart
+
+This is a local demo. It needs Docker, uv, Python 3.14, and an Anthropic API key in a local `.env` file.
+
+```bash
+uv sync
+docker compose up -d qdrant
+```
+
+Create `.env`:
+
+```env
+LLM_PROVIDER=anthropic
+LLM_MODEL=claude-haiku-5-5
+ANTHROPIC_API_KEY=your_key_here
+```
+
+Build the indexes, then ask:
+
+```bash
+uv run python -m scripts.build
+uv run python -m scripts.ask "How much is the annual wellness stipend?"
+```
+
+The first build downloads the embedding model. Later builds reuse the local cache. CLI and API answers use dense retrieval by default.
+
+FastAPI docs, after the same build:
+
+```bash
+uv run python -m uvicorn rag.api.app:app --reload
+```
+
+Then open `http://127.0.0.1:8000/docs`.
+
+---
+
+## Demo
+
+Held-out results are in [data/eval/held_out_report.md](data/eval/held_out_report.md). Dense retrieval stayed the default. The study recorded 21/24 correct cited answers, 6/6 refusals, and three misses.
+
+These three examples come from that held-out answer run with Claude Haiku 5.5. Re-running them needs your own provider key.
+
+Cited policy answer:
+
+```bash
+uv run python -m scripts.ask "How much is the annual wellness stipend?"
+```
+
+Recorded answer: the annual wellness stipend is $1,200 per eligible employee, cited from `wellness_benefits_faq.txt`.
+
+Exact lookup:
+
+```bash
+uv run python -m scripts.ask "GET /auth/me"
+```
+
+Recorded answer: `GET /auth/me` returns the authenticated user's profile and requires a valid bearer token, cited from `auth_api_reference.md`.
+
+Justified refusal:
+
+```bash
+uv run python -m scripts.ask "What is the office Wi-Fi password?"
+```
+
+Recorded answer: the retrieved passages do not contain the office Wi-Fi password, so the model refused to invent one. The API still labels this `answered`, because abstention currently requires an exact canned sentence.
+
+A redacted trace of the stipend answer is in [data/eval/redacted_ask_trace.json](data/eval/redacted_ask_trace.json). It keeps the query, citations, and chunk IDs, and omits passage text.
 
 ---
 
