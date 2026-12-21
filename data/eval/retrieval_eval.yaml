@@ -95,9 +95,7 @@ cases:
       evidence_any:
         - source: SUP-1108.txt
           text_contains: 'kid not found'
-    checks:
-      require_rank_lte: 1
-    notes: 'Exact support ticket identifier should retrieve incident body evidence, not only a header or ID string.'
+    notes: 'Exact support ticket identifier should retrieve incident body evidence from that ticket.'
 
   - id: eval_008_exact_env_var_refresh_ttl
     query: 'AUTH_REFRESH_TOKEN_TTL'

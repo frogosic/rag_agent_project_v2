@@ -12,12 +12,18 @@ class FakeEmbedding:
 
 
 class FakeQdrant:
+    def __init__(self) -> None:
+        self.last_filters: dict[str, Any] | None = None
+        self.last_limit: int | None = None
+
     def search(
         self,
         query_vector: list[float],
         limit: int = 5,
         filters: dict[str, Any] | None = None,
     ) -> list[dict[str, Any]]:
+        self.last_filters = filters
+        self.last_limit = limit
         return [
             {
                 "score": 0.9,
@@ -35,12 +41,16 @@ class FakeQdrant:
 class FakeLexical:
     db_path = Path("fake-lexical.sqlite")
 
+    def __init__(self) -> None:
+        self.last_filters: dict[str, Any] | None = None
+
     def search(
         self,
         query: str,
         limit: int = 5,
         filters: dict[str, Any] | None = None,
     ) -> list[dict[str, Any]]:
+        self.last_filters = filters
         return [
             {
                 "score": 1.2,
@@ -113,3 +123,53 @@ def test_rerank_bypass_does_not_call_reranker() -> None:
     assert reranker.calls == 0
     assert reranker.last_query is None
     assert hits
+
+
+def test_exact_ticket_id_filters_to_that_ticket_source() -> None:
+    qdrant = FakeQdrant()
+    retriever = Retriever(
+        embedding_service=FakeEmbedding(),
+        qdrant_store=qdrant,
+        lexical_store=FakeLexical(),
+    )
+
+    retriever.retrieve(RetrieveRequest(query="SUP-1156", top_k=5, mode="dense"))
+
+    assert qdrant.last_filters == {"source": "SUP-1156.txt"}
+    assert qdrant.last_limit == 20
+
+
+def test_exact_ticket_id_does_not_override_explicit_source_filter() -> None:
+    qdrant = FakeQdrant()
+    retriever = Retriever(
+        embedding_service=FakeEmbedding(),
+        qdrant_store=qdrant,
+        lexical_store=FakeLexical(),
+    )
+
+    retriever.retrieve(
+        RetrieveRequest(
+            query="SUP-1156",
+            top_k=5,
+            mode="dense",
+            filters={"source": "SUP-1108.txt"},
+        )
+    )
+
+    assert qdrant.last_filters == {"source": "SUP-1108.txt"}
+
+
+def test_ordinary_query_does_not_add_ticket_source_filter() -> None:
+    qdrant = FakeQdrant()
+    retriever = Retriever(
+        embedding_service=FakeEmbedding(),
+        qdrant_store=qdrant,
+        lexical_store=FakeLexical(),
+    )
+
+    retriever.retrieve(
+        RetrieveRequest(query="How do refresh tokens work?", top_k=5, mode="dense")
+    )
+
+    assert qdrant.last_filters == {}
+    assert qdrant.last_limit == 5

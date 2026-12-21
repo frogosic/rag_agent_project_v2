@@ -6,7 +6,7 @@ from rag.indexing.embedding_service import EmbeddingService
 from rag.retrieval.hybrid_retriever import HybridRetriever
 from rag.retrieval.modes import DEFAULT_RETRIEVAL_MODE
 from rag.retrieval.protocols import EmbeddingClient, LexicalStore, VectorStore
-from rag.retrieval.query_classifier import is_exact_lookup_query
+from rag.retrieval.query_classifier import exact_ticket_source, is_exact_lookup_query
 from rag.retrieval.reranker import CrossEncoderReranker, Reranker
 from rag.retrieval.reranker_config import DEFAULT_RERANKER_MODEL_NAME
 from rag.stores.qdrant_store import QdrantStore
@@ -15,6 +15,7 @@ from rag.stores.sqlite_lexical_store import SQLiteLexicalStore
 
 DEFAULT_BRANCH_DEPTH = 15
 DEFAULT_FUSED_DEPTH = 15
+TICKET_LOOKUP_LIMIT = 20
 
 
 @dataclass(frozen=True)
@@ -86,60 +87,71 @@ class Retriever:
         self,
         request: RetrieveRequest,
     ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+        filters = dict(request.filters)
+        ticket_source = exact_ticket_source(request.query)
+        limit = request.top_k
+        branch_depth = request.branch_depth
+        fused_depth = request.fused_depth
+        if ticket_source and "source" not in filters:
+            filters["source"] = ticket_source
+            limit = max(request.top_k, TICKET_LOOKUP_LIMIT)
+            branch_depth = max(request.branch_depth, TICKET_LOOKUP_LIMIT)
+            fused_depth = max(request.fused_depth, TICKET_LOOKUP_LIMIT)
+
         if request.mode == "lexical":
             hits = self.lexical_store.search(
                 query=request.query,
-                limit=request.top_k,
-                filters=request.filters,
+                limit=limit,
+                filters=filters,
             )
             return hits, {
                 "rerank_applied": False,
-                "branch_depth": request.top_k,
-                "fused_depth": request.top_k,
-                "final_k": request.top_k,
+                "branch_depth": limit,
+                "fused_depth": limit,
+                "final_k": len(hits),
             }
 
         if request.mode == "dense":
             query_vector = self.embedding_service.embed_text(request.query)
             results = self.qdrant_store.search(
                 query_vector=query_vector,
-                limit=request.top_k,
-                filters=request.filters,
+                limit=limit,
+                filters=filters,
             )
             hits = [{**result, "retrieval_mode": "dense"} for result in results]
             return hits, {
                 "rerank_applied": False,
-                "branch_depth": request.top_k,
-                "fused_depth": request.top_k,
-                "final_k": request.top_k,
+                "branch_depth": limit,
+                "fused_depth": limit,
+                "final_k": len(hits),
             }
 
         if request.mode == "hybrid_rrf":
             hits = self.hybrid_retriever.search(
                 query=request.query,
-                limit=request.fused_depth,
-                filters=request.filters,
-                candidate_limit=request.branch_depth,
+                limit=fused_depth,
+                filters=filters,
+                candidate_limit=branch_depth,
             )
-            return hits[: request.top_k], {
+            return hits[:limit], {
                 "rerank_applied": False,
-                "branch_depth": request.branch_depth,
-                "fused_depth": request.fused_depth,
-                "final_k": request.top_k,
+                "branch_depth": branch_depth,
+                "fused_depth": fused_depth,
+                "final_k": min(limit, len(hits)),
             }
 
         if request.mode == "hybrid_rrf_rerank":
             fused_hits = self.hybrid_retriever.search(
                 query=request.query,
-                limit=request.fused_depth,
-                filters=request.filters,
-                candidate_limit=request.branch_depth,
+                limit=fused_depth,
+                filters=filters,
+                candidate_limit=branch_depth,
             )
             diagnostics: dict[str, Any] = {
-                "branch_depth": request.branch_depth,
-                "fused_depth": request.fused_depth,
-                "final_k": request.top_k,
-                "candidate_limit": request.fused_depth,
+                "branch_depth": branch_depth,
+                "fused_depth": fused_depth,
+                "final_k": limit,
+                "candidate_limit": fused_depth,
             }
 
             if is_exact_lookup_query(request.query):
@@ -149,12 +161,12 @@ class Retriever:
                         "rerank_bypass_reason": "exact_lookup_query",
                     }
                 )
-                return fused_hits[: request.top_k], diagnostics
+                return fused_hits[:limit], diagnostics
 
             reranked = self._get_reranker().rerank(
                 query=request.query,
                 candidates=fused_hits,
-                limit=request.top_k,
+                limit=limit,
             )
             diagnostics.update(
                 {

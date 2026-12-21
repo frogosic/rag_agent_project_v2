@@ -21,3 +21,11 @@ def is_exact_lookup_query(query: str) -> bool:
         or _ENDPOINT_PATTERN.fullmatch(stripped)
         or _ENV_VAR_PATTERN.fullmatch(stripped)
     )
+
+
+def exact_ticket_source(query: str) -> str | None:
+    """Return the ticket filename when the query is only a ticket ID."""
+    stripped = query.strip()
+    if not stripped or not _TICKET_PATTERN.fullmatch(stripped):
+        return None
+    return f"{stripped.upper()}.txt"
