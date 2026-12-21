@@ -43,11 +43,7 @@ jobs:
           exit 1
 
       - name: Build corpus indexes
-        run: |
-          uv run python -m scripts.ingest
-          uv run python -m scripts.embed_chunks
-          uv run python -m scripts.index_qdrant
-          uv run python -m scripts.index_lexical
+        run: uv run python -m scripts.build
 
       - name: Query dense and lexical indexes
         run: |

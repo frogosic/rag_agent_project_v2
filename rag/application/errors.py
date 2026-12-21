@@ -16,3 +16,11 @@ class EmptyRetrievalError(RAGServiceError):
 
 class InvalidFiltersError(RAGServiceError):
     """Raised when request filters are invalid or unsupported."""
+
+
+class InvalidQueryError(RAGServiceError):
+    """Raised when the query, top_k, or retrieval mode is invalid."""
+
+
+class InvalidCitationError(RAGServiceError):
+    """Raised when an answer cites a passage that was not retrieved."""

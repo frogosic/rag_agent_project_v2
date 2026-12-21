@@ -3,9 +3,11 @@ from functools import lru_cache
 from pathlib import Path
 
 from fastapi import FastAPI
+from fastapi.responses import JSONResponse
 from typing import Any
 
 from rag.api.schemas import AskRequest, AskResponse
+from rag.application.logging_policy import summarize_query
 from rag.application.rag_service import RAGService
 from rag.application.run_store import RunStore
 from rag.api.errors import register_exception_handlers
@@ -38,14 +40,16 @@ def health() -> dict[str, str]:
 
 
 @app.get("/ready")
-def ready() -> dict[str, Any]:
+def ready() -> JSONResponse:
     rag_service: RAGService = get_rag_service()
-    return rag_service.readiness_check()
+    payload = rag_service.readiness_check()
+    status_code = 200 if payload.get("ready") else 503
+    return JSONResponse(status_code=status_code, content=payload)
 
 
 @app.post("/ask", response_model=AskResponse)
 def ask(request: AskRequest) -> dict[str, Any]:
-    logger.info("Received ask request: %s", request.query)
+    logger.info("Received ask request: %s", summarize_query(request.query))
 
     rag_service: RAGService = get_rag_service()
     run_store: RunStore = get_run_store()

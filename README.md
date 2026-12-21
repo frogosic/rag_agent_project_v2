@@ -7,13 +7,14 @@ The current system supports:
 - config-driven ingestion
 - document reading
 - sectioning
-- chunking
+- tokenizer-aware chunking
 - dense embeddings
 - Qdrant indexing
-- dense retrieval
+- SQLite lexical indexing
+- dense, lexical, hybrid, and reranked retrieval
 - optional metadata filtering
 - retrieval evaluation
-- grounded answer generation
+- grounded answer generation with citations
 - FastAPI `/ask` endpoint
 - persisted run traces for CLI/API calls
 
@@ -31,7 +32,8 @@ raw documents
 → dense embeddings
 → embedded_chunks.jsonl
 → Qdrant collection
-→ dense retrieval
+→ SQLite lexical index
+→ dense / lexical / hybrid retrieval
 → LLM answer generation
 → persisted ask run JSON
 ```
@@ -848,13 +850,16 @@ uv run python -m scripts.embed_chunks
 # 5. Index Qdrant
 uv run python -m scripts.index_qdrant
 
-# 6. Run retrieval eval
+# 6. Or build everything in one command
+uv run python -m scripts.build
+
+# 7. Run retrieval eval
 uv run python -m scripts.eval_retrieval
 
-# 7. Ask through CLI
+# 8. Ask through CLI
 uv run python -m scripts.ask "How do refresh tokens work?"
 
-# 8. Start API
+# 9. Start API
 uv run python -m uvicorn rag.api.app:app --reload
 ```
 
@@ -862,33 +867,22 @@ uv run python -m uvicorn rag.api.app:app --reload
 
 ## Current retrieval mode
 
-The current retrieval mode is:
+The default retrieval mode is:
 
 ```text
-dense_with_optional_filters
+dense
 ```
 
-Meaning:
+Other modes are available to the CLI, API, and evaluator:
 
 ```text
-query text
-→ dense embedding
-→ Qdrant vector search
-→ optional metadata filters
-→ retrieved chunks
+dense
+lexical
+hybrid_rrf
+hybrid_rrf_rerank
 ```
 
-This is not hybrid retrieval.
-
-Hybrid retrieval would add lexical/sparse retrieval:
-
-```text
-dense vector search
-+ sparse/BM25-style search
-+ score fusion or reranking
-```
-
-That is intentionally postponed.
+Hybrid modes use the same indexed corpus snapshot and refuse to search if the Qdrant and SQLite build IDs do not match.
 
 ---
 

@@ -32,6 +32,8 @@ class FakeQdrant:
 
 
 class FakeLexical:
+    db_path = None
+
     def search(
         self,
         query: str,

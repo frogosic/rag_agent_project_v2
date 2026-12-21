@@ -7,7 +7,9 @@ from fastapi.responses import JSONResponse
 from rag.application.errors import (
     EmptyRetrievalError,
     GenerationError,
+    InvalidCitationError,
     InvalidFiltersError,
+    InvalidQueryError,
     RAGServiceError,
     RetrievalError,
 )
@@ -28,7 +30,22 @@ def register_exception_handlers(app: FastAPI) -> None:
             content={
                 "error": "request_validation_failed",
                 "message": "Request validation failed.",
-                "details": exc.errors(),
+                "details": _json_safe_errors(exc.errors()),
+            },
+        )
+
+    @app.exception_handler(InvalidQueryError)
+    async def invalid_query_handler(
+        request: Request,
+        exc: InvalidQueryError,
+    ) -> JSONResponse:
+        logger.warning("Invalid query for path=%s: %s", request.url.path, exc)
+
+        return JSONResponse(
+            status_code=422,
+            content={
+                "error": "invalid_query",
+                "message": str(exc),
             },
         )
 
@@ -79,6 +96,21 @@ def register_exception_handlers(app: FastAPI) -> None:
             },
         )
 
+    @app.exception_handler(InvalidCitationError)
+    async def invalid_citation_handler(
+        request: Request,
+        exc: InvalidCitationError,
+    ) -> JSONResponse:
+        logger.warning("Invalid citation for path=%s: %s", request.url.path, exc)
+
+        return JSONResponse(
+            status_code=502,
+            content={
+                "error": "invalid_citation",
+                "message": str(exc),
+            },
+        )
+
     @app.exception_handler(GenerationError)
     async def generation_error_handler(
         request: Request,
@@ -108,3 +140,17 @@ def register_exception_handlers(app: FastAPI) -> None:
                 "message": "The RAG service failed unexpectedly.",
             },
         )
+
+
+def _json_safe_errors(errors: list[dict]) -> list[dict]:
+    safe_errors: list[dict] = []
+    for error in errors:
+        item = dict(error)
+        ctx = item.get("ctx")
+        if isinstance(ctx, dict):
+            item["ctx"] = {
+                key: str(value) if isinstance(value, Exception) else value
+                for key, value in ctx.items()
+            }
+        safe_errors.append(item)
+    return safe_errors

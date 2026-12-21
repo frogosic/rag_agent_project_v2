@@ -3,13 +3,21 @@ import uuid
 from datetime import datetime, timezone
 from typing import Any
 
+from rag.application.ask_request import (
+    normalize_filters,
+    normalize_query,
+    normalize_retrieval_mode,
+    normalize_top_k,
+)
 from rag.application.errors import (
-    EmptyRetrievalError,
     GenerationError,
-    InvalidFiltersError,
+    InvalidCitationError,
     RetrievalError,
 )
-from rag.generation.answer_service import AnswerService
+from rag.application.logging_policy import summarize_query
+from rag.generation.answer_service import INSUFFICIENT_EVIDENCE_ANSWER, AnswerService
+from rag.generation.citations import validate_citations
+from rag.indexing.build_manifest import IndexMismatchError, assert_index_builds_match
 from rag.indexing.embedding_service import EmbeddingService
 from rag.stores.qdrant_store import QdrantStore
 from rag.retrieval.hybrid_retriever import HybridRetriever
@@ -21,14 +29,6 @@ logger = logging.getLogger(__name__)
 
 class RAGService:
     """Application-level service for retrieval-augmented answering."""
-
-    _ALLOWED_FILTER_KEYS = {
-        "domain",
-        "doc_role",
-        "content_type",
-        "source",
-        "source_path",
-    }
 
     def __init__(
         self,
@@ -90,12 +90,14 @@ class RAGService:
         retrieval_mode: RetrievalMode = DEFAULT_RETRIEVAL_MODE,
     ) -> dict[str, Any]:
         """Retrieve relevant chunks and generate a grounded answer."""
-        filters = filters or {}
-        self._validate_filters(filters)
+        query = normalize_query(query)
+        top_k = normalize_top_k(top_k)
+        filters = normalize_filters(filters)
+        retrieval_mode = normalize_retrieval_mode(retrieval_mode)  # type: ignore[assignment]
 
         run_id = self._make_run_id()
 
-        logger.info("Running RAG query: %s", query)
+        logger.info("Running RAG query: %s", summarize_query(query))
         logger.info("top_k: %s", top_k)
         logger.info("filters: %s", filters)
         logger.info("retrieval_mode: %s", retrieval_mode)
@@ -110,26 +112,50 @@ class RAGService:
         except Exception as exc:
             raise RetrievalError("Failed to retrieve chunks.") from exc
 
+        formatted_chunks = self._format_retrieved_chunks(retrieved_chunks)
+
         if not retrieved_chunks:
-            raise EmptyRetrievalError("Retrieval returned no chunks.")
+            return {
+                "run_id": run_id,
+                "status": "insufficient_evidence",
+                "query": query,
+                "filters": filters,
+                "top_k": top_k,
+                "retrieval_mode": retrieval_mode,
+                "retrieval_debug": retrieval_debug,
+                "answer": INSUFFICIENT_EVIDENCE_ANSWER,
+                "citations": [],
+                "retrieved_chunks": [],
+            }
 
         try:
             answer: str = self.answer_service.answer(
                 query=query,
                 retrieved_chunks=retrieved_chunks,
             )
+            citations = validate_citations(answer, retrieved_chunks)
+        except InvalidCitationError:
+            raise
         except Exception as exc:
             raise GenerationError("Failed to generate grounded answer.") from exc
 
+        status = (
+            "insufficient_evidence"
+            if answer.strip() == INSUFFICIENT_EVIDENCE_ANSWER
+            else "answered"
+        )
+
         return {
             "run_id": run_id,
+            "status": status,
             "query": query,
             "filters": filters,
             "top_k": top_k,
             "retrieval_mode": retrieval_mode,
             "retrieval_debug": retrieval_debug,
             "answer": answer,
-            "retrieved_chunks": self._format_retrieved_chunks(retrieved_chunks),
+            "citations": citations,
+            "retrieved_chunks": formatted_chunks,
         }
 
     def readiness_check(self) -> dict[str, Any]:
@@ -139,37 +165,51 @@ class RAGService:
         except Exception as exc:
             raise RetrievalError("Qdrant readiness check failed.") from exc
 
+        lexical_store = self.retriever.lexical_store
+        lexical_ready = lexical_store.db_path.exists()
+        lexical_build_id = lexical_store.read_build_id() if lexical_ready else None
+        qdrant_build_id = None
+        builds_match = False
+        mismatch_reason = None
+
+        try:
+            qdrant_build_id = self.qdrant_store.read_build_id()
+            assert_index_builds_match(
+                qdrant_build_id=qdrant_build_id,
+                lexical_build_id=lexical_build_id,
+                qdrant_chunk_ids=self.qdrant_store.list_indexed_chunk_ids(),
+                lexical_chunk_ids=lexical_store.list_indexed_chunk_ids(),
+            )
+            builds_match = True
+        except IndexMismatchError as exc:
+            mismatch_reason = str(exc)
+        except Exception as exc:
+            mismatch_reason = str(exc)
+
+        ready = bool(
+            qdrant_status["ready"]
+            and lexical_ready
+            and builds_match
+        )
+
         return {
-            "ready": qdrant_status["ready"],
+            "ready": ready,
             "dependencies": {
                 "qdrant": qdrant_status,
+                "lexical": {
+                    "path": str(lexical_store.db_path),
+                    "exists": lexical_ready,
+                    "build_id": lexical_build_id,
+                    "ready": lexical_ready and lexical_build_id is not None,
+                },
+                "builds": {
+                    "qdrant_build_id": qdrant_build_id,
+                    "lexical_build_id": lexical_build_id,
+                    "match": builds_match,
+                    "reason": mismatch_reason,
+                },
             },
         }
-
-    def _validate_filters(self, filters: dict[str, Any]) -> None:
-        """Validate user-supplied metadata filters before retrieval."""
-        invalid_keys: set[str] = set(filters) - self._ALLOWED_FILTER_KEYS
-
-        if invalid_keys:
-            allowed_keys: str = ", ".join(sorted(self._ALLOWED_FILTER_KEYS))
-            invalid_keys_text: str = ", ".join(sorted(invalid_keys))
-
-            raise InvalidFiltersError(
-                f"Unsupported filter field(s): {invalid_keys_text}. "
-                f"Allowed fields: {allowed_keys}."
-            )
-
-        invalid_value_keys: list[str] = [
-            key for key, value in filters.items() if not isinstance(value, str)
-        ]
-
-        if invalid_value_keys:
-            invalid_values_text: str = ", ".join(sorted(invalid_value_keys))
-
-            raise InvalidFiltersError(
-                f"Unsupported filter value type for field(s): {invalid_values_text}. "
-                "Only string filter values are currently supported."
-            )
 
     @staticmethod
     def _make_run_id() -> str:

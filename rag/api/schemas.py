@@ -1,13 +1,17 @@
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field, field_validator
 
 from rag.retrieval.modes import DEFAULT_RETRIEVAL_MODE, RetrievalMode
 
 
+AskStatus = Literal["answered", "insufficient_evidence"]
+
+
 class AskRequest(BaseModel):
     query: str = Field(
         min_length=1,
+        max_length=2000,
         description="User question to answer using retrieved context.",
     )
     top_k: int = Field(
@@ -26,6 +30,7 @@ class AskRequest(BaseModel):
     )
 
     @field_validator("query")
+    @classmethod
     def validate_query(cls, value: str) -> str:
         normalized = value.strip()
 
@@ -49,12 +54,21 @@ class RetrievedChunkResponse(BaseModel):
     text: str | None = None
 
 
+class CitationResponse(BaseModel):
+    passage: int
+    chunk_id: str | None = None
+    source: str | None = None
+    source_path: str | None = None
+
+
 class AskResponse(BaseModel):
     run_id: str
+    status: AskStatus
     query: str
     filters: dict[str, Any]
     top_k: int
     retrieval_mode: RetrievalMode
     retrieval_debug: dict[str, Any] = Field(default_factory=dict)
     answer: str
+    citations: list[CitationResponse] = Field(default_factory=list)
     retrieved_chunks: list[RetrievedChunkResponse]

@@ -1,3 +1,4 @@
+from pathlib import Path
 from typing import Any, Protocol
 
 
@@ -22,6 +23,9 @@ class VectorStore(Protocol):
 
 
 class LexicalStore(Protocol):
+    @property
+    def db_path(self) -> Path: ...
+
     def search(
         self,
         query: str,
