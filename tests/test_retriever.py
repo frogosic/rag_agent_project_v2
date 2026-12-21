@@ -1,3 +1,4 @@
+from pathlib import Path
 from typing import Any
 
 from rag.retrieval.retriever import RetrieveRequest, Retriever
@@ -32,7 +33,7 @@ class FakeQdrant:
 
 
 class FakeLexical:
-    db_path = None
+    db_path = Path("fake-lexical.sqlite")
 
     def search(
         self,

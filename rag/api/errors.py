@@ -1,4 +1,6 @@
 import logging
+from collections.abc import Mapping, Sequence
+from typing import Any
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
@@ -142,8 +144,8 @@ def register_exception_handlers(app: FastAPI) -> None:
         )
 
 
-def _json_safe_errors(errors: list[dict]) -> list[dict]:
-    safe_errors: list[dict] = []
+def _json_safe_errors(errors: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
+    safe_errors: list[dict[str, Any]] = []
     for error in errors:
         item = dict(error)
         ctx = item.get("ctx")
