@@ -14,9 +14,7 @@ from rag.indexing.embedding_service import EmbeddingService
 from rag.stores.qdrant_store import QdrantStore
 from rag.retrieval.hybrid_retriever import HybridRetriever
 from rag.retrieval.modes import DEFAULT_RETRIEVAL_MODE, RetrievalMode
-from rag.retrieval.reranked_hybrid_retriever import RerankedHybridRetriever
-from rag.retrieval.reranker import CrossEncoderReranker
-from rag.retrieval.reranker_config import DEFAULT_RERANKER_MODEL_NAME
+from rag.retrieval.retriever import RetrieveRequest, Retriever
 
 logger = logging.getLogger(__name__)
 
@@ -61,6 +59,11 @@ class RAGService:
             embedding_service=self.embedding_service,
             qdrant_store=self.qdrant_store,
         )
+        self.retriever = Retriever(
+            embedding_service=self.embedding_service,
+            qdrant_store=self.qdrant_store,
+            hybrid_retriever=self.hybrid_retriever,
+        )
 
     def _retrieve(
         self,
@@ -70,49 +73,14 @@ class RAGService:
         retrieval_mode: RetrievalMode,
     ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
         """Retrieve chunks using the selected retrieval mode."""
-        if retrieval_mode == "dense":
-            query_vector: list[float] = self.embedding_service.embed_text(query)
-
-            results = self.qdrant_store.search(
-                query_vector=query_vector,
-                limit=top_k,
-                filters=filters,
-            )
-
-            return [
-                {
-                    **result,
-                    "retrieval_mode": "dense",
-                }
-                for result in results
-            ], {"rerank_applied": False}
-
-        if retrieval_mode == "hybrid_rrf":
-            return self.hybrid_retriever.search(
+        return self.retriever.retrieve(
+            RetrieveRequest(
                 query=query,
-                limit=top_k,
+                top_k=top_k,
                 filters=filters,
-            ), {"rerank_applied": False}
-
-        if retrieval_mode == "hybrid_rrf_rerank":
-            reranker = CrossEncoderReranker(
-                model_name=DEFAULT_RERANKER_MODEL_NAME,
+                mode=retrieval_mode,
             )
-
-            reranked_retriever = RerankedHybridRetriever(
-                hybrid_retriever=self.hybrid_retriever,
-                reranker=reranker,
-            )
-
-            results, retrieval_debug = reranked_retriever.search(
-                query=query,
-                limit=top_k,
-                filters=filters,
-            )
-
-            return results, retrieval_debug
-
-        raise ValueError(f"Unsupported retrieval mode: {retrieval_mode}")
+        )
 
     def answer(
         self,

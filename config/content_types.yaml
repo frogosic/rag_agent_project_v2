@@ -13,7 +13,7 @@ content_types:
       preserve_code_blocks: true
 
     chunking:
-      max_tokens: 400
+      max_tokens: 240
       overlap: 0
 
     metadata:
@@ -35,8 +35,8 @@ content_types:
       preserve_preamble: true
 
     chunking:
-      max_tokens: 300
-      overlap: 50
+      max_tokens: 240
+      overlap: 32
 
     metadata:
       domain: hr
@@ -49,11 +49,11 @@ content_types:
       - '*faq*.txt'
 
     reader: text
-    sectioner: plaintext
-    chunker: single
+    sectioner: faq
+    chunker: section_window
 
     chunking:
-      max_tokens: 250
+      max_tokens: 240
       overlap: 0
 
     metadata:
@@ -67,11 +67,11 @@ content_types:
       - 'SUP-*.txt'
 
     reader: text
-    sectioner: plaintext
-    chunker: single
+    sectioner: ticket
+    chunker: paragraph
 
     chunking:
-      max_tokens: 500
+      max_tokens: 240
       overlap: 0
 
     metadata:
@@ -85,11 +85,11 @@ content_types:
       - '*runbook*.txt'
 
     reader: text
-    sectioner: plaintext
+    sectioner: runbook
     chunker: paragraph
 
     chunking:
-      max_tokens: 300
+      max_tokens: 240
       overlap: 0
 
     metadata:

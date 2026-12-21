@@ -1,0 +1,805 @@
+{
+  "created_at": "2026-12-21T00:52:17.879596+00:00",
+  "retrieval_mode": "hybrid_rrf_rerank",
+  "top_k": 5,
+  "summary": {
+    "total": 14,
+    "passed": 13,
+    "failed": 1,
+    "pass_rate": 92.85714285714286,
+    "expected_misses": 0,
+    "anti_signal_failures": 0,
+    "rank_failures": 1,
+    "avg_source_rank": 1.2142857142857142,
+    "avg_chunk_rank": null,
+    "categories": {
+      "technical_concept": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "expected_misses": 0,
+        "anti_signal_failures": 0,
+        "rank_failures": 0,
+        "pass_rate": 100.0
+      },
+      "hr_faq": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "expected_misses": 0,
+        "anti_signal_failures": 0,
+        "rank_failures": 0,
+        "pass_rate": 100.0
+      },
+      "exact_identifier": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "expected_misses": 0,
+        "anti_signal_failures": 0,
+        "rank_failures": 0,
+        "pass_rate": 100.0
+      },
+      "support_runbook": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "expected_misses": 0,
+        "anti_signal_failures": 0,
+        "rank_failures": 0,
+        "pass_rate": 100.0
+      },
+      "technical_fact": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "expected_misses": 0,
+        "anti_signal_failures": 0,
+        "rank_failures": 0,
+        "pass_rate": 100.0
+      },
+      "exact_endpoint": {
+        "total": 3,
+        "passed": 2,
+        "failed": 1,
+        "expected_misses": 0,
+        "anti_signal_failures": 0,
+        "rank_failures": 1,
+        "pass_rate": 66.66666666666666
+      },
+      "exact_error_phrase": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "expected_misses": 0,
+        "anti_signal_failures": 0,
+        "rank_failures": 0,
+        "pass_rate": 100.0
+      }
+    },
+    "warnings": 0,
+    "rerank_applied_count": 9,
+    "rerank_bypassed_count": 5
+  },
+  "results": [
+    {
+      "id": "eval_001_refresh_tokens",
+      "query": "How do refresh tokens work?",
+      "category": "technical_concept",
+      "filters": {},
+      "passed": true,
+      "source_hit": true,
+      "chunk_hit": false,
+      "evidence_hit": true,
+      "source_rank": 1,
+      "chunk_rank": null,
+      "evidence_rank": 1,
+      "expected_evidence": [
+        {
+          "source": "session_management.md",
+          "heading": "Refresh flow",
+          "text_contains": "POST /auth/refresh"
+        }
+      ],
+      "expected_sources": [
+        "session_management.md"
+      ],
+      "expected_chunk_ids": [],
+      "result_sources": [
+        "session_management.md",
+        "auth_configuration.md",
+        "session_management.md",
+        "auth_troubleshooting_runbook.txt",
+        "session_management.md"
+      ],
+      "result_chunk_ids": [
+        "chk_sec_doc_technical_session_management_00274fea9d66_0002_refresh-flow_1a8269980048_0000_1a8269980048",
+        "chk_sec_doc_technical_auth_configuration_12f1c049312f_0002_token-ttl-policy_b8e1a126cfec_0000_b8e1a126cfec",
+        "chk_sec_doc_technical_session_management_00274fea9d66_0003_session-expiration_faef83dd2a35_0000_b1d81fc03e36",
+        "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0005_symptom-5-token-refresh-fails-but-initial-login-works_d38cd6508b84_0000_d38cd6508b84",
+        "chk_sec_doc_technical_session_management_00274fea9d66_0004_token-revocation_b8289cac69c3_0000_b8289cac69c3"
+      ],
+      "top_result_source": "session_management.md",
+      "top_result_chunk_id": "chk_sec_doc_technical_session_management_00274fea9d66_0002_refresh-flow_1a8269980048_0000_1a8269980048",
+      "top_score": 0.01639344262295082,
+      "warnings": [],
+      "expected_hit": true,
+      "anti_signal_hit": false,
+      "matched_anti_signal_sources": [],
+      "anti_signal_check_top_k": null,
+      "expected_rank": 1,
+      "require_rank_lte": null,
+      "rank_requirement_met": true,
+      "rerank_applied": true
+    },
+    {
+      "id": "eval_002_medical_leave_eligibility",
+      "query": "Who is eligible for medical leave?",
+      "category": "hr_faq",
+      "filters": {
+        "domain": "hr",
+        "doc_role": "faq"
+      },
+      "passed": true,
+      "source_hit": true,
+      "chunk_hit": false,
+      "evidence_hit": true,
+      "source_rank": 1,
+      "chunk_rank": null,
+      "evidence_rank": 1,
+      "expected_evidence": [
+        {
+          "source": "medical_leave_faq.txt",
+          "question": "Who is eligible for medical leave?",
+          "text_contains": "twelve months of employment"
+        }
+      ],
+      "expected_sources": [
+        "medical_leave_faq.txt"
+      ],
+      "expected_chunk_ids": [],
+      "result_sources": [
+        "medical_leave_faq.txt",
+        "medical_leave_faq.txt",
+        "medical_leave_faq.txt",
+        "medical_leave_faq.txt",
+        "wellness_benefits_faq.txt"
+      ],
+      "result_chunk_ids": [
+        "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0001_who-is-eligible-for-medical-leave_dc04a0e9078f_0000_dc04a0e9078f",
+        "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0003_is-medical-leave-paid_98fce249d511_0000_98fce249d511",
+        "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0002_how-much-medical-leave-can-i-take_11ad68d18d03_0000_11ad68d18d03",
+        "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0004_what-documentation-do-i-need-to-provide_74612c41b5b9_0000_74612c41b5b9",
+        "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0008_how-does-this-differ-from-medical-leave_e252fbd11599_0000_e252fbd11599"
+      ],
+      "top_result_source": "medical_leave_faq.txt",
+      "top_result_chunk_id": "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0001_who-is-eligible-for-medical-leave_dc04a0e9078f_0000_dc04a0e9078f",
+      "top_score": 0.02622950819672131,
+      "warnings": [],
+      "expected_hit": true,
+      "anti_signal_hit": false,
+      "matched_anti_signal_sources": [],
+      "anti_signal_check_top_k": 3,
+      "expected_rank": 1,
+      "require_rank_lte": 1,
+      "rank_requirement_met": true,
+      "rerank_applied": true
+    },
+    {
+      "id": "eval_002b_medical_leave_eligibility_unfiltered",
+      "query": "Who is eligible for medical leave?",
+      "category": "hr_faq",
+      "filters": {},
+      "passed": true,
+      "source_hit": true,
+      "chunk_hit": false,
+      "evidence_hit": true,
+      "source_rank": 1,
+      "chunk_rank": null,
+      "evidence_rank": 1,
+      "expected_evidence": [
+        {
+          "source": "medical_leave_faq.txt",
+          "question": "Who is eligible for medical leave?",
+          "text_contains": "twelve months of employment"
+        }
+      ],
+      "expected_sources": [
+        "medical_leave_faq.txt"
+      ],
+      "expected_chunk_ids": [],
+      "result_sources": [
+        "medical_leave_faq.txt",
+        "sabbatical_policy.txt",
+        "medical_leave_faq.txt",
+        "medical_leave_faq.txt",
+        "medical_leave_faq.txt"
+      ],
+      "result_chunk_ids": [
+        "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0001_who-is-eligible-for-medical-leave_dc04a0e9078f_0000_dc04a0e9078f",
+        "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0002_2-eligibility_2c59fe7fe9f3_0000_2c59fe7fe9f3",
+        "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0003_is-medical-leave-paid_98fce249d511_0000_98fce249d511",
+        "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0002_how-much-medical-leave-can-i-take_11ad68d18d03_0000_11ad68d18d03",
+        "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0004_what-documentation-do-i-need-to-provide_74612c41b5b9_0000_74612c41b5b9"
+      ],
+      "top_result_source": "medical_leave_faq.txt",
+      "top_result_chunk_id": "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0001_who-is-eligible-for-medical-leave_dc04a0e9078f_0000_dc04a0e9078f",
+      "top_score": 0.02622950819672131,
+      "warnings": [],
+      "expected_hit": true,
+      "anti_signal_hit": false,
+      "matched_anti_signal_sources": [],
+      "anti_signal_check_top_k": null,
+      "expected_rank": 1,
+      "require_rank_lte": null,
+      "rank_requirement_met": true,
+      "rerank_applied": true
+    },
+    {
+      "id": "eval_003_support_ticket_exact_id",
+      "query": "What happened in SUP-1108?",
+      "category": "exact_identifier",
+      "filters": {},
+      "passed": true,
+      "source_hit": true,
+      "chunk_hit": false,
+      "evidence_hit": true,
+      "source_rank": 1,
+      "chunk_rank": null,
+      "evidence_rank": 1,
+      "expected_evidence": [
+        {
+          "source": "SUP-1108.txt",
+          "text_contains": "SUP-1108"
+        }
+      ],
+      "expected_sources": [
+        "SUP-1108.txt"
+      ],
+      "expected_chunk_ids": [],
+      "result_sources": [
+        "SUP-1108.txt",
+        "SUP-1108.txt",
+        "SUP-1156.txt",
+        "SUP-1108.txt",
+        "SUP-1108.txt"
+      ],
+      "result_chunk_ids": [
+        "chk_sec_doc_support_ticket_SUP-1108_a1bb46510493_0006_description_2a3a162ed6fd_0000_2a3a162ed6fd",
+        "chk_sec_doc_support_ticket_SUP-1108_a1bb46510493_0005_title_236b8c18afb6_0000_236b8c18afb6",
+        "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0006_description_f7c2babd542f_0000_f7c2babd542f",
+        "chk_sec_doc_support_ticket_SUP-1108_a1bb46510493_0001_date_399b6d4a45a6_0000_399b6d4a45a6",
+        "chk_sec_doc_support_ticket_SUP-1108_a1bb46510493_0003_status_e3c29529259f_0000_e3c29529259f"
+      ],
+      "top_result_source": "SUP-1108.txt",
+      "top_result_chunk_id": "chk_sec_doc_support_ticket_SUP-1108_a1bb46510493_0006_description_2a3a162ed6fd_0000_2a3a162ed6fd",
+      "top_score": 0.024987580725285646,
+      "warnings": [],
+      "expected_hit": true,
+      "anti_signal_hit": false,
+      "matched_anti_signal_sources": [],
+      "anti_signal_check_top_k": null,
+      "expected_rank": 1,
+      "require_rank_lte": null,
+      "rank_requirement_met": true,
+      "rerank_applied": true
+    },
+    {
+      "id": "eval_004_auth_troubleshooting",
+      "query": "How do I troubleshoot authentication failures?",
+      "category": "support_runbook",
+      "filters": {},
+      "passed": true,
+      "source_hit": true,
+      "chunk_hit": false,
+      "evidence_hit": true,
+      "source_rank": 2,
+      "chunk_rank": null,
+      "evidence_rank": 2,
+      "expected_evidence": [
+        {
+          "source": "auth_troubleshooting_runbook.txt",
+          "text_contains": "auth troubleshooting runbook"
+        }
+      ],
+      "expected_sources": [
+        "auth_troubleshooting_runbook.txt"
+      ],
+      "expected_chunk_ids": [],
+      "result_sources": [
+        "auth_overview.md",
+        "auth_troubleshooting_runbook.txt",
+        "auth_troubleshooting_runbook.txt",
+        "auth_troubleshooting_runbook.txt",
+        "auth_troubleshooting_runbook.txt"
+      ],
+      "result_chunk_ids": [
+        "chk_sec_doc_technical_auth_overview_0d9882072fa0_0004_failure-modes_728cf0f89265_0000_728cf0f89265",
+        "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0000_auth-troubleshooting-runbook_7e923dceae40_0000_7e923dceae40",
+        "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0002_symptom-2-some-users-can-log-in-others-cannot_7dde8d5d7ac8_0000_7dde8d5d7ac8",
+        "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0004_symptom-4-password-reset-flow-appears-broken_95694d0e4c34_0000_95694d0e4c34",
+        "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0006_escalation_73eca0c5afa1_0000_73eca0c5afa1"
+      ],
+      "top_result_source": "auth_overview.md",
+      "top_result_chunk_id": "chk_sec_doc_technical_auth_overview_0d9882072fa0_0004_failure-modes_728cf0f89265_0000_728cf0f89265",
+      "top_score": 0.024580223880597014,
+      "warnings": [],
+      "expected_hit": true,
+      "anti_signal_hit": false,
+      "matched_anti_signal_sources": [],
+      "anti_signal_check_top_k": null,
+      "expected_rank": 2,
+      "require_rank_lte": null,
+      "rank_requirement_met": true,
+      "rerank_applied": true
+    },
+    {
+      "id": "eval_005_access_token_ttl",
+      "query": "What is the access token TTL?",
+      "category": "technical_fact",
+      "filters": {},
+      "passed": true,
+      "source_hit": true,
+      "chunk_hit": false,
+      "evidence_hit": true,
+      "source_rank": 1,
+      "chunk_rank": null,
+      "evidence_rank": 1,
+      "expected_evidence": [
+        {
+          "source": "auth_configuration.md",
+          "heading": "Token TTL policy",
+          "text_contains": "15 minutes"
+        },
+        {
+          "source": "auth_configuration.md",
+          "heading": "Environment variables",
+          "text_contains": "AUTH_ACCESS_TOKEN_TTL"
+        },
+        {
+          "source": "auth_api_reference.md",
+          "heading": "POST /auth/login",
+          "text_contains": "expires_in"
+        }
+      ],
+      "expected_sources": [
+        "auth_api_reference.md",
+        "auth_configuration.md"
+      ],
+      "expected_chunk_ids": [],
+      "result_sources": [
+        "auth_configuration.md",
+        "auth_configuration.md",
+        "session_management.md",
+        "session_management.md",
+        "auth_api_reference.md"
+      ],
+      "result_chunk_ids": [
+        "chk_sec_doc_technical_auth_configuration_12f1c049312f_0002_token-ttl-policy_b8e1a126cfec_0000_b8e1a126cfec",
+        "chk_sec_doc_technical_auth_configuration_12f1c049312f_0001_environment-variables_d37b4604f924_0000_7c32bf93fd24",
+        "chk_sec_doc_technical_session_management_00274fea9d66_0003_session-expiration_faef83dd2a35_0001_9380c43c17e9",
+        "chk_sec_doc_technical_session_management_00274fea9d66_0003_session-expiration_faef83dd2a35_0000_b1d81fc03e36",
+        "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0003_post-auth-logout_f8447a824b85_0000_f8447a824b85"
+      ],
+      "top_result_source": "auth_configuration.md",
+      "top_result_chunk_id": "chk_sec_doc_technical_auth_configuration_12f1c049312f_0002_token-ttl-policy_b8e1a126cfec_0000_b8e1a126cfec",
+      "top_score": 0.02622950819672131,
+      "warnings": [],
+      "expected_hit": true,
+      "anti_signal_hit": false,
+      "matched_anti_signal_sources": [],
+      "anti_signal_check_top_k": null,
+      "expected_rank": 1,
+      "require_rank_lte": null,
+      "rank_requirement_met": true,
+      "rerank_applied": true
+    },
+    {
+      "id": "eval_006_exact_endpoint_refresh",
+      "query": "POST /auth/refresh",
+      "category": "exact_endpoint",
+      "filters": {},
+      "passed": false,
+      "source_hit": true,
+      "chunk_hit": false,
+      "evidence_hit": true,
+      "source_rank": 3,
+      "chunk_rank": null,
+      "evidence_rank": 3,
+      "expected_evidence": [
+        {
+          "source": "session_management.md",
+          "heading": "Refresh flow",
+          "text_contains": "POST /auth/refresh"
+        }
+      ],
+      "expected_sources": [
+        "session_management.md"
+      ],
+      "expected_chunk_ids": [],
+      "result_sources": [
+        "auth_api_reference.md",
+        "auth_api_reference.md",
+        "session_management.md",
+        "auth_api_reference.md",
+        "auth_configuration.md"
+      ],
+      "result_chunk_ids": [
+        "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0001_post-auth-login_24449efd25be_0000_24449efd25be",
+        "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0003_post-auth-logout_f8447a824b85_0000_f8447a824b85",
+        "chk_sec_doc_technical_session_management_00274fea9d66_0002_refresh-flow_1a8269980048_0000_1a8269980048",
+        "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0002_post-auth-token_42bead2e4f30_0000_42bead2e4f30",
+        "chk_sec_doc_technical_auth_configuration_12f1c049312f_0001_environment-variables_d37b4604f924_0000_7c32bf93fd24"
+      ],
+      "top_result_source": "auth_api_reference.md",
+      "top_result_chunk_id": "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0001_post-auth-login_24449efd25be_0000_24449efd25be",
+      "top_score": 0.02591725214676034,
+      "warnings": [],
+      "expected_hit": true,
+      "anti_signal_hit": false,
+      "matched_anti_signal_sources": [],
+      "anti_signal_check_top_k": null,
+      "expected_rank": 3,
+      "require_rank_lte": 1,
+      "rank_requirement_met": false,
+      "rerank_applied": false
+    },
+    {
+      "id": "eval_007_exact_ticket_id_only",
+      "query": "SUP-1108",
+      "category": "exact_identifier",
+      "filters": {},
+      "passed": true,
+      "source_hit": true,
+      "chunk_hit": false,
+      "evidence_hit": true,
+      "source_rank": 1,
+      "chunk_rank": null,
+      "evidence_rank": 1,
+      "expected_evidence": [
+        {
+          "source": "SUP-1108.txt",
+          "text_contains": "SUP-1108"
+        }
+      ],
+      "expected_sources": [
+        "SUP-1108.txt"
+      ],
+      "expected_chunk_ids": [],
+      "result_sources": [
+        "SUP-1108.txt",
+        "SUP-1108.txt",
+        "SUP-1108.txt",
+        "SUP-1108.txt",
+        "SUP-1108.txt"
+      ],
+      "result_chunk_ids": [
+        "chk_sec_doc_support_ticket_SUP-1108_a1bb46510493_0000_ticket-id_b9c65095fee6_0000_b9c65095fee6",
+        "chk_sec_doc_support_ticket_SUP-1108_a1bb46510493_0003_status_e3c29529259f_0000_e3c29529259f",
+        "chk_sec_doc_support_ticket_SUP-1108_a1bb46510493_0001_date_399b6d4a45a6_0000_399b6d4a45a6",
+        "chk_sec_doc_support_ticket_SUP-1108_a1bb46510493_0004_priority_5d07dd215a28_0000_5d07dd215a28",
+        "chk_sec_doc_support_ticket_SUP-1108_a1bb46510493_0002_category_182cdbfbcb52_0000_182cdbfbcb52"
+      ],
+      "top_result_source": "SUP-1108.txt",
+      "top_result_chunk_id": "chk_sec_doc_support_ticket_SUP-1108_a1bb46510493_0000_ticket-id_b9c65095fee6_0000_b9c65095fee6",
+      "top_score": 0.02596509783183501,
+      "warnings": [],
+      "expected_hit": true,
+      "anti_signal_hit": false,
+      "matched_anti_signal_sources": [],
+      "anti_signal_check_top_k": null,
+      "expected_rank": 1,
+      "require_rank_lte": 1,
+      "rank_requirement_met": true,
+      "rerank_applied": false
+    },
+    {
+      "id": "eval_008_exact_env_var_refresh_ttl",
+      "query": "AUTH_REFRESH_TOKEN_TTL",
+      "category": "exact_identifier",
+      "filters": {},
+      "passed": true,
+      "source_hit": true,
+      "chunk_hit": false,
+      "evidence_hit": true,
+      "source_rank": 1,
+      "chunk_rank": null,
+      "evidence_rank": 1,
+      "expected_evidence": [
+        {
+          "source": "auth_configuration.md",
+          "heading": "Environment variables",
+          "text_contains": "AUTH_REFRESH_TOKEN_TTL"
+        }
+      ],
+      "expected_sources": [
+        "auth_configuration.md"
+      ],
+      "expected_chunk_ids": [],
+      "result_sources": [
+        "auth_configuration.md",
+        "auth_configuration.md",
+        "session_management.md",
+        "auth_troubleshooting_runbook.txt",
+        "auth_api_reference.md"
+      ],
+      "result_chunk_ids": [
+        "chk_sec_doc_technical_auth_configuration_12f1c049312f_0001_environment-variables_d37b4604f924_0000_7c32bf93fd24",
+        "chk_sec_doc_technical_auth_configuration_12f1c049312f_0002_token-ttl-policy_b8e1a126cfec_0000_b8e1a126cfec",
+        "chk_sec_doc_technical_session_management_00274fea9d66_0002_refresh-flow_1a8269980048_0000_1a8269980048",
+        "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0005_symptom-5-token-refresh-fails-but-initial-login-works_d38cd6508b84_0000_d38cd6508b84",
+        "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0001_post-auth-login_24449efd25be_0000_24449efd25be"
+      ],
+      "top_result_source": "auth_configuration.md",
+      "top_result_chunk_id": "chk_sec_doc_technical_auth_configuration_12f1c049312f_0001_environment-variables_d37b4604f924_0000_7c32bf93fd24",
+      "top_score": 0.02596509783183501,
+      "warnings": [],
+      "expected_hit": true,
+      "anti_signal_hit": false,
+      "matched_anti_signal_sources": [],
+      "anti_signal_check_top_k": null,
+      "expected_rank": 1,
+      "require_rank_lte": 1,
+      "rank_requirement_met": true,
+      "rerank_applied": false
+    },
+    {
+      "id": "eval_009_exact_error_phrase_kid_not_found",
+      "query": "kid not found",
+      "category": "exact_error_phrase",
+      "filters": {},
+      "passed": true,
+      "source_hit": true,
+      "chunk_hit": false,
+      "evidence_hit": true,
+      "source_rank": 1,
+      "chunk_rank": null,
+      "evidence_rank": 1,
+      "expected_evidence": [
+        {
+          "source": "SUP-1108.txt",
+          "text_contains": "kid not found"
+        },
+        {
+          "source": "auth_troubleshooting_runbook.txt",
+          "text_contains": "kid not found"
+        }
+      ],
+      "expected_sources": [
+        "SUP-1108.txt",
+        "auth_troubleshooting_runbook.txt"
+      ],
+      "expected_chunk_ids": [],
+      "result_sources": [
+        "SUP-1108.txt",
+        "auth_troubleshooting_runbook.txt",
+        "SUP-1156.txt",
+        "SUP-1108.txt",
+        "SUP-1203.txt"
+      ],
+      "result_chunk_ids": [
+        "chk_sec_doc_support_ticket_SUP-1108_a1bb46510493_0007_investigation_ad692aaa5f53_0000_ad692aaa5f53",
+        "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0001_symptom-1-all-users-see-http-401-on-login_4e846050d508_0000_4e846050d508",
+        "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0006_description_f7c2babd542f_0000_f7c2babd542f",
+        "chk_sec_doc_support_ticket_SUP-1108_a1bb46510493_0003_status_e3c29529259f_0000_e3c29529259f",
+        "chk_sec_doc_support_ticket_SUP-1203_71a1989f4209_0003_status_6dd8fbdd4b2f_0000_6dd8fbdd4b2f"
+      ],
+      "top_result_source": "SUP-1108.txt",
+      "top_result_chunk_id": "chk_sec_doc_support_ticket_SUP-1108_a1bb46510493_0007_investigation_ad692aaa5f53_0000_ad692aaa5f53",
+      "top_score": 0.02622950819672131,
+      "warnings": [],
+      "expected_hit": true,
+      "anti_signal_hit": false,
+      "matched_anti_signal_sources": [],
+      "anti_signal_check_top_k": null,
+      "expected_rank": 1,
+      "require_rank_lte": 2,
+      "rank_requirement_met": true,
+      "rerank_applied": true
+    },
+    {
+      "id": "eval_010_exact_redis_eviction_policy",
+      "query": "allkeys-lru",
+      "category": "exact_identifier",
+      "filters": {},
+      "passed": true,
+      "source_hit": true,
+      "chunk_hit": false,
+      "evidence_hit": true,
+      "source_rank": 1,
+      "chunk_rank": null,
+      "evidence_rank": 1,
+      "expected_evidence": [
+        {
+          "source": "SUP-1156.txt",
+          "text_contains": "allkeys-lru"
+        },
+        {
+          "source": "auth_troubleshooting_runbook.txt",
+          "text_contains": "allkeys-lru"
+        }
+      ],
+      "expected_sources": [
+        "SUP-1156.txt",
+        "auth_troubleshooting_runbook.txt"
+      ],
+      "expected_chunk_ids": [],
+      "result_sources": [
+        "SUP-1156.txt",
+        "auth_configuration.md",
+        "SUP-1108.txt",
+        "SUP-1108.txt",
+        "SUP-1156.txt"
+      ],
+      "result_chunk_ids": [
+        "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0007_investigation_7a2e7f6bbffa_0000_7a2e7f6bbffa",
+        "chk_sec_doc_technical_auth_configuration_12f1c049312f_0003_key-rotation_35cb710ee9dd_0000_35cb710ee9dd",
+        "chk_sec_doc_support_ticket_SUP-1108_a1bb46510493_0002_category_182cdbfbcb52_0000_182cdbfbcb52",
+        "chk_sec_doc_support_ticket_SUP-1108_a1bb46510493_0009_resolution_38a9a1b7323c_0000_38a9a1b7323c",
+        "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0009_resolution_7612a6131b25_0000_7612a6131b25"
+      ],
+      "top_result_source": "SUP-1156.txt",
+      "top_result_chunk_id": "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0007_investigation_7a2e7f6bbffa_0000_7a2e7f6bbffa",
+      "top_score": 0.024121779859484778,
+      "warnings": [],
+      "expected_hit": true,
+      "anti_signal_hit": false,
+      "matched_anti_signal_sources": [],
+      "anti_signal_check_top_k": null,
+      "expected_rank": 1,
+      "require_rank_lte": 2,
+      "rank_requirement_met": true,
+      "rerank_applied": true
+    },
+    {
+      "id": "eval_011_exact_endpoint_token",
+      "query": "POST /auth/token",
+      "category": "exact_endpoint",
+      "filters": {},
+      "passed": true,
+      "source_hit": true,
+      "chunk_hit": false,
+      "evidence_hit": true,
+      "source_rank": 1,
+      "chunk_rank": null,
+      "evidence_rank": 1,
+      "expected_evidence": [
+        {
+          "source": "auth_api_reference.md",
+          "heading": "POST /auth/token",
+          "text_contains": "POST /auth/token"
+        }
+      ],
+      "expected_sources": [
+        "auth_api_reference.md"
+      ],
+      "expected_chunk_ids": [],
+      "result_sources": [
+        "auth_api_reference.md",
+        "auth_api_reference.md",
+        "auth_api_reference.md",
+        "session_management.md",
+        "auth_api_reference.md"
+      ],
+      "result_chunk_ids": [
+        "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0002_post-auth-token_42bead2e4f30_0000_42bead2e4f30",
+        "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0003_post-auth-logout_f8447a824b85_0000_f8447a824b85",
+        "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0001_post-auth-login_24449efd25be_0000_24449efd25be",
+        "chk_sec_doc_technical_session_management_00274fea9d66_0002_refresh-flow_1a8269980048_0000_1a8269980048",
+        "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0000_section_31b4c9fa9e1b_0000_31b4c9fa9e1b"
+      ],
+      "top_result_source": "auth_api_reference.md",
+      "top_result_chunk_id": "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0002_post-auth-token_42bead2e4f30_0000_42bead2e4f30",
+      "top_score": 0.02622950819672131,
+      "warnings": [],
+      "expected_hit": true,
+      "anti_signal_hit": false,
+      "matched_anti_signal_sources": [],
+      "anti_signal_check_top_k": null,
+      "expected_rank": 1,
+      "require_rank_lte": 2,
+      "rank_requirement_met": true,
+      "rerank_applied": false
+    },
+    {
+      "id": "eval_013_faq_tail_parental_interaction",
+      "query": "How does medical leave interact with parental leave?",
+      "category": "hr_faq",
+      "filters": {},
+      "passed": true,
+      "source_hit": true,
+      "chunk_hit": false,
+      "evidence_hit": true,
+      "source_rank": 1,
+      "chunk_rank": null,
+      "evidence_rank": 1,
+      "expected_evidence": [
+        {
+          "source": "medical_leave_faq.txt",
+          "question": "How does medical leave interact with parental leave?",
+          "text_contains": "Parental leave for bonding with a new child is separate"
+        }
+      ],
+      "expected_sources": [
+        "medical_leave_faq.txt"
+      ],
+      "expected_chunk_ids": [],
+      "result_sources": [
+        "medical_leave_faq.txt",
+        "parental_leave_policy.txt",
+        "parental_leave_policy.txt",
+        "parental_leave_policy.txt",
+        "wellness_benefits_faq.txt"
+      ],
+      "result_chunk_ids": [
+        "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0009_how-does-medical-leave-interact-with-parental-leave_32d0564336c3_0000_32d0564336c3",
+        "chk_sec_doc_hr_policy_parental_leave_policy_52a6d686b758_0001_1-purpose_3902896dfd32_0000_3902896dfd32",
+        "chk_sec_doc_hr_policy_parental_leave_policy_52a6d686b758_0003_3-1-primary-caregiver_01c259203861_0000_01c259203861",
+        "chk_sec_doc_hr_policy_parental_leave_policy_52a6d686b758_0004_3-2-secondary-caregiver_d797d527aacd_0000_d797d527aacd",
+        "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0008_how-does-this-differ-from-medical-leave_e252fbd11599_0000_e252fbd11599"
+      ],
+      "top_result_source": "medical_leave_faq.txt",
+      "top_result_chunk_id": "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0009_how-does-medical-leave-interact-with-parental-leave_32d0564336c3_0000_32d0564336c3",
+      "top_score": 0.02622950819672131,
+      "warnings": [],
+      "expected_hit": true,
+      "anti_signal_hit": false,
+      "matched_anti_signal_sources": [],
+      "anti_signal_check_top_k": null,
+      "expected_rank": 1,
+      "require_rank_lte": null,
+      "rank_requirement_met": true,
+      "rerank_applied": true
+    },
+    {
+      "id": "eval_012_exact_endpoint_logout",
+      "query": "POST /auth/logout",
+      "category": "exact_endpoint",
+      "filters": {},
+      "passed": true,
+      "source_hit": true,
+      "chunk_hit": false,
+      "evidence_hit": true,
+      "source_rank": 1,
+      "chunk_rank": null,
+      "evidence_rank": 1,
+      "expected_evidence": [
+        {
+          "source": "auth_api_reference.md",
+          "heading": "POST /auth/logout",
+          "text_contains": "POST /auth/logout"
+        }
+      ],
+      "expected_sources": [
+        "auth_api_reference.md"
+      ],
+      "expected_chunk_ids": [],
+      "result_sources": [
+        "auth_api_reference.md",
+        "session_management.md",
+        "auth_api_reference.md",
+        "auth_api_reference.md",
+        "auth_overview.md"
+      ],
+      "result_chunk_ids": [
+        "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0003_post-auth-logout_f8447a824b85_0000_f8447a824b85",
+        "chk_sec_doc_technical_session_management_00274fea9d66_0003_session-expiration_faef83dd2a35_0000_b1d81fc03e36",
+        "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0002_post-auth-token_42bead2e4f30_0000_42bead2e4f30",
+        "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0001_post-auth-login_24449efd25be_0000_24449efd25be",
+        "chk_sec_doc_technical_auth_overview_0d9882072fa0_0000_section_bec3db635f9b_0000_bec3db635f9b"
+      ],
+      "top_result_source": "auth_api_reference.md",
+      "top_result_chunk_id": "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0003_post-auth-logout_f8447a824b85_0000_f8447a824b85",
+      "top_score": 0.02622950819672131,
+      "warnings": [],
+      "expected_hit": true,
+      "anti_signal_hit": false,
+      "matched_anti_signal_sources": [],
+      "anti_signal_check_top_k": null,
+      "expected_rank": 1,
+      "require_rank_lte": 1,
+      "rank_requirement_met": true,
+      "rerank_applied": false
+    }
+  ]
+}

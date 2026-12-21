@@ -204,12 +204,13 @@ class FaqSectioner:
             if not block_text:
                 continue
 
+            faq_title = document.text.splitlines()[0].strip()
             sections.append(
                 self._build_section(
                     document=document,
                     ordinal=ordinal,
                     heading=question,
-                    text=block_text,
+                    text=f"{faq_title}\n\n{block_text}",
                 )
             )
             ordinal += 1
@@ -393,6 +394,145 @@ class MarkdownSectioner:
         return "".join(parts)
 
 
+class TicketSectioner:
+    """Splits support tickets on labeled fields and keeps the ticket ID."""
+
+    _FIELD_RE = re.compile(
+        r"^(TICKET ID|DATE|CATEGORY|STATUS|PRIORITY|TITLE|DESCRIPTION|"
+        r"INVESTIGATION|ROOT CAUSE|RESOLUTION|PREVENTION):\s*(.*)$",
+        re.MULTILINE,
+    )
+
+    def section(self, document: Document, config: ContentTypeConfig) -> list[Section]:
+        _ = config
+        raw = document.text.strip()
+        matches = list(self._FIELD_RE.finditer(raw))
+
+        if not matches:
+            logger.warning(
+                "No ticket fields detected; falling back to plaintext sectioning: %s",
+                document.source_path,
+            )
+            return PlaintextSectioner().section(document, config)
+
+        ticket_id = document.metadata.get("source", document.title or "ticket")
+        sections: list[Section] = []
+
+        for index, match in enumerate(matches):
+            heading = match.group(1)
+            body_start = match.start()
+            body_end = (
+                matches[index + 1].start() if index + 1 < len(matches) else len(raw)
+            )
+            body = raw[body_start:body_end].strip()
+            text = f"{ticket_id}\n\n{body}".strip()
+            sections.append(
+                Section(
+                    id=make_section_id(
+                        document_id=document.id,
+                        ordinal=index,
+                        heading=heading,
+                        text=text,
+                    ),
+                    document_id=document.id,
+                    ordinal=index,
+                    heading=heading,
+                    level=None,
+                    text=text,
+                    metadata={
+                        **document.metadata,
+                        "section_heading": heading,
+                        "section_level": None,
+                        "section_ordinal": index,
+                    },
+                )
+            )
+
+        return sections
+
+
+class RunbookSectioner:
+    """Splits runbooks by symptom and keeps the document title on each segment."""
+
+    _SECTION_RE = re.compile(
+        r"^(SYMPTOM\s+\d+:.*|ESCALATION)\s*$",
+        re.MULTILINE,
+    )
+
+    def section(self, document: Document, config: ContentTypeConfig) -> list[Section]:
+        _ = config
+        raw = document.text.strip()
+        matches = list(self._SECTION_RE.finditer(raw))
+
+        if not matches:
+            logger.warning(
+                "No runbook symptoms detected; falling back to plaintext sectioning: %s",
+                document.source_path,
+            )
+            return PlaintextSectioner().section(document, config)
+
+        title = (document.title or "runbook").replace("_", " ")
+        sections: list[Section] = []
+        ordinal = 0
+
+        preamble = raw[: matches[0].start()].strip()
+        if preamble:
+            sections.append(
+                self._build_section(
+                    document=document,
+                    ordinal=ordinal,
+                    heading=title,
+                    text=f"{title}\n\n{preamble}",
+                )
+            )
+            ordinal += 1
+
+        for index, match in enumerate(matches):
+            heading = match.group(1).strip()
+            body_end = (
+                matches[index + 1].start() if index + 1 < len(matches) else len(raw)
+            )
+            body = raw[match.start() : body_end].strip()
+            sections.append(
+                self._build_section(
+                    document=document,
+                    ordinal=ordinal,
+                    heading=heading,
+                    text=f"{title}\n\n{body}",
+                )
+            )
+            ordinal += 1
+
+        return sections
+
+    def _build_section(
+        self,
+        document: Document,
+        ordinal: int,
+        heading: str,
+        text: str,
+    ) -> Section:
+        return Section(
+            id=make_section_id(
+                document_id=document.id,
+                ordinal=ordinal,
+                heading=heading,
+                text=text,
+            ),
+            document_id=document.id,
+            ordinal=ordinal,
+            heading=heading,
+            level=None,
+            text=text,
+            metadata={
+                **document.metadata,
+                "section_heading": heading,
+                "section_level": None,
+                "section_ordinal": ordinal,
+            },
+        )
+
+
 def get_sectioner(sectioner_name: str):
     """Factory function to get the appropriate sectioner based on the name."""
     if sectioner_name == "plaintext":
@@ -406,5 +546,11 @@ def get_sectioner(sectioner_name: str):
 
     if sectioner_name == "markdown":
         return MarkdownSectioner()
+
+    if sectioner_name == "ticket":
+        return TicketSectioner()
+
+    if sectioner_name == "runbook":
+        return RunbookSectioner()
 
     raise ValueError(f"Unknown sectioner: {sectioner_name}")

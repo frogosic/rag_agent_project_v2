@@ -1,16 +1,16 @@
 {
-  "created_at": "2026-12-21T00:34:15.286029+00:00",
+  "created_at": "2026-12-21T00:52:13.803812+00:00",
   "retrieval_mode": "dense",
   "top_k": 5,
   "summary": {
-    "total": 13,
+    "total": 14,
     "passed": 11,
-    "failed": 2,
-    "pass_rate": 84.61538461538461,
-    "expected_misses": 0,
+    "failed": 3,
+    "pass_rate": 78.57142857142857,
+    "expected_misses": 1,
     "anti_signal_failures": 0,
-    "rank_failures": 2,
-    "avg_source_rank": 1.3846153846153846,
+    "rank_failures": 3,
+    "avg_source_rank": 1.2857142857142858,
     "avg_chunk_rank": null,
     "categories": {
       "technical_concept": {
@@ -23,8 +23,8 @@
         "pass_rate": 100.0
       },
       "hr_faq": {
-        "total": 2,
-        "passed": 2,
+        "total": 3,
+        "passed": 3,
         "failed": 0,
         "expected_misses": 0,
         "anti_signal_failures": 0,
@@ -33,12 +33,12 @@
       },
       "exact_identifier": {
         "total": 4,
-        "passed": 3,
-        "failed": 1,
-        "expected_misses": 0,
+        "passed": 2,
+        "failed": 2,
+        "expected_misses": 1,
         "anti_signal_failures": 0,
-        "rank_failures": 1,
-        "pass_rate": 75.0
+        "rank_failures": 2,
+        "pass_rate": 50.0
       },
       "support_runbook": {
         "total": 1,
@@ -77,9 +77,9 @@
         "pass_rate": 100.0
       }
     },
-    "warnings": 1,
+    "warnings": 0,
     "rerank_applied_count": 0,
-    "rerank_bypassed_count": 13
+    "rerank_bypassed_count": 14
   },
   "results": [
     {
@@ -160,15 +160,21 @@
       "expected_chunk_ids": [],
       "result_sources": [
         "medical_leave_faq.txt",
-        "wellness_benefits_faq.txt"
+        "medical_leave_faq.txt",
+        "medical_leave_faq.txt",
+        "medical_leave_faq.txt",
+        "medical_leave_faq.txt"
       ],
       "result_chunk_ids": [
-        "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0000_section_54c6a6d8540c_0000_54c6a6d8540c",
-        "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0000_section_9a4a5a380798_0000_9a4a5a380798"
+        "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0001_who-is-eligible-for-medical-leave_dc04a0e9078f_0000_dc04a0e9078f",
+        "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0007_will-my-job-be-there-when-i-come-back_61e7be04c967_0000_61e7be04c967",
+        "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0003_is-medical-leave-paid_98fce249d511_0000_98fce249d511",
+        "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0004_what-documentation-do-i-need-to-provide_74612c41b5b9_0000_74612c41b5b9",
+        "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0000_faq-preamble_bdd34966bce4_0000_bdd34966bce4"
       ],
       "top_result_source": "medical_leave_faq.txt",
-      "top_result_chunk_id": "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0000_section_54c6a6d8540c_0000_54c6a6d8540c",
-      "top_score": 0.5964453,
+      "top_result_chunk_id": "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0001_who-is-eligible-for-medical-leave_dc04a0e9078f_0000_dc04a0e9078f",
+      "top_score": 0.759445,
       "warnings": [],
       "expected_hit": true,
       "anti_signal_hit": false,
@@ -204,21 +210,21 @@
       "expected_chunk_ids": [],
       "result_sources": [
         "medical_leave_faq.txt",
-        "parental_leave_policy.txt",
-        "sabbatical_policy.txt",
-        "bereavment_leave_policy.txt",
-        "sabbatical_policy.txt"
+        "medical_leave_faq.txt",
+        "medical_leave_faq.txt",
+        "medical_leave_faq.txt",
+        "medical_leave_faq.txt"
       ],
       "result_chunk_ids": [
-        "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0000_section_54c6a6d8540c_0000_54c6a6d8540c",
-        "chk_sec_doc_hr_policy_parental_leave_policy_52a6d686b758_0002_2-eligibility_5a0aebacd82e_0000_5a0aebacd82e",
-        "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0002_2-eligibility_2c59fe7fe9f3_0000_2c59fe7fe9f3",
-        "chk_sec_doc_hr_policy_bereavment_leave_policy_80ed565d3c51_0002_2-eligibility_35275751c469_0000_35275751c469",
-        "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0000_section_04999c2eec3f_0000_04999c2eec3f"
+        "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0001_who-is-eligible-for-medical-leave_dc04a0e9078f_0000_dc04a0e9078f",
+        "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0007_will-my-job-be-there-when-i-come-back_61e7be04c967_0000_61e7be04c967",
+        "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0003_is-medical-leave-paid_98fce249d511_0000_98fce249d511",
+        "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0004_what-documentation-do-i-need-to-provide_74612c41b5b9_0000_74612c41b5b9",
+        "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0000_faq-preamble_bdd34966bce4_0000_bdd34966bce4"
       ],
       "top_result_source": "medical_leave_faq.txt",
-      "top_result_chunk_id": "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0000_section_54c6a6d8540c_0000_54c6a6d8540c",
-      "top_score": 0.5964453,
+      "top_result_chunk_id": "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0001_who-is-eligible-for-medical-leave_dc04a0e9078f_0000_dc04a0e9078f",
+      "top_score": 0.759445,
       "warnings": [],
       "expected_hit": true,
       "anti_signal_hit": false,
@@ -244,7 +250,7 @@
       "expected_evidence": [
         {
           "source": "SUP-1108.txt",
-          "text_contains": "TICKET ID: SUP-1108"
+          "text_contains": "SUP-1108"
         }
       ],
       "expected_sources": [
@@ -253,24 +259,22 @@
       "expected_chunk_ids": [],
       "result_sources": [
         "SUP-1108.txt",
-        "SUP-1042.txt",
+        "SUP-1156.txt",
         "SUP-1156.txt",
         "SUP-1203.txt",
-        "auth_api_reference.md"
+        "SUP-1042.txt"
       ],
       "result_chunk_ids": [
-        "chk_sec_doc_support_ticket_SUP-1108_a1bb46510493_0000_section_97b6de6f714e_0000_97b6de6f714e",
-        "chk_sec_doc_support_ticket_SUP-1042_14470d095e98_0000_section_2cbb13030e49_0000_2cbb13030e49",
-        "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0000_section_6dcd485aef57_0000_6dcd485aef57",
-        "chk_sec_doc_support_ticket_SUP-1203_71a1989f4209_0000_section_c05485227215_0000_c05485227215",
-        "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0003_post-auth-logout_f8447a824b85_0000_f8447a824b85"
+        "chk_sec_doc_support_ticket_SUP-1108_a1bb46510493_0003_status_e3c29529259f_0000_e3c29529259f",
+        "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0003_status_a2e48caaf2f0_0000_a2e48caaf2f0",
+        "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0006_description_f7c2babd542f_0000_f7c2babd542f",
+        "chk_sec_doc_support_ticket_SUP-1203_71a1989f4209_0003_status_6dd8fbdd4b2f_0000_6dd8fbdd4b2f",
+        "chk_sec_doc_support_ticket_SUP-1042_14470d095e98_0003_status_e581bfd0b077_0000_e581bfd0b077"
       ],
       "top_result_source": "SUP-1108.txt",
-      "top_result_chunk_id": "chk_sec_doc_support_ticket_SUP-1108_a1bb46510493_0000_section_97b6de6f714e_0000_97b6de6f714e",
-      "top_score": 0.33096397,
-      "warnings": [
-        "top_score 0.3310 is below min_top_score 0.4000"
-      ],
+      "top_result_chunk_id": "chk_sec_doc_support_ticket_SUP-1108_a1bb46510493_0003_status_e3c29529259f_0000_e3c29529259f",
+      "top_score": 0.5747308,
+      "warnings": [],
       "expected_hit": true,
       "anti_signal_hit": false,
       "matched_anti_signal_sources": [],
@@ -295,7 +299,7 @@
       "expected_evidence": [
         {
           "source": "auth_troubleshooting_runbook.txt",
-          "text_contains": "AUTHENTICATION TROUBLESHOOTING RUNBOOK"
+          "text_contains": "auth troubleshooting runbook"
         }
       ],
       "expected_sources": [
@@ -305,20 +309,20 @@
       "result_sources": [
         "auth_troubleshooting_runbook.txt",
         "auth_troubleshooting_runbook.txt",
+        "auth_troubleshooting_runbook.txt",
         "auth_overview.md",
-        "auth_api_reference.md",
-        "SUP-1108.txt"
+        "SUP-1156.txt"
       ],
       "result_chunk_ids": [
-        "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0000_section_a5178a6f0e37_0000_90d7250c912a",
-        "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0000_section_a5178a6f0e37_0001_21331363f838",
+        "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0001_symptom-1-all-users-see-http-401-on-login_4e846050d508_0000_4e846050d508",
+        "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0000_auth-troubleshooting-runbook_7e923dceae40_0000_7e923dceae40",
+        "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0004_symptom-4-password-reset-flow-appears-broken_95694d0e4c34_0000_95694d0e4c34",
         "chk_sec_doc_technical_auth_overview_0d9882072fa0_0004_failure-modes_728cf0f89265_0000_728cf0f89265",
-        "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0005_error-codes_1f8a4940a22a_0000_1f8a4940a22a",
-        "chk_sec_doc_support_ticket_SUP-1108_a1bb46510493_0000_section_97b6de6f714e_0000_97b6de6f714e"
+        "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0005_title_44df7906b2ac_0000_44df7906b2ac"
       ],
       "top_result_source": "auth_troubleshooting_runbook.txt",
-      "top_result_chunk_id": "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0000_section_a5178a6f0e37_0000_90d7250c912a",
-      "top_score": 0.6283705,
+      "top_result_chunk_id": "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0001_symptom-1-all-users-see-http-401-on-login_4e846050d508_0000_4e846050d508",
+      "top_score": 0.59894866,
       "warnings": [],
       "expected_hit": true,
       "anti_signal_hit": false,
@@ -366,16 +370,16 @@
       "result_sources": [
         "auth_configuration.md",
         "auth_configuration.md",
+        "auth_configuration.md",
         "auth_api_reference.md",
-        "session_management.md",
         "session_management.md"
       ],
       "result_chunk_ids": [
         "chk_sec_doc_technical_auth_configuration_12f1c049312f_0002_token-ttl-policy_b8e1a126cfec_0000_b8e1a126cfec",
-        "chk_sec_doc_technical_auth_configuration_12f1c049312f_0001_environment-variables_d37b4604f924_0000_d37b4604f924",
+        "chk_sec_doc_technical_auth_configuration_12f1c049312f_0001_environment-variables_d37b4604f924_0000_7c32bf93fd24",
+        "chk_sec_doc_technical_auth_configuration_12f1c049312f_0001_environment-variables_d37b4604f924_0001_0157062aa397",
         "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0000_section_31b4c9fa9e1b_0000_31b4c9fa9e1b",
-        "chk_sec_doc_technical_session_management_00274fea9d66_0001_session-model_b6a1b3451f3a_0000_b6a1b3451f3a",
-        "chk_sec_doc_technical_session_management_00274fea9d66_0000_section_66b5595c7cb8_0000_66b5595c7cb8"
+        "chk_sec_doc_technical_session_management_00274fea9d66_0003_session-expiration_faef83dd2a35_0001_9380c43c17e9"
       ],
       "top_result_source": "auth_configuration.md",
       "top_result_chunk_id": "chk_sec_doc_technical_auth_configuration_12f1c049312f_0002_token-ttl-policy_b8e1a126cfec_0000_b8e1a126cfec",
@@ -455,7 +459,7 @@
       "expected_evidence": [
         {
           "source": "SUP-1108.txt",
-          "text_contains": "TICKET ID: SUP-1108"
+          "text_contains": "SUP-1108"
         }
       ],
       "expected_sources": [
@@ -464,21 +468,21 @@
       "expected_chunk_ids": [],
       "result_sources": [
         "SUP-1108.txt",
-        "auth_configuration.md",
+        "SUP-1108.txt",
+        "SUP-1108.txt",
         "SUP-1156.txt",
-        "auth_configuration.md",
-        "SUP-1042.txt"
+        "SUP-1156.txt"
       ],
       "result_chunk_ids": [
-        "chk_sec_doc_support_ticket_SUP-1108_a1bb46510493_0000_section_97b6de6f714e_0000_97b6de6f714e",
-        "chk_sec_doc_technical_auth_configuration_12f1c049312f_0001_environment-variables_d37b4604f924_0000_d37b4604f924",
-        "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0000_section_6dcd485aef57_0000_6dcd485aef57",
-        "chk_sec_doc_technical_auth_configuration_12f1c049312f_0004_per-environment-configuration_a7abf2231c2d_0000_a7abf2231c2d",
-        "chk_sec_doc_support_ticket_SUP-1042_14470d095e98_0000_section_2cbb13030e49_0000_2cbb13030e49"
+        "chk_sec_doc_support_ticket_SUP-1108_a1bb46510493_0003_status_e3c29529259f_0000_e3c29529259f",
+        "chk_sec_doc_support_ticket_SUP-1108_a1bb46510493_0000_ticket-id_b9c65095fee6_0000_b9c65095fee6",
+        "chk_sec_doc_support_ticket_SUP-1108_a1bb46510493_0001_date_399b6d4a45a6_0000_399b6d4a45a6",
+        "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0001_date_7bafecd7759e_0000_7bafecd7759e",
+        "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0000_ticket-id_6e232a40c9b5_0000_6e232a40c9b5"
       ],
       "top_result_source": "SUP-1108.txt",
-      "top_result_chunk_id": "chk_sec_doc_support_ticket_SUP-1108_a1bb46510493_0000_section_97b6de6f714e_0000_97b6de6f714e",
-      "top_score": 0.20611028,
+      "top_result_chunk_id": "chk_sec_doc_support_ticket_SUP-1108_a1bb46510493_0003_status_e3c29529259f_0000_e3c29529259f",
+      "top_score": 0.5776979,
       "warnings": [],
       "expected_hit": true,
       "anti_signal_hit": false,
@@ -516,15 +520,15 @@
         "auth_configuration.md",
         "auth_configuration.md",
         "session_management.md",
-        "auth_api_reference.md",
+        "auth_troubleshooting_runbook.txt",
         "auth_api_reference.md"
       ],
       "result_chunk_ids": [
         "chk_sec_doc_technical_auth_configuration_12f1c049312f_0002_token-ttl-policy_b8e1a126cfec_0000_b8e1a126cfec",
-        "chk_sec_doc_technical_auth_configuration_12f1c049312f_0001_environment-variables_d37b4604f924_0000_d37b4604f924",
+        "chk_sec_doc_technical_auth_configuration_12f1c049312f_0001_environment-variables_d37b4604f924_0000_7c32bf93fd24",
         "chk_sec_doc_technical_session_management_00274fea9d66_0002_refresh-flow_1a8269980048_0000_1a8269980048",
-        "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0001_post-auth-login_24449efd25be_0000_24449efd25be",
-        "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0003_post-auth-logout_f8447a824b85_0000_f8447a824b85"
+        "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0005_symptom-5-token-refresh-fails-but-initial-login-works_d38cd6508b84_0000_d38cd6508b84",
+        "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0001_post-auth-login_24449efd25be_0000_24449efd25be"
       ],
       "top_result_source": "auth_configuration.md",
       "top_result_chunk_id": "chk_sec_doc_technical_auth_configuration_12f1c049312f_0002_token-ttl-policy_b8e1a126cfec_0000_b8e1a126cfec",
@@ -568,21 +572,21 @@
       "expected_chunk_ids": [],
       "result_sources": [
         "SUP-1108.txt",
-        "auth_troubleshooting_runbook.txt",
-        "parental_leave_policy.txt",
-        "parental_leave_policy.txt",
-        "auth_api_reference.md"
+        "SUP-1108.txt",
+        "SUP-1203.txt",
+        "SUP-1156.txt",
+        "SUP-1156.txt"
       ],
       "result_chunk_ids": [
-        "chk_sec_doc_support_ticket_SUP-1108_a1bb46510493_0000_section_97b6de6f714e_0000_97b6de6f714e",
-        "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0000_section_a5178a6f0e37_0000_90d7250c912a",
-        "chk_sec_doc_hr_policy_parental_leave_policy_52a6d686b758_0000_section_2f7ef99d36d1_0000_2f7ef99d36d1",
-        "chk_sec_doc_hr_policy_parental_leave_policy_52a6d686b758_0001_1-purpose_3902896dfd32_0000_3902896dfd32",
-        "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0004_get-auth-me_0ff8a41cc8a1_0000_0ff8a41cc8a1"
+        "chk_sec_doc_support_ticket_SUP-1108_a1bb46510493_0007_investigation_ad692aaa5f53_0000_ad692aaa5f53",
+        "chk_sec_doc_support_ticket_SUP-1108_a1bb46510493_0003_status_e3c29529259f_0000_e3c29529259f",
+        "chk_sec_doc_support_ticket_SUP-1203_71a1989f4209_0003_status_6dd8fbdd4b2f_0000_6dd8fbdd4b2f",
+        "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0003_status_a2e48caaf2f0_0000_a2e48caaf2f0",
+        "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0000_ticket-id_6e232a40c9b5_0000_6e232a40c9b5"
       ],
       "top_result_source": "SUP-1108.txt",
-      "top_result_chunk_id": "chk_sec_doc_support_ticket_SUP-1108_a1bb46510493_0000_section_97b6de6f714e_0000_97b6de6f714e",
-      "top_score": 0.16271959,
+      "top_result_chunk_id": "chk_sec_doc_support_ticket_SUP-1108_a1bb46510493_0007_investigation_ad692aaa5f53_0000_ad692aaa5f53",
+      "top_score": 0.27586436,
       "warnings": [],
       "expected_hit": true,
       "anti_signal_hit": false,
@@ -598,13 +602,13 @@
       "query": "allkeys-lru",
       "category": "exact_identifier",
       "filters": {},
-      "passed": true,
+      "passed": false,
       "source_hit": true,
       "chunk_hit": false,
-      "evidence_hit": true,
-      "source_rank": 2,
+      "evidence_hit": false,
+      "source_rank": 1,
       "chunk_rank": null,
-      "evidence_rank": 2,
+      "evidence_rank": null,
       "expected_evidence": [
         {
           "source": "SUP-1156.txt",
@@ -621,30 +625,30 @@
       ],
       "expected_chunk_ids": [],
       "result_sources": [
-        "auth_configuration.md",
         "SUP-1156.txt",
-        "sabbatical_policy.txt",
-        "auth_overview.md",
-        "auth_configuration.md"
+        "SUP-1156.txt",
+        "SUP-1203.txt",
+        "SUP-1203.txt",
+        "SUP-1108.txt"
       ],
       "result_chunk_ids": [
-        "chk_sec_doc_technical_auth_configuration_12f1c049312f_0003_key-rotation_35cb710ee9dd_0000_35cb710ee9dd",
-        "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0000_section_6dcd485aef57_0000_6dcd485aef57",
-        "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0007_5-return-to-work_2f1ae32a807c_0000_2f1ae32a807c",
-        "chk_sec_doc_technical_auth_overview_0d9882072fa0_0002_supported-authentication-methods_f512876def22_0000_f512876def22",
-        "chk_sec_doc_technical_auth_configuration_12f1c049312f_0001_environment-variables_d37b4604f924_0000_d37b4604f924"
+        "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0002_category_bf2d4f0d90ae_0000_bf2d4f0d90ae",
+        "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0004_priority_11d63a39d93a_0000_11d63a39d93a",
+        "chk_sec_doc_support_ticket_SUP-1203_71a1989f4209_0004_priority_bd3584f94dfa_0000_bd3584f94dfa",
+        "chk_sec_doc_support_ticket_SUP-1203_71a1989f4209_0000_ticket-id_afbb8682f32c_0000_afbb8682f32c",
+        "chk_sec_doc_support_ticket_SUP-1108_a1bb46510493_0000_ticket-id_b9c65095fee6_0000_b9c65095fee6"
       ],
-      "top_result_source": "auth_configuration.md",
-      "top_result_chunk_id": "chk_sec_doc_technical_auth_configuration_12f1c049312f_0003_key-rotation_35cb710ee9dd_0000_35cb710ee9dd",
-      "top_score": 0.13181104,
+      "top_result_source": "SUP-1156.txt",
+      "top_result_chunk_id": "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0002_category_bf2d4f0d90ae_0000_bf2d4f0d90ae",
+      "top_score": 0.17578913,
       "warnings": [],
-      "expected_hit": true,
+      "expected_hit": false,
       "anti_signal_hit": false,
       "matched_anti_signal_sources": [],
       "anti_signal_check_top_k": null,
-      "expected_rank": 2,
+      "expected_rank": null,
       "require_rank_lte": 2,
-      "rank_requirement_met": true,
+      "rank_requirement_met": false,
       "rerank_applied": false
     },
     {
@@ -698,6 +702,56 @@
       "rerank_applied": false
     },
     {
+      "id": "eval_013_faq_tail_parental_interaction",
+      "query": "How does medical leave interact with parental leave?",
+      "category": "hr_faq",
+      "filters": {},
+      "passed": true,
+      "source_hit": true,
+      "chunk_hit": false,
+      "evidence_hit": true,
+      "source_rank": 1,
+      "chunk_rank": null,
+      "evidence_rank": 1,
+      "expected_evidence": [
+        {
+          "source": "medical_leave_faq.txt",
+          "question": "How does medical leave interact with parental leave?",
+          "text_contains": "Parental leave for bonding with a new child is separate"
+        }
+      ],
+      "expected_sources": [
+        "medical_leave_faq.txt"
+      ],
+      "expected_chunk_ids": [],
+      "result_sources": [
+        "medical_leave_faq.txt",
+        "parental_leave_policy.txt",
+        "medical_leave_faq.txt",
+        "parental_leave_policy.txt",
+        "medical_leave_faq.txt"
+      ],
+      "result_chunk_ids": [
+        "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0009_how-does-medical-leave-interact-with-parental-leave_32d0564336c3_0000_32d0564336c3",
+        "chk_sec_doc_hr_policy_parental_leave_policy_52a6d686b758_0001_1-purpose_3902896dfd32_0000_3902896dfd32",
+        "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0000_faq-preamble_bdd34966bce4_0000_bdd34966bce4",
+        "chk_sec_doc_hr_policy_parental_leave_policy_52a6d686b758_0000_section_2f7ef99d36d1_0000_2f7ef99d36d1",
+        "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0001_who-is-eligible-for-medical-leave_dc04a0e9078f_0000_dc04a0e9078f"
+      ],
+      "top_result_source": "medical_leave_faq.txt",
+      "top_result_chunk_id": "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0009_how-does-medical-leave-interact-with-parental-leave_32d0564336c3_0000_32d0564336c3",
+      "top_score": 0.81846696,
+      "warnings": [],
+      "expected_hit": true,
+      "anti_signal_hit": false,
+      "matched_anti_signal_sources": [],
+      "anti_signal_check_top_k": null,
+      "expected_rank": 1,
+      "require_rank_lte": null,
+      "rank_requirement_met": true,
+      "rerank_applied": false
+    },
+    {
       "id": "eval_012_exact_endpoint_logout",
       "query": "POST /auth/logout",
       "category": "exact_endpoint",
@@ -722,17 +776,17 @@
       "expected_chunk_ids": [],
       "result_sources": [
         "auth_api_reference.md",
+        "session_management.md",
         "auth_overview.md",
         "session_management.md",
-        "session_management.md",
-        "auth_api_reference.md"
+        "SUP-1156.txt"
       ],
       "result_chunk_ids": [
         "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0003_post-auth-logout_f8447a824b85_0000_f8447a824b85",
+        "chk_sec_doc_technical_session_management_00274fea9d66_0003_session-expiration_faef83dd2a35_0000_b1d81fc03e36",
         "chk_sec_doc_technical_auth_overview_0d9882072fa0_0000_section_bec3db635f9b_0000_bec3db635f9b",
-        "chk_sec_doc_technical_session_management_00274fea9d66_0003_session-expiration_faef83dd2a35_0000_faef83dd2a35",
         "chk_sec_doc_technical_session_management_00274fea9d66_0001_session-model_b6a1b3451f3a_0000_b6a1b3451f3a",
-        "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0000_section_31b4c9fa9e1b_0000_31b4c9fa9e1b"
+        "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0007_investigation_7a2e7f6bbffa_0000_7a2e7f6bbffa"
       ],
       "top_result_source": "auth_api_reference.md",
       "top_result_chunk_id": "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0003_post-auth-logout_f8447a824b85_0000_f8447a824b85",

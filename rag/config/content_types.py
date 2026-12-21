@@ -6,7 +6,7 @@ from pydantic import BaseModel, Field
 
 
 ReaderType = Literal["text"]
-SectionerType = Literal["markdown", "plaintext", "policy", "faq"]
+SectionerType = Literal["markdown", "plaintext", "policy", "faq", "ticket", "runbook"]
 ChunkerType = Literal["single", "paragraph", "section_window"]
 
 

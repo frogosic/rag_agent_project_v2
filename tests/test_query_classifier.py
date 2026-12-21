@@ -1,0 +1,10 @@
+from rag.retrieval.query_classifier import is_exact_lookup_query
+
+
+def test_exact_lookup_matches_identifiers_not_ordinary_words() -> None:
+    assert is_exact_lookup_query("SUP-1108")
+    assert is_exact_lookup_query("POST /auth/refresh")
+    assert is_exact_lookup_query("AUTH_REFRESH_TOKEN_TTL")
+    assert not is_exact_lookup_query("benefits")
+    assert not is_exact_lookup_query("Benefits")
+    assert not is_exact_lookup_query("How do refresh tokens work?")

@@ -1,0 +1,321 @@
+{
+  "modes": {
+    "dense": {
+      "total": 14,
+      "passed": 11,
+      "failed": 3,
+      "pass_rate": 78.57142857142857,
+      "expected_misses": 1,
+      "anti_signal_failures": 0,
+      "rank_failures": 3,
+      "avg_source_rank": 1.2857142857142858,
+      "avg_chunk_rank": null,
+      "categories": {
+        "technical_concept": {
+          "total": 1,
+          "passed": 1,
+          "failed": 0,
+          "expected_misses": 0,
+          "anti_signal_failures": 0,
+          "rank_failures": 0,
+          "pass_rate": 100.0
+        },
+        "hr_faq": {
+          "total": 3,
+          "passed": 3,
+          "failed": 0,
+          "expected_misses": 0,
+          "anti_signal_failures": 0,
+          "rank_failures": 0,
+          "pass_rate": 100.0
+        },
+        "exact_identifier": {
+          "total": 4,
+          "passed": 2,
+          "failed": 2,
+          "expected_misses": 1,
+          "anti_signal_failures": 0,
+          "rank_failures": 2,
+          "pass_rate": 50.0
+        },
+        "support_runbook": {
+          "total": 1,
+          "passed": 1,
+          "failed": 0,
+          "expected_misses": 0,
+          "anti_signal_failures": 0,
+          "rank_failures": 0,
+          "pass_rate": 100.0
+        },
+        "technical_fact": {
+          "total": 1,
+          "passed": 1,
+          "failed": 0,
+          "expected_misses": 0,
+          "anti_signal_failures": 0,
+          "rank_failures": 0,
+          "pass_rate": 100.0
+        },
+        "exact_endpoint": {
+          "total": 3,
+          "passed": 2,
+          "failed": 1,
+          "expected_misses": 0,
+          "anti_signal_failures": 0,
+          "rank_failures": 1,
+          "pass_rate": 66.66666666666666
+        },
+        "exact_error_phrase": {
+          "total": 1,
+          "passed": 1,
+          "failed": 0,
+          "expected_misses": 0,
+          "anti_signal_failures": 0,
+          "rank_failures": 0,
+          "pass_rate": 100.0
+        }
+      },
+      "warnings": 0,
+      "rerank_applied_count": 0,
+      "rerank_bypassed_count": 14
+    },
+    "lexical": {
+      "total": 14,
+      "passed": 11,
+      "failed": 3,
+      "pass_rate": 78.57142857142857,
+      "expected_misses": 2,
+      "anti_signal_failures": 0,
+      "rank_failures": 1,
+      "avg_source_rank": 1.25,
+      "avg_chunk_rank": null,
+      "categories": {
+        "technical_concept": {
+          "total": 1,
+          "passed": 0,
+          "failed": 1,
+          "expected_misses": 1,
+          "anti_signal_failures": 0,
+          "rank_failures": 0,
+          "pass_rate": 0.0
+        },
+        "hr_faq": {
+          "total": 3,
+          "passed": 3,
+          "failed": 0,
+          "expected_misses": 0,
+          "anti_signal_failures": 0,
+          "rank_failures": 0,
+          "pass_rate": 100.0
+        },
+        "exact_identifier": {
+          "total": 4,
+          "passed": 4,
+          "failed": 0,
+          "expected_misses": 0,
+          "anti_signal_failures": 0,
+          "rank_failures": 0,
+          "pass_rate": 100.0
+        },
+        "support_runbook": {
+          "total": 1,
+          "passed": 0,
+          "failed": 1,
+          "expected_misses": 1,
+          "anti_signal_failures": 0,
+          "rank_failures": 0,
+          "pass_rate": 0.0
+        },
+        "technical_fact": {
+          "total": 1,
+          "passed": 1,
+          "failed": 0,
+          "expected_misses": 0,
+          "anti_signal_failures": 0,
+          "rank_failures": 0,
+          "pass_rate": 100.0
+        },
+        "exact_endpoint": {
+          "total": 3,
+          "passed": 2,
+          "failed": 1,
+          "expected_misses": 0,
+          "anti_signal_failures": 0,
+          "rank_failures": 1,
+          "pass_rate": 66.66666666666666
+        },
+        "exact_error_phrase": {
+          "total": 1,
+          "passed": 1,
+          "failed": 0,
+          "expected_misses": 0,
+          "anti_signal_failures": 0,
+          "rank_failures": 0,
+          "pass_rate": 100.0
+        }
+      },
+      "warnings": 0,
+      "rerank_applied_count": 0,
+      "rerank_bypassed_count": 14
+    },
+    "hybrid_rrf": {
+      "total": 14,
+      "passed": 12,
+      "failed": 2,
+      "pass_rate": 85.71428571428571,
+      "expected_misses": 1,
+      "anti_signal_failures": 0,
+      "rank_failures": 1,
+      "avg_source_rank": 1.4285714285714286,
+      "avg_chunk_rank": null,
+      "categories": {
+        "technical_concept": {
+          "total": 1,
+          "passed": 0,
+          "failed": 1,
+          "expected_misses": 1,
+          "anti_signal_failures": 0,
+          "rank_failures": 0,
+          "pass_rate": 0.0
+        },
+        "hr_faq": {
+          "total": 3,
+          "passed": 3,
+          "failed": 0,
+          "expected_misses": 0,
+          "anti_signal_failures": 0,
+          "rank_failures": 0,
+          "pass_rate": 100.0
+        },
+        "exact_identifier": {
+          "total": 4,
+          "passed": 4,
+          "failed": 0,
+          "expected_misses": 0,
+          "anti_signal_failures": 0,
+          "rank_failures": 0,
+          "pass_rate": 100.0
+        },
+        "support_runbook": {
+          "total": 1,
+          "passed": 1,
+          "failed": 0,
+          "expected_misses": 0,
+          "anti_signal_failures": 0,
+          "rank_failures": 0,
+          "pass_rate": 100.0
+        },
+        "technical_fact": {
+          "total": 1,
+          "passed": 1,
+          "failed": 0,
+          "expected_misses": 0,
+          "anti_signal_failures": 0,
+          "rank_failures": 0,
+          "pass_rate": 100.0
+        },
+        "exact_endpoint": {
+          "total": 3,
+          "passed": 2,
+          "failed": 1,
+          "expected_misses": 0,
+          "anti_signal_failures": 0,
+          "rank_failures": 1,
+          "pass_rate": 66.66666666666666
+        },
+        "exact_error_phrase": {
+          "total": 1,
+          "passed": 1,
+          "failed": 0,
+          "expected_misses": 0,
+          "anti_signal_failures": 0,
+          "rank_failures": 0,
+          "pass_rate": 100.0
+        }
+      },
+      "warnings": 0,
+      "rerank_applied_count": 0,
+      "rerank_bypassed_count": 14
+    },
+    "hybrid_rrf_rerank": {
+      "total": 14,
+      "passed": 13,
+      "failed": 1,
+      "pass_rate": 92.85714285714286,
+      "expected_misses": 0,
+      "anti_signal_failures": 0,
+      "rank_failures": 1,
+      "avg_source_rank": 1.2142857142857142,
+      "avg_chunk_rank": null,
+      "categories": {
+        "technical_concept": {
+          "total": 1,
+          "passed": 1,
+          "failed": 0,
+          "expected_misses": 0,
+          "anti_signal_failures": 0,
+          "rank_failures": 0,
+          "pass_rate": 100.0
+        },
+        "hr_faq": {
+          "total": 3,
+          "passed": 3,
+          "failed": 0,
+          "expected_misses": 0,
+          "anti_signal_failures": 0,
+          "rank_failures": 0,
+          "pass_rate": 100.0
+        },
+        "exact_identifier": {
+          "total": 4,
+          "passed": 4,
+          "failed": 0,
+          "expected_misses": 0,
+          "anti_signal_failures": 0,
+          "rank_failures": 0,
+          "pass_rate": 100.0
+        },
+        "support_runbook": {
+          "total": 1,
+          "passed": 1,
+          "failed": 0,
+          "expected_misses": 0,
+          "anti_signal_failures": 0,
+          "rank_failures": 0,
+          "pass_rate": 100.0
+        },
+        "technical_fact": {
+          "total": 1,
+          "passed": 1,
+          "failed": 0,
+          "expected_misses": 0,
+          "anti_signal_failures": 0,
+          "rank_failures": 0,
+          "pass_rate": 100.0
+        },
+        "exact_endpoint": {
+          "total": 3,
+          "passed": 2,
+          "failed": 1,
+          "expected_misses": 0,
+          "anti_signal_failures": 0,
+          "rank_failures": 1,
+          "pass_rate": 66.66666666666666
+        },
+        "exact_error_phrase": {
+          "total": 1,
+          "passed": 1,
+          "failed": 0,
+          "expected_misses": 0,
+          "anti_signal_failures": 0,
+          "rank_failures": 0,
+          "pass_rate": 100.0
+        }
+      },
+      "warnings": 0,
+      "rerank_applied_count": 9,
+      "rerank_bypassed_count": 5
+    }
+  },
+  "notes": "All modes ran on one corpus snapshot with top_k=5, branch_depth=15 and fused_depth=15 for hybrid modes."
+}

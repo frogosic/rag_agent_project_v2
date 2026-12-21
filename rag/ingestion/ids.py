@@ -3,7 +3,7 @@ import re
 from pathlib import Path
 
 
-CHUNKING_VERSION = "ids-v2-fullhash"
+CHUNKING_VERSION = "ids-v3-tokenizer"
 
 
 def stable_hash(value: str, length: int = 12) -> str:

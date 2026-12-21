@@ -3,7 +3,7 @@ from pathlib import Path
 
 from rag.config.content_types import ContentTypesConfig
 from rag.domain.documents import Chunk, Document, Section
-from rag.ingestion.chunkers import get_chunker
+from rag.ingestion.chunkers import enforce_chunk_limits, get_chunker
 from rag.ingestion.readers import get_reader
 from rag.ingestion.sectioners import get_sectioner
 
@@ -53,8 +53,11 @@ class IngestionPipeline:
                     config=content_type_config,
                 )
 
-                chunks: list[Chunk] = chunker.chunk(
-                    sections=sections,
+                chunks: list[Chunk] = enforce_chunk_limits(
+                    chunker.chunk(
+                        sections=sections,
+                        config=content_type_config,
+                    ),
                     config=content_type_config,
                 )
 

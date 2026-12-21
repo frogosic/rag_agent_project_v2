@@ -157,7 +157,13 @@ Run the deterministic test suite with:
 uv run pytest
 ```
 
-These tests cover config loading, ingestion, SQLite lexical search, reciprocal rank fusion, a stubbed FastAPI `/ask` path, and an `eval_006` fixture that rejects login-only credit for `POST /auth/refresh`. They do not need provider credentials or live models.
+These tests cover config loading, ingestion, tokenizer-aware chunk limits, SQLite lexical search, reciprocal rank fusion, a stubbed FastAPI `/ask` path, and an `eval_006` fixture that rejects login-only credit for `POST /auth/refresh`. They do not need provider credentials or live models.
+
+Compare retrieval modes on one indexed snapshot with:
+
+```bash
+uv run python -m scripts.eval_all_modes
+```
 
 GitHub Actions runs the same deterministic checks on pushes and pull requests. The model and Qdrant integration workflow is opt-in and starts only from `workflow_dispatch`.
 

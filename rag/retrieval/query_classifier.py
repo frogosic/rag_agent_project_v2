@@ -1,15 +1,23 @@
 import re
 
 
-_EXACT_LOOKUP_PATTERN = re.compile(
-    r"^([A-Z0-9_./:-]+|[A-Z]+\s+/[a-z0-9_./:-]+|[a-z0-9_.:-]+)$"
+_TICKET_PATTERN = re.compile(r"^SUP-\d+$", re.IGNORECASE)
+_ENDPOINT_PATTERN = re.compile(
+    r"^(GET|POST|PUT|PATCH|DELETE)\s+/[A-Za-z0-9_./:-]+$",
+    re.IGNORECASE,
 )
+_ENV_VAR_PATTERN = re.compile(r"^[A-Z][A-Z0-9_]{2,}$")
 
 
 def is_exact_lookup_query(query: str) -> bool:
+    """Return True for ticket IDs, HTTP endpoints, and env-var identifiers."""
     stripped = query.strip()
 
     if not stripped:
         return False
 
-    return bool(_EXACT_LOOKUP_PATTERN.fullmatch(stripped))
+    return bool(
+        _TICKET_PATTERN.fullmatch(stripped)
+        or _ENDPOINT_PATTERN.fullmatch(stripped)
+        or _ENV_VAR_PATTERN.fullmatch(stripped)
+    )

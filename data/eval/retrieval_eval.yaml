@@ -46,7 +46,7 @@ cases:
     expected:
       evidence_any:
         - source: SUP-1108.txt
-          text_contains: 'TICKET ID: SUP-1108'
+          text_contains: 'SUP-1108'
     warnings:
       min_top_score: 0.4
     notes: 'Dense retrieval may be weak here; exact ticket IDs are a lexical case.'
@@ -57,7 +57,7 @@ cases:
     expected:
       evidence_any:
         - source: auth_troubleshooting_runbook.txt
-          text_contains: 'AUTHENTICATION TROUBLESHOOTING RUNBOOK'
+          text_contains: 'auth troubleshooting runbook'
     notes: 'Should retrieve the authentication troubleshooting runbook.'
 
   - id: eval_005_access_token_ttl
@@ -94,7 +94,7 @@ cases:
     expected:
       evidence_any:
         - source: SUP-1108.txt
-          text_contains: 'TICKET ID: SUP-1108'
+          text_contains: 'SUP-1108'
     checks:
       require_rank_lte: 1
     notes: 'Exact support ticket identifier should retrieve the actual ticket, not only related runbook references.'
@@ -148,6 +148,16 @@ cases:
     checks:
       require_rank_lte: 2
     notes: 'Exact endpoint lookup should retrieve the API reference token section.'
+
+  - id: eval_013_faq_tail_parental_interaction
+    query: 'How does medical leave interact with parental leave?'
+    category: hr_faq
+    expected:
+      evidence_any:
+        - source: medical_leave_faq.txt
+          question: 'How does medical leave interact with parental leave?'
+          text_contains: 'Parental leave for bonding with a new child is separate'
+    notes: 'FAQ-tail probe: the supporting answer is the last Q/A pair, not the FAQ preamble.'
 
   - id: eval_012_exact_endpoint_logout
     query: 'POST /auth/logout'

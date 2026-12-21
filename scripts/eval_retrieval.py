@@ -14,14 +14,8 @@ from rag.evaluation.labels import (
     find_evidence_rank,
     resolve_evidence_labels,
 )
-from rag.indexing.embedding_service import EmbeddingService
 from rag.ingestion.pipeline import IngestionPipeline
-from rag.retrieval.hybrid_retriever import HybridRetriever
-from rag.stores.qdrant_store import QdrantStore
-from rag.stores.sqlite_lexical_store import SQLiteLexicalStore
-from rag.retrieval.reranker import CrossEncoderReranker
-from rag.retrieval.reranker_config import DEFAULT_RERANKER_MODEL_NAME
-from rag.retrieval.reranked_hybrid_retriever import RerankedHybridRetriever
+from rag.retrieval.retriever import RetrieveRequest, Retriever
 
 logger = logging.getLogger(__name__)
 
@@ -119,59 +113,17 @@ def retrieve_for_eval(
     filters: dict[str, Any],
     top_k: int,
     mode: str,
-    embedding_service: EmbeddingService,
-    qdrant_store: QdrantStore,
-    lexical_store: SQLiteLexicalStore,
-    hybrid_retriever: HybridRetriever,
+    retriever: Retriever,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    """Retrieve chunks for one eval case using the selected retrieval mode."""
-    if mode == "dense":
-        query_vector = embedding_service.embed_text(query)
-        results = qdrant_store.search(
-            query_vector=query_vector,
-            limit=top_k,
-            filters=filters,
-        )
-
-        return [
-            {
-                **result,
-                "retrieval_mode": "dense",
-            }
-            for result in results
-        ], {"rerank_applied": False}
-
-    if mode == "lexical":
-        return lexical_store.search(
+    """Retrieve chunks for one eval case using the shared retriever."""
+    return retriever.retrieve(
+        RetrieveRequest(
             query=query,
-            limit=top_k,
             filters=filters,
-        ), {"rerank_applied": False}
-
-    if mode == "hybrid_rrf":
-        return hybrid_retriever.search(
-            query=query,
-            limit=top_k,
-            filters=filters,
-        ), {"rerank_applied": False}
-
-    if mode == "hybrid_rrf_rerank":
-        reranker = CrossEncoderReranker(
-            model_name=DEFAULT_RERANKER_MODEL_NAME,
+            top_k=top_k,
+            mode=mode,
         )
-
-        reranked_retriever = RerankedHybridRetriever(
-            hybrid_retriever=hybrid_retriever,
-            reranker=reranker,
-        )
-
-        return reranked_retriever.search(
-            query=query,
-            limit=top_k,
-            filters=filters,
-        )
-
-    raise ValueError(f"Unsupported retrieval mode: {mode}")
+    )
 
 
 def get_result_sources(results: list[dict[str, Any]]) -> list[str]:
@@ -554,24 +506,7 @@ def main() -> int:
 
         resolve_evidence_labels(cases, load_corpus_chunks(project_root))
 
-        embedding_service = EmbeddingService()
-        probe_vector = embedding_service.embed_text("dimension probe")
-
-        qdrant_store = QdrantStore(
-            url="http://localhost:6333",
-            collection_name="rag_chunks",
-            vector_name="dense",
-            vector_size=len(probe_vector),
-        )
-
-        lexical_store = SQLiteLexicalStore(db_path=Path("data/indexes/lexical.sqlite"))
-
-        hybrid_retriever = HybridRetriever(
-            embedding_service=embedding_service,
-            qdrant_store=qdrant_store,
-            lexical_store=lexical_store,
-        )
-
+        retriever = Retriever()
         eval_results: list[dict[str, Any]] = []
 
         for case in cases:
@@ -584,10 +519,7 @@ def main() -> int:
                 filters=filters,
                 top_k=args.top_k,
                 mode=args.mode,
-                embedding_service=embedding_service,
-                qdrant_store=qdrant_store,
-                lexical_store=lexical_store,
-                hybrid_retriever=hybrid_retriever,
+                retriever=retriever,
             )
 
             eval_result = evaluate_case(

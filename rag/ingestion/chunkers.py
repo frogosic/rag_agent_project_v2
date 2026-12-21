@@ -4,24 +4,70 @@ import re
 from rag.config.content_types import ContentTypeConfig
 from rag.domain.documents import Chunk, Section
 from rag.ingestion.ids import make_chunk_id
+from rag.ingestion.token_counter import TokenCounter, get_token_counter
 
 logger = logging.getLogger(__name__)
 
 
-def estimate_tokens(text: str) -> int:
-    """Very rough token estimate.
+def embedding_token_limit(counter: TokenCounter | None = None) -> int:
+    return (counter or get_token_counter()).max_tokens
 
-    Good enough for ingestion baseline.
-    Later we can replace this with tokenizer-specific counting.
-    """
-    return max(1, len(text.split()))
+
+def enforce_chunk_limits(
+    chunks: list[Chunk],
+    config: ContentTypeConfig,
+    counter: TokenCounter | None = None,
+) -> list[Chunk]:
+    """Split any chunk that exceeds the tokenizer-aware embedding limit."""
+    counter = counter or get_token_counter()
+    max_tokens = min(config.chunking.max_tokens, counter.max_tokens)
+    overlap = config.chunking.overlap
+
+    if overlap >= max_tokens:
+        raise ValueError(
+            f"chunking.overlap={overlap} must be smaller than max_tokens={max_tokens}."
+        )
+
+    limited: list[Chunk] = []
+    for chunk in chunks:
+        pieces = counter.split_to_limit(
+            chunk.text,
+            max_tokens=max_tokens,
+            overlap=overlap,
+        )
+        if len(pieces) == 1 and pieces[0] == chunk.text:
+            chunk.metadata["token_count"] = counter.count(chunk.text)
+            limited.append(chunk)
+            continue
+
+        for ordinal, piece in enumerate(pieces):
+            limited.append(
+                Chunk(
+                    id=make_chunk_id(
+                        section_id=chunk.section_id,
+                        ordinal=ordinal,
+                        text=piece,
+                    ),
+                    document_id=chunk.document_id,
+                    section_id=chunk.section_id,
+                    ordinal=ordinal,
+                    text=piece,
+                    metadata={
+                        **chunk.metadata,
+                        "chunk_ordinal": ordinal,
+                        "chunk_strategy": f"{chunk.metadata.get('chunk_strategy', 'chunk')}_token_split",
+                        "token_count": counter.count(piece),
+                    },
+                )
+            )
+
+    return limited
 
 
 class SingleChunker:
-    """Creates one chunk per section."""
+    """Creates one chunk per section, then relies on the tokenizer limit pass."""
 
     def chunk(self, sections: list[Section], config: ContentTypeConfig) -> list[Chunk]:
-        """Treat each section as a single chunk."""
         chunks: list[Chunk] = []
 
         for section in sections:
@@ -54,10 +100,13 @@ class ParagraphChunker:
 
     _PARAGRAPH_SPLIT_RE: re.Pattern[str] = re.compile(r"\n\s*\n+")
 
+    def __init__(self, counter: TokenCounter | None = None) -> None:
+        self.counter = counter or get_token_counter()
+
     def chunk(self, sections: list[Section], config: ContentTypeConfig) -> list[Chunk]:
-        """Split sections into chunks based on paragraphs, respecting max_tokens and overlap."""
         chunks: list[Chunk] = []
-        max_tokens = config.chunking.max_tokens
+        max_tokens = min(config.chunking.max_tokens, self.counter.max_tokens)
+        overlap = config.chunking.overlap
 
         for section in sections:
             paragraphs = [
@@ -67,13 +116,13 @@ class ParagraphChunker:
             ]
 
             current_parts: list[str] = []
-            current_tokens = 0
             chunk_ordinal = 0
 
             for paragraph in paragraphs:
-                paragraph_tokens = estimate_tokens(paragraph)
+                candidate_parts = current_parts + [paragraph]
+                candidate_text = "\n\n".join(candidate_parts).strip()
 
-                if current_parts and current_tokens + paragraph_tokens > max_tokens:
+                if current_parts and self.counter.count(candidate_text) > max_tokens:
                     chunk_text = "\n\n".join(current_parts).strip()
                     chunks.append(
                         self._build_chunk(
@@ -84,11 +133,13 @@ class ParagraphChunker:
                         )
                     )
                     chunk_ordinal += 1
-                    current_parts = []
-                    current_tokens = 0
+                    current_parts = self._overlap_prefix(chunk_text, overlap)
+                    if current_parts and self.counter.count(
+                        "\n\n".join(current_parts + [paragraph])
+                    ) > max_tokens:
+                        current_parts = []
 
                 current_parts.append(paragraph)
-                current_tokens += paragraph_tokens
 
             if current_parts:
                 chunk_text = "\n\n".join(current_parts).strip()
@@ -103,6 +154,25 @@ class ParagraphChunker:
 
         return chunks
 
+    def _overlap_prefix(self, text: str, overlap: int) -> list[str]:
+        if overlap <= 0:
+            return []
+
+        token_ids = self.counter.tokenizer.encode(
+            text,
+            add_special_tokens=False,
+            truncation=False,
+        )
+        if not token_ids:
+            return []
+
+        prefix_ids = token_ids[-overlap:]
+        prefix = self.counter.tokenizer.decode(
+            prefix_ids,
+            skip_special_tokens=True,
+        ).strip()
+        return [prefix] if prefix else []
+
     def _build_chunk(
         self,
         section: Section,
@@ -110,7 +180,6 @@ class ParagraphChunker:
         text: str,
         strategy: str,
     ) -> Chunk:
-        """Helper to build a Chunk with a stable ID."""
         return Chunk(
             id=make_chunk_id(section_id=section.id, ordinal=ordinal, text=text),
             document_id=section.document_id,
@@ -126,22 +195,20 @@ class ParagraphChunker:
 
 
 class SectionWindowChunker:
-    """Chunks sections while preserving section boundaries.
+    """Chunks sections while preserving section boundaries."""
 
-    If a section is below max_tokens, it becomes one chunk.
-    If it is above max_tokens, it falls back to paragraph chunking.
-    """
-
-    def __init__(self) -> None:
-        self._paragraph_chunker = ParagraphChunker()
+    def __init__(self, counter: TokenCounter | None = None) -> None:
+        self.counter = counter or get_token_counter()
+        self._paragraph_chunker = ParagraphChunker(counter=self.counter)
 
     def chunk(self, sections: list[Section], config: ContentTypeConfig) -> list[Chunk]:
         chunks: list[Chunk] = []
+        max_tokens = min(config.chunking.max_tokens, self.counter.max_tokens)
 
         for section in sections:
-            token_count: int = estimate_tokens(section.text)
+            token_count = self.counter.count(section.text)
 
-            if token_count <= config.chunking.max_tokens:
+            if token_count <= max_tokens:
                 chunks.append(
                     Chunk(
                         id=make_chunk_id(
@@ -157,7 +224,7 @@ class SectionWindowChunker:
                             **section.metadata,
                             "chunk_ordinal": 0,
                             "chunk_strategy": "section_window",
-                            "estimated_tokens": token_count,
+                            "token_count": token_count,
                         },
                     )
                 )
@@ -165,17 +232,16 @@ class SectionWindowChunker:
 
             logger.debug(
                 "Section exceeds max_tokens; falling back to paragraph chunking: "
-                "section_id=%s estimated_tokens=%s max_tokens=%s",
+                "section_id=%s token_count=%s max_tokens=%s",
                 section.id,
                 token_count,
-                config.chunking.max_tokens,
+                max_tokens,
             )
 
             section_chunks = self._paragraph_chunker.chunk([section], config)
 
             for chunk in section_chunks:
                 chunk.metadata["chunk_strategy"] = "section_window_paragraph_fallback"
-                chunk.metadata["estimated_tokens"] = estimate_tokens(chunk.text)
 
             chunks.extend(section_chunks)
 
@@ -185,7 +251,6 @@ class SectionWindowChunker:
 def get_chunker(
     chunker_name: str,
 ) -> SingleChunker | ParagraphChunker | SectionWindowChunker:
-    """Factory function to get the appropriate chunker based on the name."""
     if chunker_name == "single":
         return SingleChunker()
 
