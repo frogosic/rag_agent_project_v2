@@ -12,18 +12,19 @@ from rag.evaluation.held_out_answers import (
 from scripts.eval_retrieval import load_eval_cases
 
 
-def test_blank_grades_match_held_out_cases(project_root: Path) -> None:
+def test_grade_sheet_matches_held_out_cases(project_root: Path) -> None:
     cases = load_eval_cases(project_root / "data/eval/held_out.yaml")
     grades = yaml.safe_load(
         (project_root / "data/eval/held_out_grades.yaml").read_text(encoding="utf-8")
     )["grades"]
 
     assert [grade["id"] for grade in grades] == [case["id"] for case in cases]
-    assert blank_grades(cases) == [
-        {key: grade[key] for key in blank_grades([case])[0]}
-        for case, grade in zip(cases, grades, strict=True)
+    assert [grade["answerable"] for grade in grades] == [
+        bool(case["answerable"]) for case in cases
     ]
-    assert not grades_are_complete(grades)
+    for case, grade in zip(cases, grades, strict=True):
+        expected_keys = set(blank_grades([case])[0])
+        assert expected_keys <= set(grade)
 
 
 def test_answer_recording_keeps_manual_grading_separate() -> None:

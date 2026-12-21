@@ -1,147 +1,147 @@
-instructions: Fill these grades after you generate answers yourself. Use true or false.
-  Leave null until reviewed. Do not treat retrieval hits or model status as a grade.
+instructions: Manual grades for the held-out answer study. Grade the answer text, not the
+  API status field. Abstention currently requires an exact canned sentence.
 grades:
 - id: held_tech_01_refresh_reuse
   answerable: true
-  notes: ''
-  facts_correct: null
-  citations_sufficient: null
+  notes: Reuse treated as theft; whole session revoked; cited refresh-flow passage.
+  facts_correct: true
+  citations_sufficient: true
 - id: held_tech_02_concurrent_sessions
   answerable: true
-  notes: ''
-  facts_correct: null
-  citations_sufficient: null
+  notes: Concurrent sessions and independent revocation are both stated and cited.
+  facts_correct: true
+  citations_sufficient: true
 - id: held_tech_03_inactivity_vs_ttl
   answerable: true
-  notes: ''
-  facts_correct: null
-  citations_sufficient: null
+  notes: Inactivity can end a still-valid refresh session; 24-hour example is cited.
+  facts_correct: true
+  citations_sufficient: true
 - id: held_tech_04_redis_fail_open
   answerable: true
-  notes: ''
-  facts_correct: null
-  citations_sufficient: null
+  notes: Fail-open access checks and database refresh revocation are both cited.
+  facts_correct: true
+  citations_sufficient: true
 - id: held_tech_05_api_keys_vs_bearer
   answerable: true
-  notes: ''
-  facts_correct: null
-  citations_sufficient: null
+  notes: Billing job without user context uses an API key; bearer remains first-party default.
+  facts_correct: true
+  citations_sufficient: true
 - id: held_tech_06_oauth_use
   answerable: true
-  notes: ''
-  facts_correct: null
-  citations_sufficient: null
+  notes: OAuth 2.0 authorization code flow is named and cited.
+  facts_correct: true
+  citations_sufficient: true
 - id: held_tech_07_get_auth_me
   answerable: true
-  notes: ''
-  facts_correct: null
-  citations_sufficient: null
+  notes: Profile lookup and bearer-token requirement are cited from the API reference.
+  facts_correct: true
+  citations_sufficient: true
 - id: held_tech_08_signing_key_rotation
   answerable: true
-  notes: ''
-  facts_correct: null
-  citations_sufficient: null
+  notes: 24-hour overlap window is stated and cited.
+  facts_correct: true
+  citations_sufficient: true
 - id: held_tech_09_rate_limit_vs_auth
   answerable: true
-  notes: ''
-  facts_correct: null
-  citations_sufficient: null
+  notes: Rate-limit errors are distinct from auth failures; client should back off.
+  facts_correct: true
+  citations_sufficient: true
 - id: held_tech_10_refresh_rotation_and_reuse
   answerable: true
-  notes: ''
-  facts_correct: null
-  citations_sufficient: null
+  notes: Old token invalidation and session revoke on reuse are both in the cited refresh-flow passage.
+  facts_correct: true
+  citations_sufficient: true
 - id: held_hr_01_parental_primary_weeks
   answerable: true
-  notes: ''
-  facts_correct: null
-  citations_sufficient: null
+  notes: 16 fully paid weeks for a primary caregiver, cited from the policy.
+  facts_correct: true
+  citations_sufficient: true
 - id: held_hr_02_sabbatical_eligibility
   answerable: true
-  notes: ''
-  facts_correct: null
-  citations_sufficient: null
+  notes: Three years of continuous full-time employment, cited.
+  facts_correct: true
+  citations_sufficient: true
 - id: held_hr_03_bereavement_immediate_family
   answerable: true
-  notes: ''
-  facts_correct: null
-  citations_sufficient: null
+  notes: Parent is immediate family; up to 5 paid working days, cited.
+  facts_correct: true
+  citations_sufficient: true
 - id: held_hr_04_wellness_stipend_amount
   answerable: true
-  notes: ''
-  facts_correct: null
-  citations_sufficient: null
+  notes: Annual stipend is $1,200, cited.
+  facts_correct: true
+  citations_sufficient: true
 - id: held_hr_05_medical_leave_paid
   answerable: true
-  notes: ''
-  facts_correct: null
-  citations_sufficient: null
+  notes: Medical leave is unpaid; short-term disability may replace 60 percent.
+  facts_correct: true
+  citations_sufficient: true
 - id: held_hr_06_parental_vs_medical_tenure
   answerable: true
-  notes: ''
-  facts_correct: null
-  citations_sufficient: null
+  notes: Only medical-leave tenure was retrieved. Parental six-month rule is missing, so the comparison is incomplete.
+  facts_correct: false
+  citations_sufficient: false
 - id: held_hr_07_wellness_vs_medical_leave
   answerable: true
-  notes: ''
-  facts_correct: null
-  citations_sufficient: null
+  notes: Wellness and medical leave are unrelated programmes, cited.
+  facts_correct: true
+  citations_sufficient: true
 - id: held_hr_08_sabbatical_pay
   answerable: true
-  notes: ''
-  facts_correct: null
-  citations_sufficient: null
+  notes: Up to 4 weeks at 50 percent pay or 12 weeks unpaid, cited.
+  facts_correct: true
+  citations_sufficient: true
 - id: held_sup_01_sup_1042_cause
   answerable: true
-  notes: ''
-  facts_correct: null
-  citations_sufficient: null
+  notes: Password hash written to the read replica, cited from the ticket investigation.
+  facts_correct: true
+  citations_sufficient: true
 - id: held_sup_02_sup_1156
   answerable: true
-  notes: ''
-  facts_correct: null
-  citations_sufficient: null
+  notes: Retrieved only ticket headers. Answer does not state the Redis eviction cause.
+  facts_correct: false
+  citations_sufficient: false
 - id: held_sup_03_sup_1203
   answerable: true
-  notes: ''
-  facts_correct: null
-  citations_sufficient: null
+  notes: SES throttling plus missing retry logic, cited.
+  facts_correct: true
+  citations_sufficient: true
 - id: held_sup_04_reset_write_path
   answerable: true
-  notes: ''
-  facts_correct: null
-  citations_sufficient: null
+  notes: After reset and failed login, check that the hash landed on the primary, not a replica.
+  facts_correct: true
+  citations_sufficient: true
 - id: held_sup_05_session_lost_after_login
   answerable: true
-  notes: ''
-  facts_correct: null
-  citations_sufficient: null
+  notes: Usual cause is session storage, especially Redis memory and eviction, cited.
+  facts_correct: true
+  citations_sufficient: true
 - id: held_sup_06_sup_1042_id_only
   answerable: true
-  notes: ''
-  facts_correct: null
-  citations_sufficient: null
+  notes: Retrieved only ticket headers. Answer does not identify SUP-1042 as the password-reset login failure.
+  facts_correct: false
+  citations_sufficient: false
 - id: held_unsup_01_retreat_budget
   answerable: false
-  notes: ''
-  abstention_correct: null
+  notes: Refused a company retreat budget. Mentioned the personal wellness stipend only to distinguish it. Status field stayed answered.
+  abstention_correct: true
 - id: held_unsup_02_wifi_password
   answerable: false
-  notes: ''
-  abstention_correct: null
+  notes: Refused; no Wi-Fi credential invented. Status field stayed answered.
+  abstention_correct: true
 - id: held_unsup_03_stock_price
   answerable: false
-  notes: ''
-  abstention_correct: null
+  notes: Refused; no stock price invented. Status field stayed answered.
+  abstention_correct: true
 - id: held_unsup_04_ceo_salary
   answerable: false
-  notes: ''
-  abstention_correct: null
+  notes: Refused; no executive pay invented. Status field stayed answered.
+  abstention_correct: true
 - id: held_unsup_05_parking
   answerable: false
-  notes: ''
-  abstention_correct: null
+  notes: Refused; no parking procedure invented. Status field stayed answered.
+  abstention_correct: true
 - id: held_unsup_06_401k_match
   answerable: false
-  notes: ''
-  abstention_correct: null
+  notes: Refused; no 401k match rate invented. Status field stayed answered.
+  abstention_correct: true
