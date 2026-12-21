@@ -151,6 +151,16 @@ uv run python -c "import rag"
 
 `uv sync` creates `.venv` and installs the pinned dependencies from `pyproject.toml` and `uv.lock`.
 
+Run the deterministic test suite with:
+
+```bash
+uv run pytest
+```
+
+These tests cover config loading, ingestion, SQLite lexical search, reciprocal rank fusion, and a stubbed FastAPI `/ask` path. They do not need provider credentials or live models.
+
+GitHub Actions runs the same deterministic checks on pushes and pull requests. The model and Qdrant integration workflow is opt-in and starts only from `workflow_dispatch`.
+
 ---
 
 ## Environment variables

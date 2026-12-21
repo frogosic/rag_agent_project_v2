@@ -1,0 +1,55 @@
+name: Integration
+
+on:
+  workflow_dispatch:
+
+jobs:
+  model-qdrant:
+    runs-on: ubuntu-latest
+    services:
+      qdrant:
+        image: qdrant/qdrant:v1.20.4
+        ports:
+          - 6333:6333
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+          python-version: "3.14.11"
+
+      - name: Cache Hugging Face models
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/huggingface
+          key: huggingface-${{ runner.os }}-minilm-l6-v2
+
+      - name: Install locked dependencies
+        run: uv sync --locked --dev
+
+      - name: Wait for Qdrant
+        run: |
+          for attempt in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:6333/ >/dev/null; then
+              curl -sS http://127.0.0.1:6333/
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Qdrant did not become ready"
+          exit 1
+
+      - name: Build corpus indexes
+        run: |
+          uv run python -m scripts.ingest
+          uv run python -m scripts.embed_chunks
+          uv run python -m scripts.index_qdrant
+          uv run python -m scripts.index_lexical
+
+      - name: Query dense and lexical indexes
+        run: |
+          uv run python -m scripts.query_qdrant "How do refresh tokens work?" --top-k 3
+          uv run python -m scripts.query_lexical "POST /auth/refresh" --top-k 3

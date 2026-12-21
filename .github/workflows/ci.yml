@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+          python-version: "3.14.11"
+
+      - name: Install locked dependencies
+        run: uv sync --locked --dev
+
+      - name: Validate content-type config
+        run: uv run python -m scripts.check_config
+
+      - name: Run deterministic ingestion
+        run: uv run python -m scripts.ingest
+
+      - name: Run deterministic tests
+        run: uv run pytest
