@@ -5,7 +5,6 @@ import yaml
 
 from rag.evaluation.held_out_answers import (
     blank_grades,
-    grades_are_complete,
     record_answer_result,
     summarize_grades,
 )
