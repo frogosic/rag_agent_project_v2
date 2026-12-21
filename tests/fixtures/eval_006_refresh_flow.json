@@ -1,0 +1,16 @@
+[
+  {
+    "score": 0.68,
+    "retrieval_mode": "dense",
+    "payload": {
+      "chunk_id": "chk_refresh_flow",
+      "source": "session_management.md",
+      "source_path": "data/raw/technical/session_management.md",
+      "content_type": "technical",
+      "domain": "technical",
+      "doc_role": "reference",
+      "section_heading": "Refresh flow",
+      "text": "Refresh flow\n\nWhen an access token expires, the client exchanges the refresh token for a new access token via POST /auth/refresh."
+    }
+  }
+]

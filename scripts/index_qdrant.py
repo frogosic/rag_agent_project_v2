@@ -3,6 +3,11 @@ import logging
 from pathlib import Path
 from typing import Any
 
+from rag.indexing.build_manifest import (
+    DEFAULT_MANIFEST_PATH,
+    compute_build_id,
+    write_build_manifest,
+)
 from rag.stores.qdrant_store import QdrantStore
 
 logger = logging.getLogger(__name__)
@@ -85,6 +90,12 @@ def main() -> None:
         raise ValueError("No embedded chunks found. Nothing to index.")
 
     embedding_dimension = chunks[0]["embedding_dimension"]
+    config_text = Path("config/content_types.yaml").read_text(encoding="utf-8")
+    model_name = str(chunks[0]["embedding_model"])
+    build_id = compute_build_id(chunks, config_text, model_name)
+
+    for chunk in chunks:
+        chunk["build_id"] = build_id
 
     store = QdrantStore(
         url="http://localhost:6333",
@@ -95,6 +106,13 @@ def main() -> None:
 
     store.recreate_collection()
     indexed_count = store.upsert_embedded_chunks(chunks)
+    write_build_manifest(
+        path=DEFAULT_MANIFEST_PATH,
+        build_id=build_id,
+        chunk_ids=[chunk["id"] for chunk in chunks],
+        embedding_model=model_name,
+    )
+    logger.info("build_id: %s", build_id)
 
     logger.info("Indexed %s chunks into Qdrant collection 'rag_chunks'", indexed_count)
 

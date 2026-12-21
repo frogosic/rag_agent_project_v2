@@ -1,6 +1,7 @@
 .env
 .qdrant
 *.sqlite
+/data/indexes/
 venv
 .venv
 REPORT_AND_ROADMAP.md
@@ -26,5 +27,4 @@ build/
 *.whl
 *.tar.gz
 *.zip
-retrieval_eval_dense.json
 

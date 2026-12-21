@@ -16,7 +16,7 @@ logger = logging.getLogger(__name__)
 
 def main() -> None:
     """Run ingestion and write chunks to an inspectable JSONL file."""
-    project_root = Path.cwd()
+    project_root = Path.cwd().resolve()
 
     config_path = project_root / "config/content_types.yaml"
     output_path = project_root / "data/processed/chunks.jsonl"

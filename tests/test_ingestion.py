@@ -32,3 +32,7 @@ def test_ingestion_produces_deterministic_chunks(project_root: Path) -> None:
     assert len(chunk_ids) == len(set(chunk_ids))
     assert all(chunk.text.strip() for chunk in first_run)
     assert all(chunk.metadata.get("source") for chunk in first_run)
+    assert all(
+        str(chunk.metadata.get("source_path", "")).startswith("data/raw/")
+        for chunk in first_run
+    )

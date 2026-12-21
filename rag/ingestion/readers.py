@@ -3,7 +3,11 @@ from pathlib import Path
 
 from rag.config.content_types import ContentTypeConfig
 from rag.domain.documents import Document
-from rag.ingestion.ids import make_document_id
+from rag.ingestion.ids import (
+    canonical_source_key,
+    content_revision,
+    make_document_id,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -20,32 +24,41 @@ class TextReader:
     """
 
     def read(
-        self, source_path: Path, config_name: str, config: ContentTypeConfig
+        self,
+        source_path: Path,
+        config_name: str,
+        config: ContentTypeConfig,
+        project_root: Path,
     ) -> Document:
         """Read the source file and create a Document."""
-        logger.debug("Reading source file: %s", source_path)
+        absolute_path = source_path.resolve()
+        logger.debug("Reading source file: %s", absolute_path)
 
-        text = source_path.read_text(encoding="utf-8").strip()
+        text = absolute_path.read_text(encoding="utf-8").strip()
+        source_key = canonical_source_key(absolute_path, project_root)
+        revision = content_revision(text)
 
         document_id = make_document_id(
             content_type=config_name,
-            source_path=source_path,
+            source_key=source_key,
         )
 
         metadata = dict(config.metadata)
         metadata.update(
             {
-                "source": source_path.name,
-                "source_path": source_path.as_posix(),
-                "doc_format": source_path.suffix.lstrip("."),
+                "source": absolute_path.name,
+                "source_path": source_key,
+                "source_key": source_key,
+                "content_revision": revision,
+                "doc_format": absolute_path.suffix.lstrip("."),
             }
         )
 
         return Document(
             id=document_id,
-            source_path=source_path.as_posix(),
+            source_path=source_key,
             content_type=config_name,
-            title=source_path.stem,
+            title=absolute_path.stem,
             text=text,
             metadata=metadata,
         )

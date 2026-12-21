@@ -45,6 +45,7 @@ class IngestionPipeline:
                     source_path=source_path,
                     config_name=content_type_name,
                     config=content_type_config,
+                    project_root=self.project_root,
                 )
 
                 sections: list[Section] = sectioner.section(
@@ -65,6 +66,13 @@ class IngestionPipeline:
                 )
 
                 all_chunks.extend(chunks)
+
+        chunk_ids = [chunk.id for chunk in all_chunks]
+        duplicate_ids = sorted(
+            {chunk_id for chunk_id in chunk_ids if chunk_ids.count(chunk_id) > 1}
+        )
+        if duplicate_ids:
+            raise ValueError(f"Duplicate chunk IDs after ingestion: {duplicate_ids}")
 
         logger.info("Ingestion completed. Total chunks: %s", len(all_chunks))
         return all_chunks

@@ -22,6 +22,7 @@ class SQLiteLexicalStore:
     def rebuild_from_chunks(
         self,
         chunks_path: Path = Path("data/processed/chunks.jsonl"),
+        build_id: str | None = None,
     ) -> None:
         """Rebuild the lexical index from persisted chunks."""
 
@@ -31,17 +32,52 @@ class SQLiteLexicalStore:
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
 
         chunks: list[dict[str, Any]] = self._load_chunks(chunks_path)
+        if build_id:
+            for chunk in chunks:
+                chunk["build_id"] = build_id
 
         with self._connect() as connection:
             self._drop_tables(connection)
             self._create_tables(connection)
             self._insert_chunks(connection, chunks)
+            if build_id:
+                connection.execute(
+                    "INSERT INTO build_meta (build_id, chunk_count) VALUES (?, ?)",
+                    (build_id, len(chunks)),
+                )
 
         logger.info(
             "Rebuilt SQLite lexical index at %s from %s chunks",
             self.db_path,
             len(chunks),
         )
+
+    def read_build_id(self) -> str | None:
+        """Return the build ID recorded in the lexical index, if present."""
+        if not self.db_path.exists():
+            return None
+
+        with self._connect() as connection:
+            row = connection.execute(
+                "SELECT build_id FROM build_meta LIMIT 1"
+            ).fetchone()
+
+        if row is None:
+            return None
+
+        return str(row["build_id"])
+
+    def list_indexed_chunk_ids(self) -> list[str]:
+        """Return chunk IDs currently stored in the lexical index."""
+        if not self.db_path.exists():
+            return []
+
+        with self._connect() as connection:
+            rows = connection.execute(
+                "SELECT chunk_id FROM chunks ORDER BY chunk_id"
+            ).fetchall()
+
+        return [str(row["chunk_id"]) for row in rows]
 
     def search(
         self,
@@ -79,6 +115,8 @@ class SQLiteLexicalStore:
                 chunks.doc_role,
                 chunks.document_id,
                 chunks.section_id,
+                chunks.section_heading,
+                chunks.build_id,
                 chunks.text,
                 bm25(chunk_fts) AS raw_score
             FROM chunk_fts
@@ -126,6 +164,7 @@ class SQLiteLexicalStore:
         """Drop existing lexical index tables."""
         connection.execute("DROP TABLE IF EXISTS chunk_fts")
         connection.execute("DROP TABLE IF EXISTS chunks")
+        connection.execute("DROP TABLE IF EXISTS build_meta")
 
     @staticmethod
     def _create_tables(connection: sqlite3.Connection) -> None:
@@ -141,7 +180,18 @@ class SQLiteLexicalStore:
                 doc_role TEXT,
                 document_id TEXT,
                 section_id TEXT,
+                section_heading TEXT,
+                build_id TEXT,
                 text TEXT NOT NULL
+            )
+            """
+        )
+
+        connection.execute(
+            """
+            CREATE TABLE build_meta (
+                build_id TEXT PRIMARY KEY,
+                chunk_count INTEGER NOT NULL
             )
             """
         )
@@ -178,6 +228,9 @@ class SQLiteLexicalStore:
             "doc_role": chunk.get("doc_role") or metadata.get("doc_role"),
             "document_id": chunk.get("document_id") or metadata.get("document_id"),
             "section_id": chunk.get("section_id") or metadata.get("section_id"),
+            "section_heading": chunk.get("section_heading")
+            or metadata.get("section_heading"),
+            "build_id": chunk.get("build_id") or metadata.get("build_id"),
             "text": chunk.get("text") or "",
         }
 
@@ -209,9 +262,11 @@ class SQLiteLexicalStore:
                 doc_role,
                 document_id,
                 section_id,
+                section_heading,
+                build_id,
                 text
             )
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
                 chunk_id,
@@ -222,6 +277,8 @@ class SQLiteLexicalStore:
                 chunk.get("doc_role"),
                 chunk.get("document_id"),
                 chunk.get("section_id"),
+                chunk.get("section_heading"),
+                chunk.get("build_id"),
                 chunk.get("text") or "",
             ),
         )
@@ -294,6 +351,8 @@ class SQLiteLexicalStore:
                 "doc_role": row["doc_role"],
                 "document_id": row["document_id"],
                 "section_id": row["section_id"],
+                "section_heading": row["section_heading"],
+                "build_id": row["build_id"],
                 "text": row["text"],
             },
         }

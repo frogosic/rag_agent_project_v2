@@ -1,13 +1,21 @@
 import argparse
 import logging
 import json
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
 import yaml
 
+from rag.config.content_types import load_content_types_config
+from rag.evaluation.labels import (
+    UnresolvedLabelError,
+    find_evidence_rank,
+    resolve_evidence_labels,
+)
 from rag.indexing.embedding_service import EmbeddingService
+from rag.ingestion.pipeline import IngestionPipeline
 from rag.retrieval.hybrid_retriever import HybridRetriever
 from rag.stores.qdrant_store import QdrantStore
 from rag.stores.sqlite_lexical_store import SQLiteLexicalStore
@@ -92,14 +100,18 @@ def validate_case(case: dict[str, Any]) -> None:
     if not isinstance(expected, dict):
         raise ValueError(f"Eval case {case['id']} has invalid expected block.")
 
-    has_source_expectation = bool(expected.get("sources_any"))
-    has_chunk_expectation = bool(expected.get("chunk_ids_any"))
+    evidence_labels = expected.get("evidence_any")
 
-    if not has_source_expectation and not has_chunk_expectation:
+    if not isinstance(evidence_labels, list) or not evidence_labels:
         raise ValueError(
-            f"Eval case {case['id']} must define at least one of: "
-            "expected.sources_any or expected.chunk_ids_any."
+            f"Eval case {case['id']} must define expected.evidence_any."
         )
+
+    for label in evidence_labels:
+        if not isinstance(label, dict) or not label.get("source"):
+            raise ValueError(
+                f"Eval case {case['id']} has an invalid evidence label: {label}"
+            )
 
 
 def retrieve_for_eval(
@@ -240,7 +252,10 @@ def evaluate_case(
     checks = case.get("checks", {}) or {}
     require_rank_lte = checks.get("require_rank_lte")
 
-    expected_sources = set(expected.get("sources_any", []))
+    evidence_labels = list(expected.get("evidence_any", []))
+    expected_sources = {
+        label["source"] for label in evidence_labels if label.get("source")
+    }
     expected_chunk_ids = set(expected.get("chunk_ids_any", []))
     anti_signal_sources = set(anti_signals.get("sources", []))
 
@@ -249,9 +264,11 @@ def evaluate_case(
 
     source_rank = find_first_rank(result_sources, expected_sources)
     chunk_rank = find_first_rank(result_chunk_ids, expected_chunk_ids)
+    evidence_rank = find_evidence_rank(results, evidence_labels)
 
     source_hit = source_rank is not None
     chunk_hit = chunk_rank is not None
+    evidence_hit = evidence_rank is not None
 
     anti_signal_result_sources = limit_values(
         result_sources,
@@ -279,12 +296,8 @@ def evaluate_case(
                 f"top_score {top_score:.4f} is below min_top_score {min_top_score:.4f}"
             )
 
-    if expected_chunk_ids:
-        expected_hit = chunk_hit
-        expected_rank = chunk_rank
-    else:
-        expected_hit = source_hit
-        expected_rank = source_rank
+    expected_hit = evidence_hit
+    expected_rank = evidence_rank
 
     rank_requirement_met = True
 
@@ -303,8 +316,11 @@ def evaluate_case(
         "passed": passed,
         "source_hit": source_hit,
         "chunk_hit": chunk_hit,
+        "evidence_hit": evidence_hit,
         "source_rank": source_rank,
         "chunk_rank": chunk_rank,
+        "evidence_rank": evidence_rank,
+        "expected_evidence": evidence_labels,
         "expected_sources": sorted(expected_sources),
         "expected_chunk_ids": sorted(expected_chunk_ids),
         "result_sources": result_sources,
@@ -505,82 +521,113 @@ def write_results(
     logger.info("Wrote eval results to %s", path)
 
 
-def main() -> None:
+def load_corpus_chunks(project_root: Path) -> list[dict[str, Any]]:
+    """Ingest the current corpus so evidence labels resolve against live chunks."""
+    config = load_content_types_config(project_root / "config/content_types.yaml")
+    pipeline = IngestionPipeline(config=config, project_root=project_root)
+    chunks = pipeline.run()
+
+    return [
+        {
+            "id": chunk.id,
+            "text": chunk.text,
+            "metadata": chunk.metadata,
+        }
+        for chunk in chunks
+    ]
+
+
+def main() -> int:
     logging.basicConfig(
         level=logging.INFO,
         format="%(levelname)s:%(name)s:%(message)s",
     )
 
     args = parse_args()
+    project_root = Path.cwd().resolve()
 
-    cases = load_eval_cases(args.eval_path)
+    try:
+        cases = load_eval_cases(args.eval_path)
 
-    for case in cases:
-        validate_case(case)
+        for case in cases:
+            validate_case(case)
 
-    embedding_service = EmbeddingService()
+        resolve_evidence_labels(cases, load_corpus_chunks(project_root))
 
-    probe_vector = embedding_service.embed_text("dimension probe")
+        embedding_service = EmbeddingService()
+        probe_vector = embedding_service.embed_text("dimension probe")
 
-    qdrant_store = QdrantStore(
-        url="http://localhost:6333",
-        collection_name="rag_chunks",
-        vector_name="dense",
-        vector_size=len(probe_vector),
-    )
+        qdrant_store = QdrantStore(
+            url="http://localhost:6333",
+            collection_name="rag_chunks",
+            vector_name="dense",
+            vector_size=len(probe_vector),
+        )
 
-    lexical_store = SQLiteLexicalStore(db_path=Path("data/indexes/lexical.sqlite"))
+        lexical_store = SQLiteLexicalStore(db_path=Path("data/indexes/lexical.sqlite"))
 
-    hybrid_retriever = HybridRetriever(
-        embedding_service=embedding_service,
-        qdrant_store=qdrant_store,
-        lexical_store=lexical_store,
-    )
-
-    eval_results: list[dict[str, Any]] = []
-
-    for case in cases:
-        logger.info("Evaluating case: %s", case["id"])
-
-        filters = case.get("filters") or {}
-
-        search_results, retrieval_debug = retrieve_for_eval(
-            query=case["query"],
-            filters=filters,
-            top_k=args.top_k,
-            mode=args.mode,
+        hybrid_retriever = HybridRetriever(
             embedding_service=embedding_service,
             qdrant_store=qdrant_store,
             lexical_store=lexical_store,
-            hybrid_retriever=hybrid_retriever,
         )
 
-        eval_result = evaluate_case(
-            case=case,
-            results=search_results,
+        eval_results: list[dict[str, Any]] = []
+
+        for case in cases:
+            logger.info("Evaluating case: %s", case["id"])
+
+            filters = case.get("filters") or {}
+
+            search_results, retrieval_debug = retrieve_for_eval(
+                query=case["query"],
+                filters=filters,
+                top_k=args.top_k,
+                mode=args.mode,
+                embedding_service=embedding_service,
+                qdrant_store=qdrant_store,
+                lexical_store=lexical_store,
+                hybrid_retriever=hybrid_retriever,
+            )
+
+            eval_result = evaluate_case(
+                case=case,
+                results=search_results,
+                retrieval_mode=args.mode,
+            )
+
+            eval_result["rerank_applied"] = retrieval_debug["rerank_applied"]
+
+            eval_results.append(eval_result)
+            log_case_result(eval_result)
+
+        summary = build_summary(eval_results)
+        log_summary(summary)
+
+        results_path = args.results_path or Path(
+            f"data/eval/results/retrieval_eval_{args.mode}.json"
+        )
+
+        write_results(
+            path=results_path,
+            summary=summary,
+            results=eval_results,
             retrieval_mode=args.mode,
+            top_k=args.top_k,
         )
+    except UnresolvedLabelError:
+        logger.exception("Eval labels could not be resolved against the current corpus.")
+        return 2
+    except Exception:
+        logger.exception("Retrieval evaluation failed due to an infrastructure error.")
+        return 2
 
-        eval_result["rerank_applied"] = retrieval_debug["rerank_applied"]
+    if summary["failed"]:
+        logger.error("Retrieval evaluation failed %s case(s).", summary["failed"])
+        return 1
 
-        eval_results.append(eval_result)
-        log_case_result(eval_result)
-
-    summary = build_summary(eval_results)
-    log_summary(summary)
-
-    results_path = args.results_path or Path(
-        f"data/eval/results/retrieval_eval_{args.mode}.json"
-    )
-
-    write_results(
-        path=results_path,
-        summary=summary,
-        results=eval_results,
-        retrieval_mode=args.mode,
-        top_k=args.top_k,
-    )
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

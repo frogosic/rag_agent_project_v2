@@ -2,6 +2,7 @@ import logging
 from pathlib import Path
 from typing import Any
 
+from rag.indexing.build_manifest import assert_index_builds_match
 from rag.indexing.embedding_service import EmbeddingService
 from rag.stores.qdrant_store import QdrantStore
 from rag.retrieval.rrf import reciprocal_rank_fusion
@@ -55,6 +56,13 @@ class HybridRetriever:
 
         filters = filters or {}
         candidate_limit = candidate_limit or max(limit * 3, 10)
+
+        assert_index_builds_match(
+            qdrant_build_id=self.qdrant_store.read_build_id(),
+            lexical_build_id=self.lexical_store.read_build_id(),
+            qdrant_chunk_ids=self.qdrant_store.list_indexed_chunk_ids(),
+            lexical_chunk_ids=self.lexical_store.list_indexed_chunk_ids(),
+        )
 
         logger.info(
             "Running hybrid retrieval | query=%s | limit=%s | candidate_limit=%s | filters=%s",

@@ -104,6 +104,50 @@ class QdrantStore:
             "ready": collection_exists,
         }
 
+    def list_indexed_chunk_ids(self) -> list[str]:
+        """Return chunk IDs currently stored in the collection."""
+        if not self.collection_exists():
+            return []
+
+        chunk_ids: list[str] = []
+        offset = None
+
+        while True:
+            points, offset = self.client.scroll(
+                collection_name=self.collection_name,
+                limit=128,
+                offset=offset,
+                with_payload=True,
+                with_vectors=False,
+            )
+            for point in points:
+                payload = point.payload or {}
+                chunk_id = payload.get("chunk_id")
+                if chunk_id:
+                    chunk_ids.append(str(chunk_id))
+            if offset is None:
+                break
+
+        return chunk_ids
+
+    def read_build_id(self) -> str | None:
+        """Return the build ID stored on indexed points, if present."""
+        if not self.collection_exists():
+            return None
+
+        points, _offset = self.client.scroll(
+            collection_name=self.collection_name,
+            limit=1,
+            with_payload=True,
+            with_vectors=False,
+        )
+        if not points:
+            return None
+
+        payload = points[0].payload or {}
+        build_id = payload.get("build_id")
+        return str(build_id) if build_id else None
+
     def _chunk_to_point(self, chunk: dict[str, Any]) -> PointStruct:
         """Convert an embedded chunk dictionary into a Qdrant PointStruct for upserting."""
 
@@ -153,9 +197,13 @@ class QdrantStore:
             "embedding_dimension": chunk.get("embedding_dimension"),
             "source": metadata.get("source"),
             "source_path": metadata.get("source_path"),
+            "source_key": metadata.get("source_key"),
+            "content_revision": metadata.get("content_revision"),
+            "section_heading": metadata.get("section_heading"),
             "content_type": metadata.get("content_type"),
             "domain": metadata.get("domain"),
             "doc_role": metadata.get("doc_role"),
+            "build_id": chunk.get("build_id") or metadata.get("build_id"),
             "metadata": metadata,
         }
 

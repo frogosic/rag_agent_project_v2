@@ -1,0 +1,16 @@
+[
+  {
+    "score": 0.71,
+    "retrieval_mode": "dense",
+    "payload": {
+      "chunk_id": "chk_login_only",
+      "source": "auth_api_reference.md",
+      "source_path": "data/raw/technical/auth_api_reference.md",
+      "content_type": "technical",
+      "domain": "technical",
+      "doc_role": "reference",
+      "section_heading": "POST /auth/login",
+      "text": "POST /auth/login\n\nExchange user credentials for an access token and refresh token."
+    }
+  }
+]

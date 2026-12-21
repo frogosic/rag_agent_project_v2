@@ -157,7 +157,7 @@ Run the deterministic test suite with:
 uv run pytest
 ```
 
-These tests cover config loading, ingestion, SQLite lexical search, reciprocal rank fusion, and a stubbed FastAPI `/ask` path. They do not need provider credentials or live models.
+These tests cover config loading, ingestion, SQLite lexical search, reciprocal rank fusion, a stubbed FastAPI `/ask` path, and an `eval_006` fixture that rejects login-only credit for `POST /auth/refresh`. They do not need provider credentials or live models.
 
 GitHub Actions runs the same deterministic checks on pushes and pull requests. The model and Qdrant integration workflow is opt-in and starts only from `workflow_dispatch`.
 
@@ -304,9 +304,10 @@ rag/ingestion/ids.py
 Current strategy:
 
 ```text
-document ID = content type + source path hash
-section ID  = document ID + ordinal + heading slug + short content hash
-chunk ID    = section ID + ordinal + short content hash
+source key  = corpus-relative path
+document ID = content type + source key hash
+section ID  = document ID + ordinal + heading slug + full-content hash
+chunk ID    = section ID + ordinal + full-content hash
 ```
 
 Qdrant point IDs are deterministic UUIDv5 values derived from chunk IDs.
@@ -508,8 +509,9 @@ data/eval/results/retrieval_eval_dense.json
 
 The eval runner supports:
 
-- expected source checks
-- expected chunk ID checks
+- evidence labels by source plus heading, question, or text span
+- unresolved-label checks before scoring
+- nonzero exit on failed cases
 - rank tracking
 - rank requirements
 - anti-signals
@@ -530,10 +532,10 @@ Example eval case:
     doc_role: faq
 
   expected:
-    sources_any:
-      - medical_leave_faq.txt
-    chunk_ids_any:
-      - chk_sec_doc_hr_faq_medical_leave_faq_...
+    evidence_any:
+      - source: medical_leave_faq.txt
+        question: "Who is eligible for medical leave?"
+        text_contains: "twelve months of employment"
 
   checks:
     require_rank_lte: 1
