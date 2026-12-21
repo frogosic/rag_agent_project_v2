@@ -29,7 +29,7 @@ class AnswerService:
     def __init__(
         self,
         llm_client: LLMClient | None = None,
-        max_tokens: int = 1024,
+        max_tokens: int = 4096,
         context_char_budget: int = DEFAULT_CONTEXT_CHAR_BUDGET,
     ) -> None:
         self.llm_client = llm_client or get_llm_client()

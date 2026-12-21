@@ -16,7 +16,7 @@ logger = logging.getLogger(__name__)
 ProviderName = Literal["anthropic", "openai", "ollama"]
 
 DEFAULT_LLM_PROVIDER = "anthropic"
-DEFAULT_ANTHROPIC_MODEL = "claude-opus-4-7"
+DEFAULT_ANTHROPIC_MODEL = "claude-haiku-5-5"
 DEFAULT_OPENAI_MODEL = "gpt-5.1"
 DEFAULT_OLLAMA_MODEL = "llama3.1"
 
@@ -61,7 +61,7 @@ class LLMClient:
     def complete(
         self,
         messages: list[MessageParam],
-        max_tokens: int = 1024,
+        max_tokens: int = 4096,
         system: str | None = None,
     ) -> str:
         """Run a plain text completion."""

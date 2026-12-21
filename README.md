@@ -179,7 +179,7 @@ Anthropic example:
 
 ```env
 LLM_PROVIDER=anthropic
-LLM_MODEL=claude-opus-4-7
+LLM_MODEL=claude-haiku-5-5
 ANTHROPIC_API_KEY=your_key_here
 ```
 
@@ -595,7 +595,7 @@ Provider selection is controlled by environment variables:
 
 ```env
 LLM_PROVIDER=anthropic
-LLM_MODEL=claude-opus-4-7
+LLM_MODEL=claude-haiku-5-5
 ```
 
 The rest of the application should depend on `LLMClient`, not provider SDKs directly.
