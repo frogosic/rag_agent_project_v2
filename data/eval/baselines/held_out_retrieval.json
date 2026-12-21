@@ -1,0 +1,1879 @@
+{
+  "build_id": "fb4396b045be8006",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "top_k": 5,
+  "sample_size": {
+    "answerable": 24,
+    "unsupported": 6
+  },
+  "notes": [
+    "Dense remains the default: it reached 24/24 Hit@5 with lower latency than hybrid modes.",
+    "held_hr_06_parental_vs_medical_tenure retrieved only the medical-leave label under dense and hybrid.",
+    "Unsupported queries still returned retrieved passages; retrieval hits are not abstentions.",
+    "Two support labels are identifier-only and are weaker evidence checks.",
+    "Answer generation and manual grading are a separate user-run step."
+  ],
+  "modes": {
+    "dense": {
+      "summary": {
+        "overall": {
+          "n": 24,
+          "hit_at_1": 18,
+          "hit_at_5": 24,
+          "mrr_at_5": 0.8382,
+          "all_labels_at_5": 23,
+          "median_ms": 11.26
+        },
+        "technical": {
+          "n": 10,
+          "hit_at_1": 10,
+          "hit_at_5": 10,
+          "mrr_at_5": 1.0,
+          "all_labels_at_5": 10,
+          "median_ms": 13.33
+        },
+        "hr": {
+          "n": 8,
+          "hit_at_1": 5,
+          "hit_at_5": 8,
+          "mrr_at_5": 0.7812,
+          "all_labels_at_5": 7,
+          "median_ms": 10.54
+        },
+        "support": {
+          "n": 6,
+          "hit_at_1": 3,
+          "hit_at_5": 6,
+          "mrr_at_5": 0.6444,
+          "all_labels_at_5": 6,
+          "median_ms": 9.31
+        }
+      },
+      "results": [
+        {
+          "id": "held_tech_01_refresh_reuse",
+          "category": "technical",
+          "chunk_ids": [
+            "chk_sec_doc_technical_session_management_00274fea9d66_0002_refresh-flow_1a8269980048_0000_1a8269980048",
+            "chk_sec_doc_technical_session_management_00274fea9d66_0003_session-expiration_faef83dd2a35_0001_9380c43c17e9",
+            "chk_sec_doc_technical_session_management_00274fea9d66_0004_token-revocation_b8289cac69c3_0000_b8289cac69c3",
+            "chk_sec_doc_technical_auth_configuration_12f1c049312f_0002_token-ttl-policy_b8e1a126cfec_0000_b8e1a126cfec",
+            "chk_sec_doc_technical_session_management_00274fea9d66_0003_session-expiration_faef83dd2a35_0000_b1d81fc03e36"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_tech_02_concurrent_sessions",
+          "category": "technical",
+          "chunk_ids": [
+            "chk_sec_doc_technical_session_management_00274fea9d66_0001_session-model_b6a1b3451f3a_0000_b6a1b3451f3a",
+            "chk_sec_doc_technical_auth_overview_0d9882072fa0_0000_section_bec3db635f9b_0000_bec3db635f9b",
+            "chk_sec_doc_technical_session_management_00274fea9d66_0003_session-expiration_faef83dd2a35_0001_9380c43c17e9",
+            "chk_sec_doc_technical_auth_overview_0d9882072fa0_0001_authentication-vs-authorization_88c137672c2b_0000_88c137672c2b",
+            "chk_sec_doc_technical_session_management_00274fea9d66_0003_session-expiration_faef83dd2a35_0000_b1d81fc03e36"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_tech_03_inactivity_vs_ttl",
+          "category": "technical",
+          "chunk_ids": [
+            "chk_sec_doc_technical_session_management_00274fea9d66_0003_session-expiration_faef83dd2a35_0001_9380c43c17e9",
+            "chk_sec_doc_technical_session_management_00274fea9d66_0003_session-expiration_faef83dd2a35_0000_b1d81fc03e36",
+            "chk_sec_doc_technical_session_management_00274fea9d66_0002_refresh-flow_1a8269980048_0000_1a8269980048",
+            "chk_sec_doc_technical_session_management_00274fea9d66_0001_session-model_b6a1b3451f3a_0000_b6a1b3451f3a",
+            "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0003_post-auth-logout_f8447a824b85_0000_f8447a824b85"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_tech_04_redis_fail_open",
+          "category": "technical",
+          "chunk_ids": [
+            "chk_sec_doc_technical_session_management_00274fea9d66_0004_token-revocation_b8289cac69c3_0000_b8289cac69c3",
+            "chk_sec_doc_technical_auth_configuration_12f1c049312f_0001_environment-variables_d37b4604f924_0001_0157062aa397",
+            "chk_sec_doc_technical_session_management_00274fea9d66_0002_refresh-flow_1a8269980048_0000_1a8269980048",
+            "chk_sec_doc_technical_session_management_00274fea9d66_0003_session-expiration_faef83dd2a35_0001_9380c43c17e9",
+            "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0002_symptom-2-some-users-can-log-in-others-cannot_7dde8d5d7ac8_0000_7dde8d5d7ac8"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_tech_05_api_keys_vs_bearer",
+          "category": "technical",
+          "chunk_ids": [
+            "chk_sec_doc_technical_auth_overview_0d9882072fa0_0003_when-to-use-which-method_14ff12b0822b_0000_14ff12b0822b",
+            "chk_sec_doc_technical_auth_configuration_12f1c049312f_0003_key-rotation_35cb710ee9dd_0000_35cb710ee9dd",
+            "chk_sec_doc_technical_auth_overview_0d9882072fa0_0002_supported-authentication-methods_f512876def22_0000_f512876def22",
+            "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0002_post-auth-token_42bead2e4f30_0000_42bead2e4f30",
+            "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0000_section_31b4c9fa9e1b_0000_31b4c9fa9e1b"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_tech_06_oauth_use",
+          "category": "technical",
+          "chunk_ids": [
+            "chk_sec_doc_technical_auth_overview_0d9882072fa0_0002_supported-authentication-methods_f512876def22_0000_f512876def22",
+            "chk_sec_doc_technical_auth_overview_0d9882072fa0_0000_section_bec3db635f9b_0000_bec3db635f9b",
+            "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0000_section_31b4c9fa9e1b_0000_31b4c9fa9e1b",
+            "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0002_post-auth-token_42bead2e4f30_0000_42bead2e4f30",
+            "chk_sec_doc_technical_auth_overview_0d9882072fa0_0001_authentication-vs-authorization_88c137672c2b_0000_88c137672c2b"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_tech_07_get_auth_me",
+          "category": "technical",
+          "chunk_ids": [
+            "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0004_get-auth-me_0ff8a41cc8a1_0000_0ff8a41cc8a1",
+            "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0000_section_31b4c9fa9e1b_0000_31b4c9fa9e1b",
+            "chk_sec_doc_technical_auth_overview_0d9882072fa0_0001_authentication-vs-authorization_88c137672c2b_0000_88c137672c2b",
+            "chk_sec_doc_technical_auth_overview_0d9882072fa0_0000_section_bec3db635f9b_0000_bec3db635f9b",
+            "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0002_post-auth-token_42bead2e4f30_0000_42bead2e4f30"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_tech_08_signing_key_rotation",
+          "category": "technical",
+          "chunk_ids": [
+            "chk_sec_doc_technical_auth_configuration_12f1c049312f_0003_key-rotation_35cb710ee9dd_0000_35cb710ee9dd",
+            "chk_sec_doc_support_ticket_SUP-1108_a1bb46510493_0008_root-cause_05d9e89f9d97_0000_05d9e89f9d97",
+            "chk_sec_doc_technical_auth_configuration_12f1c049312f_0001_environment-variables_d37b4604f924_0000_7c32bf93fd24",
+            "chk_sec_doc_technical_auth_overview_0d9882072fa0_0002_supported-authentication-methods_f512876def22_0000_f512876def22",
+            "chk_sec_doc_support_ticket_SUP-1108_a1bb46510493_0010_prevention_1985e395f4f5_0000_1985e395f4f5"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_tech_09_rate_limit_vs_auth",
+          "category": "technical",
+          "chunk_ids": [
+            "chk_sec_doc_technical_auth_overview_0d9882072fa0_0004_failure-modes_728cf0f89265_0000_728cf0f89265",
+            "chk_sec_doc_technical_session_management_00274fea9d66_0002_refresh-flow_1a8269980048_0000_1a8269980048",
+            "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0005_error-codes_1f8a4940a22a_0000_2a378a5a89bd",
+            "chk_sec_doc_technical_auth_configuration_12f1c049312f_0002_token-ttl-policy_b8e1a126cfec_0000_b8e1a126cfec",
+            "chk_sec_doc_technical_session_management_00274fea9d66_0003_session-expiration_faef83dd2a35_0000_b1d81fc03e36"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_tech_10_refresh_rotation_and_reuse",
+          "category": "technical",
+          "chunk_ids": [
+            "chk_sec_doc_technical_session_management_00274fea9d66_0002_refresh-flow_1a8269980048_0000_1a8269980048",
+            "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0001_post-auth-login_24449efd25be_0000_24449efd25be",
+            "chk_sec_doc_technical_session_management_00274fea9d66_0003_session-expiration_faef83dd2a35_0001_9380c43c17e9",
+            "chk_sec_doc_technical_session_management_00274fea9d66_0003_session-expiration_faef83dd2a35_0000_b1d81fc03e36",
+            "chk_sec_doc_technical_session_management_00274fea9d66_0004_token-revocation_b8289cac69c3_0000_b8289cac69c3"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "held_hr_01_parental_primary_weeks",
+          "category": "hr",
+          "chunk_ids": [
+            "chk_sec_doc_hr_policy_parental_leave_policy_52a6d686b758_0003_3-1-primary-caregiver_01c259203861_0000_01c259203861",
+            "chk_sec_doc_hr_policy_parental_leave_policy_52a6d686b758_0004_3-2-secondary-caregiver_d797d527aacd_0000_d797d527aacd",
+            "chk_sec_doc_hr_policy_parental_leave_policy_52a6d686b758_0002_2-eligibility_5a0aebacd82e_0000_5a0aebacd82e",
+            "chk_sec_doc_hr_policy_parental_leave_policy_52a6d686b758_0000_section_2f7ef99d36d1_0000_2f7ef99d36d1",
+            "chk_sec_doc_hr_policy_bereavment_leave_policy_80ed565d3c51_0003_3-1-immediate-family_2be2c3872536_0000_2be2c3872536"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_hr_02_sabbatical_eligibility",
+          "category": "hr",
+          "chunk_ids": [
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0003_3-1-duration_b11036c75fd3_0000_b11036c75fd3",
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0005_3-3-frequency_bb6867d38ff5_0000_bb6867d38ff5",
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0006_4-notification-requirements_3ebefa05d450_0000_3ebefa05d450",
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0002_2-eligibility_2c59fe7fe9f3_0000_2c59fe7fe9f3",
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0004_3-2-compensation_c6d602c0625f_0000_c6d602c0625f"
+          ],
+          "rank": 4,
+          "label_ranks": [
+            4
+          ]
+        },
+        {
+          "id": "held_hr_03_bereavement_immediate_family",
+          "category": "hr",
+          "chunk_ids": [
+            "chk_sec_doc_hr_policy_bereavment_leave_policy_80ed565d3c51_0004_3-2-extended-family-and-close-relations_175e4850afc7_0000_175e4850afc7",
+            "chk_sec_doc_hr_policy_bereavment_leave_policy_80ed565d3c51_0003_3-1-immediate-family_2be2c3872536_0000_2be2c3872536",
+            "chk_sec_doc_hr_policy_parental_leave_policy_52a6d686b758_0003_3-1-primary-caregiver_01c259203861_0000_01c259203861",
+            "chk_sec_doc_hr_policy_parental_leave_policy_52a6d686b758_0004_3-2-secondary-caregiver_d797d527aacd_0000_d797d527aacd",
+            "chk_sec_doc_hr_policy_bereavment_leave_policy_80ed565d3c51_0000_section_bb46a4122cac_0000_bb46a4122cac"
+          ],
+          "rank": 2,
+          "label_ranks": [
+            2
+          ]
+        },
+        {
+          "id": "held_hr_04_wellness_stipend_amount",
+          "category": "hr",
+          "chunk_ids": [
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0002_what-s-covered-under-the-wellness-stipend_b048c799d22e_0000_b048c799d22e",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0005_does-the-stipend-roll-over-year-to-year_f02dce898624_0000_f02dce898624",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0009_is-the-stipend-taxable_807cd4023527_0000_807cd4023527",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0003_what-is-not-covered_1fb979ae6c47_0000_1fb979ae6c47",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0007_are-mental-health-benefits-covered_84b7348a7085_0000_84b7348a7085"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_hr_05_medical_leave_paid",
+          "category": "hr",
+          "chunk_ids": [
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0003_is-medical-leave-paid_98fce249d511_0000_98fce249d511",
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0001_who-is-eligible-for-medical-leave_dc04a0e9078f_0000_dc04a0e9078f",
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0002_how-much-medical-leave-can-i-take_11ad68d18d03_0000_11ad68d18d03",
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0006_what-about-my-health-insurance-during-medical-leave_e3cfa3746076_0000_e3cfa3746076",
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0008_can-my-medical-leave-be-extended-beyond-12-weeks_15a2b949f3e1_0000_15a2b949f3e1"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_hr_06_parental_vs_medical_tenure",
+          "category": "hr",
+          "chunk_ids": [
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0009_how-does-medical-leave-interact-with-parental-leave_32d0564336c3_0000_32d0564336c3",
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0001_who-is-eligible-for-medical-leave_dc04a0e9078f_0000_dc04a0e9078f",
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0002_2-eligibility_2c59fe7fe9f3_0000_2c59fe7fe9f3",
+            "chk_sec_doc_hr_policy_parental_leave_policy_52a6d686b758_0000_section_2f7ef99d36d1_0000_2f7ef99d36d1",
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0007_will-my-job-be-there-when-i-come-back_61e7be04c967_0000_61e7be04c967"
+          ],
+          "rank": 2,
+          "label_ranks": [
+            null,
+            2
+          ]
+        },
+        {
+          "id": "held_hr_07_wellness_vs_medical_leave",
+          "category": "hr",
+          "chunk_ids": [
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0008_how-does-this-differ-from-medical-leave_e252fbd11599_0000_e252fbd11599",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0000_faq-preamble_334dd7f883c0_0000_334dd7f883c0",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0006_is-the-employee-assistance-programme-part-of-this_38cd8b70a50b_0000_38cd8b70a50b",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0007_are-mental-health-benefits-covered_84b7348a7085_0000_84b7348a7085",
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0003_is-medical-leave-paid_98fce249d511_0000_98fce249d511"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_hr_08_sabbatical_pay",
+          "category": "hr",
+          "chunk_ids": [
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0004_3-2-compensation_c6d602c0625f_0000_c6d602c0625f",
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0003_3-1-duration_b11036c75fd3_0000_b11036c75fd3",
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0000_section_04999c2eec3f_0000_04999c2eec3f",
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0007_5-return-to-work_2f1ae32a807c_0000_2f1ae32a807c",
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0001_1-purpose_c5acdb47b619_0000_c5acdb47b619"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_sup_01_sup_1042_cause",
+          "category": "support",
+          "chunk_ids": [
+            "chk_sec_doc_support_ticket_SUP-1042_14470d095e98_0005_title_33ec3fa0738e_0000_33ec3fa0738e",
+            "chk_sec_doc_support_ticket_SUP-1042_14470d095e98_0006_description_29f5816e1767_0000_29f5816e1767",
+            "chk_sec_doc_support_ticket_SUP-1042_14470d095e98_0007_investigation_ed4c339aace6_0000_ed4c339aace6",
+            "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0006_description_f7c2babd542f_0000_f7c2babd542f",
+            "chk_sec_doc_support_ticket_SUP-1203_71a1989f4209_0006_description_ef189f21a6ed_0000_ef189f21a6ed"
+          ],
+          "rank": 3,
+          "label_ranks": [
+            3
+          ]
+        },
+        {
+          "id": "held_sup_02_sup_1156",
+          "category": "support",
+          "chunk_ids": [
+            "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0003_status_a2e48caaf2f0_0000_a2e48caaf2f0",
+            "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0001_date_7bafecd7759e_0000_7bafecd7759e",
+            "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0000_ticket-id_6e232a40c9b5_0000_6e232a40c9b5",
+            "chk_sec_doc_support_ticket_SUP-1108_a1bb46510493_0003_status_e3c29529259f_0000_e3c29529259f",
+            "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0002_category_bf2d4f0d90ae_0000_bf2d4f0d90ae"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_sup_03_sup_1203",
+          "category": "support",
+          "chunk_ids": [
+            "chk_sec_doc_support_ticket_SUP-1203_71a1989f4209_0006_description_ef189f21a6ed_0000_ef189f21a6ed",
+            "chk_sec_doc_support_ticket_SUP-1203_71a1989f4209_0005_title_d78d0954b40b_0000_d78d0954b40b",
+            "chk_sec_doc_support_ticket_SUP-1203_71a1989f4209_0008_root-cause_595554599f09_0000_595554599f09",
+            "chk_sec_doc_support_ticket_SUP-1203_71a1989f4209_0007_investigation_06a2807cfcd8_0000_06a2807cfcd8",
+            "chk_sec_doc_support_ticket_SUP-1042_14470d095e98_0007_investigation_ed4c339aace6_0000_ed4c339aace6"
+          ],
+          "rank": 3,
+          "label_ranks": [
+            3
+          ]
+        },
+        {
+          "id": "held_sup_04_reset_write_path",
+          "category": "support",
+          "chunk_ids": [
+            "chk_sec_doc_support_ticket_SUP-1203_71a1989f4209_0006_description_ef189f21a6ed_0000_ef189f21a6ed",
+            "chk_sec_doc_support_ticket_SUP-1042_14470d095e98_0005_title_33ec3fa0738e_0000_33ec3fa0738e",
+            "chk_sec_doc_support_ticket_SUP-1042_14470d095e98_0006_description_29f5816e1767_0000_29f5816e1767",
+            "chk_sec_doc_support_ticket_SUP-1042_14470d095e98_0007_investigation_ed4c339aace6_0000_ed4c339aace6",
+            "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0004_symptom-4-password-reset-flow-appears-broken_95694d0e4c34_0000_95694d0e4c34"
+          ],
+          "rank": 5,
+          "label_ranks": [
+            5
+          ]
+        },
+        {
+          "id": "held_sup_05_session_lost_after_login",
+          "category": "support",
+          "chunk_ids": [
+            "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0003_symptom-3-login-succeeds-but-session-is-immediately-lost_ae37e8b5b438_0000_ae37e8b5b438",
+            "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0005_title_44df7906b2ac_0000_44df7906b2ac",
+            "chk_sec_doc_support_ticket_SUP-1042_14470d095e98_0006_description_29f5816e1767_0000_29f5816e1767",
+            "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0006_description_f7c2babd542f_0000_f7c2babd542f",
+            "chk_sec_doc_support_ticket_SUP-1042_14470d095e98_0005_title_33ec3fa0738e_0000_33ec3fa0738e"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_sup_06_sup_1042_id_only",
+          "category": "support",
+          "chunk_ids": [
+            "chk_sec_doc_support_ticket_SUP-1042_14470d095e98_0003_status_e581bfd0b077_0000_e581bfd0b077",
+            "chk_sec_doc_support_ticket_SUP-1042_14470d095e98_0001_date_d2965d778a62_0000_d2965d778a62",
+            "chk_sec_doc_support_ticket_SUP-1042_14470d095e98_0000_ticket-id_9a4bad18e8fe_0000_9a4bad18e8fe",
+            "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0001_date_7bafecd7759e_0000_7bafecd7759e",
+            "chk_sec_doc_support_ticket_SUP-1108_a1bb46510493_0003_status_e3c29529259f_0000_e3c29529259f"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_unsup_01_retreat_budget",
+          "category": "unsupported",
+          "chunk_ids": [
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0002_what-s-covered-under-the-wellness-stipend_b048c799d22e_0000_b048c799d22e",
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0000_section_04999c2eec3f_0000_04999c2eec3f",
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0008_6-contact_58de32dcec95_0000_58de32dcec95",
+            "chk_sec_doc_hr_policy_bereavment_leave_policy_80ed565d3c51_0000_section_bb46a4122cac_0000_bb46a4122cac",
+            "chk_sec_doc_hr_policy_parental_leave_policy_52a6d686b758_0000_section_2f7ef99d36d1_0000_2f7ef99d36d1"
+          ]
+        },
+        {
+          "id": "held_unsup_02_wifi_password",
+          "category": "unsupported",
+          "chunk_ids": [
+            "chk_sec_doc_technical_auth_configuration_12f1c049312f_0000_section_bd320ef0c896_0000_bd320ef0c896",
+            "chk_sec_doc_technical_auth_overview_0d9882072fa0_0001_authentication-vs-authorization_88c137672c2b_0000_88c137672c2b",
+            "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0000_auth-troubleshooting-runbook_7e923dceae40_0000_7e923dceae40",
+            "chk_sec_doc_support_ticket_SUP-1203_71a1989f4209_0006_description_ef189f21a6ed_0000_ef189f21a6ed",
+            "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0000_section_31b4c9fa9e1b_0000_31b4c9fa9e1b"
+          ]
+        },
+        {
+          "id": "held_unsup_03_stock_price",
+          "category": "unsupported",
+          "chunk_ids": [
+            "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0001_date_7bafecd7759e_0000_7bafecd7759e",
+            "chk_sec_doc_hr_policy_parental_leave_policy_52a6d686b758_0007_6-contact_1868dabb2320_0000_1868dabb2320",
+            "chk_sec_doc_support_ticket_SUP-1203_71a1989f4209_0001_date_214ebc1e40c8_0000_214ebc1e40c8",
+            "chk_sec_doc_support_ticket_SUP-1108_a1bb46510493_0001_date_399b6d4a45a6_0000_399b6d4a45a6",
+            "chk_sec_doc_support_ticket_SUP-1042_14470d095e98_0001_date_d2965d778a62_0000_d2965d778a62"
+          ]
+        },
+        {
+          "id": "held_unsup_04_ceo_salary",
+          "category": "unsupported",
+          "chunk_ids": [
+            "chk_sec_doc_hr_policy_parental_leave_policy_52a6d686b758_0006_5-return-to-work_1b440f25f9f8_0000_1b440f25f9f8",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0002_what-s-covered-under-the-wellness-stipend_b048c799d22e_0000_b048c799d22e",
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0007_5-return-to-work_2f1ae32a807c_0000_2f1ae32a807c",
+            "chk_sec_doc_hr_policy_bereavment_leave_policy_80ed565d3c51_0008_6-return-to-work_cee4ad03f413_0000_cee4ad03f413",
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0004_3-2-compensation_c6d602c0625f_0000_c6d602c0625f"
+          ]
+        },
+        {
+          "id": "held_unsup_05_parking",
+          "category": "unsupported",
+          "chunk_ids": [
+            "chk_sec_doc_hr_policy_parental_leave_policy_52a6d686b758_0007_6-contact_1868dabb2320_0000_1868dabb2320",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0002_what-s-covered-under-the-wellness-stipend_b048c799d22e_0000_b048c799d22e",
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0008_6-contact_58de32dcec95_0000_58de32dcec95",
+            "chk_sec_doc_hr_policy_parental_leave_policy_52a6d686b758_0005_4-notification-requirements_34a790d47ed7_0000_34a790d47ed7",
+            "chk_sec_doc_hr_policy_bereavment_leave_policy_80ed565d3c51_0005_3-3-additional-unpaid-leave_0df79723bb92_0000_0df79723bb92"
+          ]
+        },
+        {
+          "id": "held_unsup_06_401k_match",
+          "category": "unsupported",
+          "chunk_ids": [
+            "chk_sec_doc_hr_policy_parental_leave_policy_52a6d686b758_0006_5-return-to-work_1b440f25f9f8_0000_1b440f25f9f8",
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0007_5-return-to-work_2f1ae32a807c_0000_2f1ae32a807c",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0002_what-s-covered-under-the-wellness-stipend_b048c799d22e_0000_b048c799d22e",
+            "chk_sec_doc_hr_policy_bereavment_leave_policy_80ed565d3c51_0008_6-return-to-work_cee4ad03f413_0000_cee4ad03f413",
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0004_3-2-compensation_c6d602c0625f_0000_c6d602c0625f"
+          ]
+        }
+      ]
+    },
+    "lexical": {
+      "summary": {
+        "overall": {
+          "n": 24,
+          "hit_at_1": 12,
+          "hit_at_5": 21,
+          "mrr_at_5": 0.6472,
+          "all_labels_at_5": 20,
+          "median_ms": 0.51
+        },
+        "technical": {
+          "n": 10,
+          "hit_at_1": 7,
+          "hit_at_5": 10,
+          "mrr_at_5": 0.8333,
+          "all_labels_at_5": 10,
+          "median_ms": 0.73
+        },
+        "hr": {
+          "n": 8,
+          "hit_at_1": 3,
+          "hit_at_5": 6,
+          "mrr_at_5": 0.5042,
+          "all_labels_at_5": 5,
+          "median_ms": 0.51
+        },
+        "support": {
+          "n": 6,
+          "hit_at_1": 2,
+          "hit_at_5": 5,
+          "mrr_at_5": 0.5278,
+          "all_labels_at_5": 5,
+          "median_ms": 0.45
+        }
+      },
+      "results": [
+        {
+          "id": "held_tech_01_refresh_reuse",
+          "category": "technical",
+          "chunk_ids": [
+            "chk_sec_doc_technical_session_management_00274fea9d66_0002_refresh-flow_1a8269980048_0000_1a8269980048",
+            "chk_sec_doc_technical_auth_configuration_12f1c049312f_0001_environment-variables_d37b4604f924_0000_7c32bf93fd24",
+            "chk_sec_doc_technical_session_management_00274fea9d66_0004_token-revocation_b8289cac69c3_0000_b8289cac69c3",
+            "chk_sec_doc_technical_auth_overview_0d9882072fa0_0002_supported-authentication-methods_f512876def22_0000_f512876def22",
+            "chk_sec_doc_technical_session_management_00274fea9d66_0003_session-expiration_faef83dd2a35_0000_b1d81fc03e36"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_tech_02_concurrent_sessions",
+          "category": "technical",
+          "chunk_ids": [
+            "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0002_symptom-2-some-users-can-log-in-others-cannot_7dde8d5d7ac8_0000_7dde8d5d7ac8",
+            "chk_sec_doc_technical_session_management_00274fea9d66_0001_session-model_b6a1b3451f3a_0000_b6a1b3451f3a",
+            "chk_sec_doc_technical_session_management_00274fea9d66_0003_session-expiration_faef83dd2a35_0000_b1d81fc03e36",
+            "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0006_description_f7c2babd542f_0000_f7c2babd542f",
+            "chk_sec_doc_support_ticket_SUP-1108_a1bb46510493_0008_root-cause_05d9e89f9d97_0000_05d9e89f9d97"
+          ],
+          "rank": 2,
+          "label_ranks": [
+            2
+          ]
+        },
+        {
+          "id": "held_tech_03_inactivity_vs_ttl",
+          "category": "technical",
+          "chunk_ids": [
+            "chk_sec_doc_technical_session_management_00274fea9d66_0003_session-expiration_faef83dd2a35_0000_b1d81fc03e36",
+            "chk_sec_doc_technical_auth_configuration_12f1c049312f_0001_environment-variables_d37b4604f924_0000_7c32bf93fd24",
+            "chk_sec_doc_technical_session_management_00274fea9d66_0003_session-expiration_faef83dd2a35_0001_9380c43c17e9",
+            "chk_sec_doc_technical_session_management_00274fea9d66_0002_refresh-flow_1a8269980048_0000_1a8269980048",
+            "chk_sec_doc_technical_session_management_00274fea9d66_0004_token-revocation_b8289cac69c3_0000_b8289cac69c3"
+          ],
+          "rank": 3,
+          "label_ranks": [
+            3
+          ]
+        },
+        {
+          "id": "held_tech_04_redis_fail_open",
+          "category": "technical",
+          "chunk_ids": [
+            "chk_sec_doc_technical_session_management_00274fea9d66_0004_token-revocation_b8289cac69c3_0000_b8289cac69c3",
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0004_what-documentation-do-i-need-to-provide_74612c41b5b9_0000_74612c41b5b9",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0003_what-is-not-covered_1fb979ae6c47_0000_1fb979ae6c47",
+            "chk_sec_doc_technical_auth_overview_0d9882072fa0_0003_when-to-use-which-method_14ff12b0822b_0000_14ff12b0822b",
+            "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0001_symptom-1-all-users-see-http-401-on-login_4e846050d508_0000_4e846050d508"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_tech_05_api_keys_vs_bearer",
+          "category": "technical",
+          "chunk_ids": [
+            "chk_sec_doc_technical_auth_overview_0d9882072fa0_0003_when-to-use-which-method_14ff12b0822b_0000_14ff12b0822b",
+            "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0002_post-auth-token_42bead2e4f30_0000_42bead2e4f30",
+            "chk_sec_doc_technical_auth_overview_0d9882072fa0_0002_supported-authentication-methods_f512876def22_0000_f512876def22",
+            "chk_sec_doc_technical_auth_configuration_12f1c049312f_0003_key-rotation_35cb710ee9dd_0000_35cb710ee9dd",
+            "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0003_post-auth-logout_f8447a824b85_0000_f8447a824b85"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_tech_06_oauth_use",
+          "category": "technical",
+          "chunk_ids": [
+            "chk_sec_doc_technical_auth_overview_0d9882072fa0_0003_when-to-use-which-method_14ff12b0822b_0000_14ff12b0822b",
+            "chk_sec_doc_technical_auth_overview_0d9882072fa0_0002_supported-authentication-methods_f512876def22_0000_f512876def22",
+            "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0003_symptom-3-login-succeeds-but-session-is-immediately-lost_ae37e8b5b438_0000_ae37e8b5b438",
+            "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0000_section_31b4c9fa9e1b_0000_31b4c9fa9e1b",
+            "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0002_symptom-2-some-users-can-log-in-others-cannot_7dde8d5d7ac8_0000_7dde8d5d7ac8"
+          ],
+          "rank": 2,
+          "label_ranks": [
+            2
+          ]
+        },
+        {
+          "id": "held_tech_07_get_auth_me",
+          "category": "technical",
+          "chunk_ids": [
+            "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0004_get-auth-me_0ff8a41cc8a1_0000_0ff8a41cc8a1"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_tech_08_signing_key_rotation",
+          "category": "technical",
+          "chunk_ids": [
+            "chk_sec_doc_technical_auth_configuration_12f1c049312f_0003_key-rotation_35cb710ee9dd_0000_35cb710ee9dd",
+            "chk_sec_doc_support_ticket_SUP-1108_a1bb46510493_0008_root-cause_05d9e89f9d97_0000_05d9e89f9d97",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0004_how-do-i-claim-reimbursement_a6e54c05e886_0000_a6e54c05e886",
+            "chk_sec_doc_support_ticket_SUP-1108_a1bb46510493_0010_prevention_1985e395f4f5_0000_1985e395f4f5",
+            "chk_sec_doc_support_ticket_SUP-1108_a1bb46510493_0007_investigation_ad692aaa5f53_0000_ad692aaa5f53"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_tech_09_rate_limit_vs_auth",
+          "category": "technical",
+          "chunk_ids": [
+            "chk_sec_doc_technical_auth_overview_0d9882072fa0_0004_failure-modes_728cf0f89265_0000_728cf0f89265",
+            "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0005_error-codes_1f8a4940a22a_0000_2a378a5a89bd",
+            "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0005_error-codes_1f8a4940a22a_0001_5ddf2b60ced2",
+            "chk_sec_doc_technical_auth_configuration_12f1c049312f_0001_environment-variables_d37b4604f924_0001_0157062aa397",
+            "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0002_post-auth-token_42bead2e4f30_0000_42bead2e4f30"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_tech_10_refresh_rotation_and_reuse",
+          "category": "technical",
+          "chunk_ids": [
+            "chk_sec_doc_technical_session_management_00274fea9d66_0002_refresh-flow_1a8269980048_0000_1a8269980048",
+            "chk_sec_doc_technical_session_management_00274fea9d66_0003_session-expiration_faef83dd2a35_0000_b1d81fc03e36",
+            "chk_sec_doc_technical_auth_configuration_12f1c049312f_0001_environment-variables_d37b4604f924_0000_7c32bf93fd24",
+            "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0003_post-auth-logout_f8447a824b85_0000_f8447a824b85",
+            "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0001_post-auth-login_24449efd25be_0000_24449efd25be"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "held_hr_01_parental_primary_weeks",
+          "category": "hr",
+          "chunk_ids": [
+            "chk_sec_doc_hr_policy_parental_leave_policy_52a6d686b758_0003_3-1-primary-caregiver_01c259203861_0000_01c259203861",
+            "chk_sec_doc_hr_policy_parental_leave_policy_52a6d686b758_0004_3-2-secondary-caregiver_d797d527aacd_0000_d797d527aacd",
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0009_how-does-medical-leave-interact-with-parental-leave_32d0564336c3_0000_32d0564336c3",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0008_how-does-this-differ-from-medical-leave_e252fbd11599_0000_e252fbd11599",
+            "chk_sec_doc_hr_policy_parental_leave_policy_52a6d686b758_0002_2-eligibility_5a0aebacd82e_0000_5a0aebacd82e"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_hr_02_sabbatical_eligibility",
+          "category": "hr",
+          "chunk_ids": [
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0001_1-purpose_c5acdb47b619_0000_c5acdb47b619",
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0009_how-does-medical-leave-interact-with-parental-leave_32d0564336c3_0000_32d0564336c3",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0008_how-does-this-differ-from-medical-leave_e252fbd11599_0000_e252fbd11599",
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0006_4-notification-requirements_3ebefa05d450_0000_3ebefa05d450",
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0007_5-return-to-work_2f1ae32a807c_0000_2f1ae32a807c"
+          ],
+          "rank": null,
+          "label_ranks": [
+            null
+          ]
+        },
+        {
+          "id": "held_hr_03_bereavement_immediate_family",
+          "category": "hr",
+          "chunk_ids": [
+            "chk_sec_doc_hr_policy_bereavment_leave_policy_80ed565d3c51_0003_3-1-immediate-family_2be2c3872536_0000_2be2c3872536",
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0005_how-much-notice-do-i-need-to-give_b6f1935c2b0b_0000_b6f1935c2b0b",
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0003_is-medical-leave-paid_98fce249d511_0000_98fce249d511",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0004_how-do-i-claim-reimbursement_a6e54c05e886_0000_a6e54c05e886",
+            "chk_sec_doc_hr_policy_bereavment_leave_policy_80ed565d3c51_0004_3-2-extended-family-and-close-relations_175e4850afc7_0000_175e4850afc7"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_hr_04_wellness_stipend_amount",
+          "category": "hr",
+          "chunk_ids": [
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0009_is-the-stipend-taxable_807cd4023527_0000_807cd4023527",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0002_what-s-covered-under-the-wellness-stipend_b048c799d22e_0000_b048c799d22e",
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0002_how-much-medical-leave-can-i-take_11ad68d18d03_0000_11ad68d18d03",
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0005_how-much-notice-do-i-need-to-give_b6f1935c2b0b_0000_b6f1935c2b0b",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0005_does-the-stipend-roll-over-year-to-year_f02dce898624_0000_f02dce898624"
+          ],
+          "rank": 2,
+          "label_ranks": [
+            2
+          ]
+        },
+        {
+          "id": "held_hr_05_medical_leave_paid",
+          "category": "hr",
+          "chunk_ids": [
+            "chk_sec_doc_hr_policy_bereavment_leave_policy_80ed565d3c51_0001_1-purpose_400f937e3ad7_0000_400f937e3ad7",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0008_how-does-this-differ-from-medical-leave_e252fbd11599_0000_e252fbd11599",
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0003_is-medical-leave-paid_98fce249d511_0000_98fce249d511",
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0002_2-eligibility_2c59fe7fe9f3_0000_2c59fe7fe9f3",
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0001_who-is-eligible-for-medical-leave_dc04a0e9078f_0000_dc04a0e9078f"
+          ],
+          "rank": 3,
+          "label_ranks": [
+            3
+          ]
+        },
+        {
+          "id": "held_hr_06_parental_vs_medical_tenure",
+          "category": "hr",
+          "chunk_ids": [
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0005_how-much-notice-do-i-need-to-give_b6f1935c2b0b_0000_b6f1935c2b0b",
+            "chk_sec_doc_hr_policy_bereavment_leave_policy_80ed565d3c51_0002_2-eligibility_35275751c469_0000_35275751c469",
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0009_how-does-medical-leave-interact-with-parental-leave_32d0564336c3_0000_32d0564336c3",
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0004_what-documentation-do-i-need-to-provide_74612c41b5b9_0000_74612c41b5b9",
+            "chk_sec_doc_hr_policy_parental_leave_policy_52a6d686b758_0002_2-eligibility_5a0aebacd82e_0000_5a0aebacd82e"
+          ],
+          "rank": 5,
+          "label_ranks": [
+            5,
+            null
+          ]
+        },
+        {
+          "id": "held_hr_07_wellness_vs_medical_leave",
+          "category": "hr",
+          "chunk_ids": [
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0008_how-does-this-differ-from-medical-leave_e252fbd11599_0000_e252fbd11599",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0000_faq-preamble_334dd7f883c0_0000_334dd7f883c0",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0006_is-the-employee-assistance-programme-part-of-this_38cd8b70a50b_0000_38cd8b70a50b",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0001_who-is-eligible-for-wellness-benefits_2ad3292d0f48_0000_2ad3292d0f48",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0009_is-the-stipend-taxable_807cd4023527_0000_807cd4023527"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_hr_08_sabbatical_pay",
+          "category": "hr",
+          "chunk_ids": [
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0006_4-notification-requirements_3ebefa05d450_0000_3ebefa05d450",
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0008_can-my-medical-leave-be-extended-beyond-12-weeks_15a2b949f3e1_0000_15a2b949f3e1",
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0007_5-return-to-work_2f1ae32a807c_0000_2f1ae32a807c",
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0002_how-much-medical-leave-can-i-take_11ad68d18d03_0000_11ad68d18d03",
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0003_is-medical-leave-paid_98fce249d511_0000_98fce249d511"
+          ],
+          "rank": null,
+          "label_ranks": [
+            null
+          ]
+        },
+        {
+          "id": "held_sup_01_sup_1042_cause",
+          "category": "support",
+          "chunk_ids": [
+            "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0006_description_f7c2babd542f_0000_f7c2babd542f",
+            "chk_sec_doc_support_ticket_SUP-1042_14470d095e98_0006_description_29f5816e1767_0000_29f5816e1767",
+            "chk_sec_doc_support_ticket_SUP-1203_71a1989f4209_0006_description_ef189f21a6ed_0000_ef189f21a6ed",
+            "chk_sec_doc_support_ticket_SUP-1042_14470d095e98_0005_title_33ec3fa0738e_0000_33ec3fa0738e",
+            "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0004_symptom-4-password-reset-flow-appears-broken_95694d0e4c34_0000_95694d0e4c34"
+          ],
+          "rank": null,
+          "label_ranks": [
+            null
+          ]
+        },
+        {
+          "id": "held_sup_02_sup_1156",
+          "category": "support",
+          "chunk_ids": [
+            "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0000_ticket-id_6e232a40c9b5_0000_6e232a40c9b5",
+            "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0002_category_bf2d4f0d90ae_0000_bf2d4f0d90ae",
+            "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0003_status_a2e48caaf2f0_0000_a2e48caaf2f0",
+            "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0004_priority_11d63a39d93a_0000_11d63a39d93a",
+            "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0001_date_7bafecd7759e_0000_7bafecd7759e"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_sup_03_sup_1203",
+          "category": "support",
+          "chunk_ids": [
+            "chk_sec_doc_support_ticket_SUP-1203_71a1989f4209_0005_title_d78d0954b40b_0000_d78d0954b40b",
+            "chk_sec_doc_support_ticket_SUP-1203_71a1989f4209_0006_description_ef189f21a6ed_0000_ef189f21a6ed",
+            "chk_sec_doc_support_ticket_SUP-1203_71a1989f4209_0007_investigation_06a2807cfcd8_0000_06a2807cfcd8",
+            "chk_sec_doc_support_ticket_SUP-1203_71a1989f4209_0008_root-cause_595554599f09_0000_595554599f09",
+            "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0004_symptom-4-password-reset-flow-appears-broken_95694d0e4c34_0000_95694d0e4c34"
+          ],
+          "rank": 3,
+          "label_ranks": [
+            3
+          ]
+        },
+        {
+          "id": "held_sup_04_reset_write_path",
+          "category": "support",
+          "chunk_ids": [
+            "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0002_symptom-2-some-users-can-log-in-others-cannot_7dde8d5d7ac8_0000_7dde8d5d7ac8",
+            "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0001_symptom-1-all-users-see-http-401-on-login_4e846050d508_0000_4e846050d508",
+            "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0004_symptom-4-password-reset-flow-appears-broken_95694d0e4c34_0000_95694d0e4c34",
+            "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0000_auth-troubleshooting-runbook_7e923dceae40_0000_7e923dceae40",
+            "chk_sec_doc_support_ticket_SUP-1203_71a1989f4209_0006_description_ef189f21a6ed_0000_ef189f21a6ed"
+          ],
+          "rank": 3,
+          "label_ranks": [
+            3
+          ]
+        },
+        {
+          "id": "held_sup_05_session_lost_after_login",
+          "category": "support",
+          "chunk_ids": [
+            "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0005_symptom-5-token-refresh-fails-but-initial-login-works_d38cd6508b84_0000_d38cd6508b84",
+            "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0003_symptom-3-login-succeeds-but-session-is-immediately-lost_ae37e8b5b438_0000_ae37e8b5b438",
+            "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0006_description_f7c2babd542f_0000_f7c2babd542f",
+            "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0001_symptom-1-all-users-see-http-401-on-login_4e846050d508_0000_4e846050d508",
+            "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0008_root-cause_36f568765b87_0000_36f568765b87"
+          ],
+          "rank": 2,
+          "label_ranks": [
+            2
+          ]
+        },
+        {
+          "id": "held_sup_06_sup_1042_id_only",
+          "category": "support",
+          "chunk_ids": [
+            "chk_sec_doc_support_ticket_SUP-1042_14470d095e98_0000_ticket-id_9a4bad18e8fe_0000_9a4bad18e8fe",
+            "chk_sec_doc_support_ticket_SUP-1042_14470d095e98_0002_category_7cc5c0dc50f3_0000_7cc5c0dc50f3",
+            "chk_sec_doc_support_ticket_SUP-1042_14470d095e98_0003_status_e581bfd0b077_0000_e581bfd0b077",
+            "chk_sec_doc_support_ticket_SUP-1042_14470d095e98_0004_priority_d19a54a4656b_0000_d19a54a4656b",
+            "chk_sec_doc_support_ticket_SUP-1042_14470d095e98_0001_date_d2965d778a62_0000_d2965d778a62"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_unsup_01_retreat_budget",
+          "category": "unsupported",
+          "chunk_ids": [
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0006_what-about-my-health-insurance-during-medical-leave_e3cfa3746076_0000_e3cfa3746076",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0005_does-the-stipend-roll-over-year-to-year_f02dce898624_0000_f02dce898624",
+            "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0000_auth-troubleshooting-runbook_7e923dceae40_0000_7e923dceae40",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0009_is-the-stipend-taxable_807cd4023527_0000_807cd4023527",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0003_what-is-not-covered_1fb979ae6c47_0000_1fb979ae6c47"
+          ]
+        },
+        {
+          "id": "held_unsup_02_wifi_password",
+          "category": "unsupported",
+          "chunk_ids": [
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0003_what-is-not-covered_1fb979ae6c47_0000_1fb979ae6c47",
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0004_what-documentation-do-i-need-to-provide_74612c41b5b9_0000_74612c41b5b9",
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0006_what-about-my-health-insurance-during-medical-leave_e3cfa3746076_0000_e3cfa3746076",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0002_what-s-covered-under-the-wellness-stipend_b048c799d22e_0000_b048c799d22e",
+            "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0000_auth-troubleshooting-runbook_7e923dceae40_0000_7e923dceae40"
+          ]
+        },
+        {
+          "id": "held_unsup_03_stock_price",
+          "category": "unsupported",
+          "chunk_ids": [
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0006_what-about-my-health-insurance-during-medical-leave_e3cfa3746076_0000_e3cfa3746076",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0003_what-is-not-covered_1fb979ae6c47_0000_1fb979ae6c47",
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0004_what-documentation-do-i-need-to-provide_74612c41b5b9_0000_74612c41b5b9",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0009_is-the-stipend-taxable_807cd4023527_0000_807cd4023527",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0002_what-s-covered-under-the-wellness-stipend_b048c799d22e_0000_b048c799d22e"
+          ]
+        },
+        {
+          "id": "held_unsup_04_ceo_salary",
+          "category": "unsupported",
+          "chunk_ids": [
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0002_how-much-medical-leave-can-i-take_11ad68d18d03_0000_11ad68d18d03",
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0005_how-much-notice-do-i-need-to-give_b6f1935c2b0b_0000_b6f1935c2b0b",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0008_how-does-this-differ-from-medical-leave_e252fbd11599_0000_e252fbd11599",
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0009_how-does-medical-leave-interact-with-parental-leave_32d0564336c3_0000_32d0564336c3",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0004_how-do-i-claim-reimbursement_a6e54c05e886_0000_a6e54c05e886"
+          ]
+        },
+        {
+          "id": "held_unsup_05_parking",
+          "category": "unsupported",
+          "chunk_ids": [
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0005_how-much-notice-do-i-need-to-give_b6f1935c2b0b_0000_b6f1935c2b0b",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0004_how-do-i-claim-reimbursement_a6e54c05e886_0000_a6e54c05e886",
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0002_how-much-medical-leave-can-i-take_11ad68d18d03_0000_11ad68d18d03",
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0004_what-documentation-do-i-need-to-provide_74612c41b5b9_0000_74612c41b5b9",
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0007_will-my-job-be-there-when-i-come-back_61e7be04c967_0000_61e7be04c967"
+          ]
+        },
+        {
+          "id": "held_unsup_06_401k_match",
+          "category": "unsupported",
+          "chunk_ids": [
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0006_what-about-my-health-insurance-during-medical-leave_e3cfa3746076_0000_e3cfa3746076",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0003_what-is-not-covered_1fb979ae6c47_0000_1fb979ae6c47",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0009_is-the-stipend-taxable_807cd4023527_0000_807cd4023527",
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0009_how-does-medical-leave-interact-with-parental-leave_32d0564336c3_0000_32d0564336c3",
+            "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0005_error-codes_1f8a4940a22a_0000_2a378a5a89bd"
+          ]
+        }
+      ]
+    },
+    "hybrid_rrf": {
+      "summary": {
+        "overall": {
+          "n": 24,
+          "hit_at_1": 17,
+          "hit_at_5": 24,
+          "mrr_at_5": 0.8229,
+          "all_labels_at_5": 23,
+          "median_ms": 25.33
+        },
+        "technical": {
+          "n": 10,
+          "hit_at_1": 9,
+          "hit_at_5": 10,
+          "mrr_at_5": 0.95,
+          "all_labels_at_5": 10,
+          "median_ms": 26.88
+        },
+        "hr": {
+          "n": 8,
+          "hit_at_1": 5,
+          "hit_at_5": 8,
+          "mrr_at_5": 0.7708,
+          "all_labels_at_5": 7,
+          "median_ms": 24.3
+        },
+        "support": {
+          "n": 6,
+          "hit_at_1": 3,
+          "hit_at_5": 6,
+          "mrr_at_5": 0.6806,
+          "all_labels_at_5": 6,
+          "median_ms": 27.42
+        }
+      },
+      "results": [
+        {
+          "id": "held_tech_01_refresh_reuse",
+          "category": "technical",
+          "chunk_ids": [
+            "chk_sec_doc_technical_session_management_00274fea9d66_0002_refresh-flow_1a8269980048_0000_1a8269980048",
+            "chk_sec_doc_technical_session_management_00274fea9d66_0004_token-revocation_b8289cac69c3_0000_b8289cac69c3",
+            "chk_sec_doc_technical_session_management_00274fea9d66_0003_session-expiration_faef83dd2a35_0001_9380c43c17e9",
+            "chk_sec_doc_technical_session_management_00274fea9d66_0003_session-expiration_faef83dd2a35_0000_b1d81fc03e36",
+            "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0001_post-auth-login_24449efd25be_0000_24449efd25be"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_tech_02_concurrent_sessions",
+          "category": "technical",
+          "chunk_ids": [
+            "chk_sec_doc_technical_session_management_00274fea9d66_0001_session-model_b6a1b3451f3a_0000_b6a1b3451f3a",
+            "chk_sec_doc_technical_session_management_00274fea9d66_0003_session-expiration_faef83dd2a35_0000_b1d81fc03e36",
+            "chk_sec_doc_technical_auth_overview_0d9882072fa0_0002_supported-authentication-methods_f512876def22_0000_f512876def22",
+            "chk_sec_doc_technical_auth_overview_0d9882072fa0_0000_section_bec3db635f9b_0000_bec3db635f9b",
+            "chk_sec_doc_technical_session_management_00274fea9d66_0003_session-expiration_faef83dd2a35_0001_9380c43c17e9"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_tech_03_inactivity_vs_ttl",
+          "category": "technical",
+          "chunk_ids": [
+            "chk_sec_doc_technical_session_management_00274fea9d66_0003_session-expiration_faef83dd2a35_0000_b1d81fc03e36",
+            "chk_sec_doc_technical_session_management_00274fea9d66_0003_session-expiration_faef83dd2a35_0001_9380c43c17e9",
+            "chk_sec_doc_technical_session_management_00274fea9d66_0002_refresh-flow_1a8269980048_0000_1a8269980048",
+            "chk_sec_doc_technical_session_management_00274fea9d66_0001_session-model_b6a1b3451f3a_0000_b6a1b3451f3a",
+            "chk_sec_doc_technical_session_management_00274fea9d66_0004_token-revocation_b8289cac69c3_0000_b8289cac69c3"
+          ],
+          "rank": 2,
+          "label_ranks": [
+            2
+          ]
+        },
+        {
+          "id": "held_tech_04_redis_fail_open",
+          "category": "technical",
+          "chunk_ids": [
+            "chk_sec_doc_technical_session_management_00274fea9d66_0004_token-revocation_b8289cac69c3_0000_b8289cac69c3",
+            "chk_sec_doc_technical_session_management_00274fea9d66_0002_refresh-flow_1a8269980048_0000_1a8269980048",
+            "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0002_symptom-2-some-users-can-log-in-others-cannot_7dde8d5d7ac8_0000_7dde8d5d7ac8",
+            "chk_sec_doc_technical_auth_configuration_12f1c049312f_0001_environment-variables_d37b4604f924_0000_7c32bf93fd24",
+            "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0003_symptom-3-login-succeeds-but-session-is-immediately-lost_ae37e8b5b438_0000_ae37e8b5b438"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_tech_05_api_keys_vs_bearer",
+          "category": "technical",
+          "chunk_ids": [
+            "chk_sec_doc_technical_auth_overview_0d9882072fa0_0003_when-to-use-which-method_14ff12b0822b_0000_14ff12b0822b",
+            "chk_sec_doc_technical_auth_configuration_12f1c049312f_0003_key-rotation_35cb710ee9dd_0000_35cb710ee9dd",
+            "chk_sec_doc_technical_auth_overview_0d9882072fa0_0002_supported-authentication-methods_f512876def22_0000_f512876def22",
+            "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0002_post-auth-token_42bead2e4f30_0000_42bead2e4f30",
+            "chk_sec_doc_technical_session_management_00274fea9d66_0002_refresh-flow_1a8269980048_0000_1a8269980048"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_tech_06_oauth_use",
+          "category": "technical",
+          "chunk_ids": [
+            "chk_sec_doc_technical_auth_overview_0d9882072fa0_0002_supported-authentication-methods_f512876def22_0000_f512876def22",
+            "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0000_section_31b4c9fa9e1b_0000_31b4c9fa9e1b",
+            "chk_sec_doc_technical_auth_overview_0d9882072fa0_0003_when-to-use-which-method_14ff12b0822b_0000_14ff12b0822b",
+            "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0003_symptom-3-login-succeeds-but-session-is-immediately-lost_ae37e8b5b438_0000_ae37e8b5b438",
+            "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0004_get-auth-me_0ff8a41cc8a1_0000_0ff8a41cc8a1"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_tech_07_get_auth_me",
+          "category": "technical",
+          "chunk_ids": [
+            "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0004_get-auth-me_0ff8a41cc8a1_0000_0ff8a41cc8a1",
+            "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0000_section_31b4c9fa9e1b_0000_31b4c9fa9e1b",
+            "chk_sec_doc_technical_auth_overview_0d9882072fa0_0001_authentication-vs-authorization_88c137672c2b_0000_88c137672c2b",
+            "chk_sec_doc_technical_auth_overview_0d9882072fa0_0000_section_bec3db635f9b_0000_bec3db635f9b",
+            "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0002_post-auth-token_42bead2e4f30_0000_42bead2e4f30"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_tech_08_signing_key_rotation",
+          "category": "technical",
+          "chunk_ids": [
+            "chk_sec_doc_technical_auth_configuration_12f1c049312f_0003_key-rotation_35cb710ee9dd_0000_35cb710ee9dd",
+            "chk_sec_doc_support_ticket_SUP-1108_a1bb46510493_0008_root-cause_05d9e89f9d97_0000_05d9e89f9d97",
+            "chk_sec_doc_technical_auth_configuration_12f1c049312f_0001_environment-variables_d37b4604f924_0000_7c32bf93fd24",
+            "chk_sec_doc_support_ticket_SUP-1108_a1bb46510493_0010_prevention_1985e395f4f5_0000_1985e395f4f5",
+            "chk_sec_doc_technical_auth_overview_0d9882072fa0_0002_supported-authentication-methods_f512876def22_0000_f512876def22"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_tech_09_rate_limit_vs_auth",
+          "category": "technical",
+          "chunk_ids": [
+            "chk_sec_doc_technical_auth_overview_0d9882072fa0_0004_failure-modes_728cf0f89265_0000_728cf0f89265",
+            "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0005_error-codes_1f8a4940a22a_0000_2a378a5a89bd",
+            "chk_sec_doc_technical_session_management_00274fea9d66_0002_refresh-flow_1a8269980048_0000_1a8269980048",
+            "chk_sec_doc_technical_session_management_00274fea9d66_0003_session-expiration_faef83dd2a35_0000_b1d81fc03e36",
+            "chk_sec_doc_technical_auth_configuration_12f1c049312f_0001_environment-variables_d37b4604f924_0001_0157062aa397"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_tech_10_refresh_rotation_and_reuse",
+          "category": "technical",
+          "chunk_ids": [
+            "chk_sec_doc_technical_session_management_00274fea9d66_0002_refresh-flow_1a8269980048_0000_1a8269980048",
+            "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0001_post-auth-login_24449efd25be_0000_24449efd25be",
+            "chk_sec_doc_technical_session_management_00274fea9d66_0003_session-expiration_faef83dd2a35_0000_b1d81fc03e36",
+            "chk_sec_doc_technical_session_management_00274fea9d66_0003_session-expiration_faef83dd2a35_0001_9380c43c17e9",
+            "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0003_post-auth-logout_f8447a824b85_0000_f8447a824b85"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "held_hr_01_parental_primary_weeks",
+          "category": "hr",
+          "chunk_ids": [
+            "chk_sec_doc_hr_policy_parental_leave_policy_52a6d686b758_0003_3-1-primary-caregiver_01c259203861_0000_01c259203861",
+            "chk_sec_doc_hr_policy_parental_leave_policy_52a6d686b758_0004_3-2-secondary-caregiver_d797d527aacd_0000_d797d527aacd",
+            "chk_sec_doc_hr_policy_parental_leave_policy_52a6d686b758_0002_2-eligibility_5a0aebacd82e_0000_5a0aebacd82e",
+            "chk_sec_doc_hr_policy_parental_leave_policy_52a6d686b758_0000_section_2f7ef99d36d1_0000_2f7ef99d36d1",
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0009_how-does-medical-leave-interact-with-parental-leave_32d0564336c3_0000_32d0564336c3"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_hr_02_sabbatical_eligibility",
+          "category": "hr",
+          "chunk_ids": [
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0006_4-notification-requirements_3ebefa05d450_0000_3ebefa05d450",
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0001_1-purpose_c5acdb47b619_0000_c5acdb47b619",
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0002_2-eligibility_2c59fe7fe9f3_0000_2c59fe7fe9f3",
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0007_5-return-to-work_2f1ae32a807c_0000_2f1ae32a807c",
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0008_6-contact_58de32dcec95_0000_58de32dcec95"
+          ],
+          "rank": 3,
+          "label_ranks": [
+            3
+          ]
+        },
+        {
+          "id": "held_hr_03_bereavement_immediate_family",
+          "category": "hr",
+          "chunk_ids": [
+            "chk_sec_doc_hr_policy_bereavment_leave_policy_80ed565d3c51_0003_3-1-immediate-family_2be2c3872536_0000_2be2c3872536",
+            "chk_sec_doc_hr_policy_bereavment_leave_policy_80ed565d3c51_0004_3-2-extended-family-and-close-relations_175e4850afc7_0000_175e4850afc7",
+            "chk_sec_doc_hr_policy_parental_leave_policy_52a6d686b758_0003_3-1-primary-caregiver_01c259203861_0000_01c259203861",
+            "chk_sec_doc_hr_policy_bereavment_leave_policy_80ed565d3c51_0000_section_bb46a4122cac_0000_bb46a4122cac",
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0005_how-much-notice-do-i-need-to-give_b6f1935c2b0b_0000_b6f1935c2b0b"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_hr_04_wellness_stipend_amount",
+          "category": "hr",
+          "chunk_ids": [
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0002_what-s-covered-under-the-wellness-stipend_b048c799d22e_0000_b048c799d22e",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0009_is-the-stipend-taxable_807cd4023527_0000_807cd4023527",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0005_does-the-stipend-roll-over-year-to-year_f02dce898624_0000_f02dce898624",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0003_what-is-not-covered_1fb979ae6c47_0000_1fb979ae6c47",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0004_how-do-i-claim-reimbursement_a6e54c05e886_0000_a6e54c05e886"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_hr_05_medical_leave_paid",
+          "category": "hr",
+          "chunk_ids": [
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0003_is-medical-leave-paid_98fce249d511_0000_98fce249d511",
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0001_who-is-eligible-for-medical-leave_dc04a0e9078f_0000_dc04a0e9078f",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0008_how-does-this-differ-from-medical-leave_e252fbd11599_0000_e252fbd11599",
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0002_how-much-medical-leave-can-i-take_11ad68d18d03_0000_11ad68d18d03",
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0006_what-about-my-health-insurance-during-medical-leave_e3cfa3746076_0000_e3cfa3746076"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_hr_06_parental_vs_medical_tenure",
+          "category": "hr",
+          "chunk_ids": [
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0009_how-does-medical-leave-interact-with-parental-leave_32d0564336c3_0000_32d0564336c3",
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0001_who-is-eligible-for-medical-leave_dc04a0e9078f_0000_dc04a0e9078f",
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0002_2-eligibility_2c59fe7fe9f3_0000_2c59fe7fe9f3",
+            "chk_sec_doc_hr_policy_parental_leave_policy_52a6d686b758_0000_section_2f7ef99d36d1_0000_2f7ef99d36d1",
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0007_will-my-job-be-there-when-i-come-back_61e7be04c967_0000_61e7be04c967"
+          ],
+          "rank": 2,
+          "label_ranks": [
+            null,
+            2
+          ]
+        },
+        {
+          "id": "held_hr_07_wellness_vs_medical_leave",
+          "category": "hr",
+          "chunk_ids": [
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0008_how-does-this-differ-from-medical-leave_e252fbd11599_0000_e252fbd11599",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0000_faq-preamble_334dd7f883c0_0000_334dd7f883c0",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0006_is-the-employee-assistance-programme-part-of-this_38cd8b70a50b_0000_38cd8b70a50b",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0007_are-mental-health-benefits-covered_84b7348a7085_0000_84b7348a7085",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0001_who-is-eligible-for-wellness-benefits_2ad3292d0f48_0000_2ad3292d0f48"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_hr_08_sabbatical_pay",
+          "category": "hr",
+          "chunk_ids": [
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0007_5-return-to-work_2f1ae32a807c_0000_2f1ae32a807c",
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0006_4-notification-requirements_3ebefa05d450_0000_3ebefa05d450",
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0004_3-2-compensation_c6d602c0625f_0000_c6d602c0625f",
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0003_3-1-duration_b11036c75fd3_0000_b11036c75fd3",
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0000_section_04999c2eec3f_0000_04999c2eec3f"
+          ],
+          "rank": 3,
+          "label_ranks": [
+            3
+          ]
+        },
+        {
+          "id": "held_sup_01_sup_1042_cause",
+          "category": "support",
+          "chunk_ids": [
+            "chk_sec_doc_support_ticket_SUP-1042_14470d095e98_0006_description_29f5816e1767_0000_29f5816e1767",
+            "chk_sec_doc_support_ticket_SUP-1042_14470d095e98_0005_title_33ec3fa0738e_0000_33ec3fa0738e",
+            "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0006_description_f7c2babd542f_0000_f7c2babd542f",
+            "chk_sec_doc_support_ticket_SUP-1042_14470d095e98_0007_investigation_ed4c339aace6_0000_ed4c339aace6",
+            "chk_sec_doc_support_ticket_SUP-1203_71a1989f4209_0006_description_ef189f21a6ed_0000_ef189f21a6ed"
+          ],
+          "rank": 4,
+          "label_ranks": [
+            4
+          ]
+        },
+        {
+          "id": "held_sup_02_sup_1156",
+          "category": "support",
+          "chunk_ids": [
+            "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0003_status_a2e48caaf2f0_0000_a2e48caaf2f0",
+            "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0000_ticket-id_6e232a40c9b5_0000_6e232a40c9b5",
+            "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0001_date_7bafecd7759e_0000_7bafecd7759e",
+            "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0002_category_bf2d4f0d90ae_0000_bf2d4f0d90ae",
+            "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0004_priority_11d63a39d93a_0000_11d63a39d93a"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_sup_03_sup_1203",
+          "category": "support",
+          "chunk_ids": [
+            "chk_sec_doc_support_ticket_SUP-1203_71a1989f4209_0006_description_ef189f21a6ed_0000_ef189f21a6ed",
+            "chk_sec_doc_support_ticket_SUP-1203_71a1989f4209_0005_title_d78d0954b40b_0000_d78d0954b40b",
+            "chk_sec_doc_support_ticket_SUP-1203_71a1989f4209_0008_root-cause_595554599f09_0000_595554599f09",
+            "chk_sec_doc_support_ticket_SUP-1203_71a1989f4209_0007_investigation_06a2807cfcd8_0000_06a2807cfcd8",
+            "chk_sec_doc_support_ticket_SUP-1203_71a1989f4209_0009_resolution_6282266f6502_0000_6282266f6502"
+          ],
+          "rank": 3,
+          "label_ranks": [
+            3
+          ]
+        },
+        {
+          "id": "held_sup_04_reset_write_path",
+          "category": "support",
+          "chunk_ids": [
+            "chk_sec_doc_support_ticket_SUP-1203_71a1989f4209_0006_description_ef189f21a6ed_0000_ef189f21a6ed",
+            "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0004_symptom-4-password-reset-flow-appears-broken_95694d0e4c34_0000_95694d0e4c34",
+            "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0000_auth-troubleshooting-runbook_7e923dceae40_0000_7e923dceae40",
+            "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0006_description_f7c2babd542f_0000_f7c2babd542f",
+            "chk_sec_doc_support_ticket_SUP-1042_14470d095e98_0006_description_29f5816e1767_0000_29f5816e1767"
+          ],
+          "rank": 2,
+          "label_ranks": [
+            2
+          ]
+        },
+        {
+          "id": "held_sup_05_session_lost_after_login",
+          "category": "support",
+          "chunk_ids": [
+            "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0003_symptom-3-login-succeeds-but-session-is-immediately-lost_ae37e8b5b438_0000_ae37e8b5b438",
+            "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0006_description_f7c2babd542f_0000_f7c2babd542f",
+            "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0005_symptom-5-token-refresh-fails-but-initial-login-works_d38cd6508b84_0000_d38cd6508b84",
+            "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0001_symptom-1-all-users-see-http-401-on-login_4e846050d508_0000_4e846050d508",
+            "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0004_symptom-4-password-reset-flow-appears-broken_95694d0e4c34_0000_95694d0e4c34"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_sup_06_sup_1042_id_only",
+          "category": "support",
+          "chunk_ids": [
+            "chk_sec_doc_support_ticket_SUP-1042_14470d095e98_0003_status_e581bfd0b077_0000_e581bfd0b077",
+            "chk_sec_doc_support_ticket_SUP-1042_14470d095e98_0000_ticket-id_9a4bad18e8fe_0000_9a4bad18e8fe",
+            "chk_sec_doc_support_ticket_SUP-1042_14470d095e98_0001_date_d2965d778a62_0000_d2965d778a62",
+            "chk_sec_doc_support_ticket_SUP-1042_14470d095e98_0002_category_7cc5c0dc50f3_0000_7cc5c0dc50f3",
+            "chk_sec_doc_support_ticket_SUP-1042_14470d095e98_0004_priority_d19a54a4656b_0000_d19a54a4656b"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_unsup_01_retreat_budget",
+          "category": "unsupported",
+          "chunk_ids": [
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0002_what-s-covered-under-the-wellness-stipend_b048c799d22e_0000_b048c799d22e",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0005_does-the-stipend-roll-over-year-to-year_f02dce898624_0000_f02dce898624",
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0008_6-contact_58de32dcec95_0000_58de32dcec95",
+            "chk_sec_doc_hr_policy_parental_leave_policy_52a6d686b758_0007_6-contact_1868dabb2320_0000_1868dabb2320",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0003_what-is-not-covered_1fb979ae6c47_0000_1fb979ae6c47"
+          ]
+        },
+        {
+          "id": "held_unsup_02_wifi_password",
+          "category": "unsupported",
+          "chunk_ids": [
+            "chk_sec_doc_technical_auth_overview_0d9882072fa0_0001_authentication-vs-authorization_88c137672c2b_0000_88c137672c2b",
+            "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0000_auth-troubleshooting-runbook_7e923dceae40_0000_7e923dceae40",
+            "chk_sec_doc_support_ticket_SUP-1203_71a1989f4209_0006_description_ef189f21a6ed_0000_ef189f21a6ed",
+            "chk_sec_doc_support_ticket_SUP-1203_71a1989f4209_0005_title_d78d0954b40b_0000_d78d0954b40b",
+            "chk_sec_doc_support_ticket_SUP-1042_14470d095e98_0007_investigation_ed4c339aace6_0000_ed4c339aace6"
+          ]
+        },
+        {
+          "id": "held_unsup_03_stock_price",
+          "category": "unsupported",
+          "chunk_ids": [
+            "chk_sec_doc_hr_policy_parental_leave_policy_52a6d686b758_0007_6-contact_1868dabb2320_0000_1868dabb2320",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0002_what-s-covered-under-the-wellness-stipend_b048c799d22e_0000_b048c799d22e",
+            "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0001_date_7bafecd7759e_0000_7bafecd7759e",
+            "chk_sec_doc_support_ticket_SUP-1203_71a1989f4209_0001_date_214ebc1e40c8_0000_214ebc1e40c8",
+            "chk_sec_doc_support_ticket_SUP-1108_a1bb46510493_0001_date_399b6d4a45a6_0000_399b6d4a45a6"
+          ]
+        },
+        {
+          "id": "held_unsup_04_ceo_salary",
+          "category": "unsupported",
+          "chunk_ids": [
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0009_is-the-stipend-taxable_807cd4023527_0000_807cd4023527",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0005_does-the-stipend-roll-over-year-to-year_f02dce898624_0000_f02dce898624",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0003_what-is-not-covered_1fb979ae6c47_0000_1fb979ae6c47",
+            "chk_sec_doc_hr_policy_parental_leave_policy_52a6d686b758_0006_5-return-to-work_1b440f25f9f8_0000_1b440f25f9f8",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0002_what-s-covered-under-the-wellness-stipend_b048c799d22e_0000_b048c799d22e"
+          ]
+        },
+        {
+          "id": "held_unsup_05_parking",
+          "category": "unsupported",
+          "chunk_ids": [
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0005_how-much-notice-do-i-need-to-give_b6f1935c2b0b_0000_b6f1935c2b0b",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0005_does-the-stipend-roll-over-year-to-year_f02dce898624_0000_f02dce898624",
+            "chk_sec_doc_hr_policy_parental_leave_policy_52a6d686b758_0007_6-contact_1868dabb2320_0000_1868dabb2320",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0002_what-s-covered-under-the-wellness-stipend_b048c799d22e_0000_b048c799d22e",
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0008_6-contact_58de32dcec95_0000_58de32dcec95"
+          ]
+        },
+        {
+          "id": "held_unsup_06_401k_match",
+          "category": "unsupported",
+          "chunk_ids": [
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0002_what-s-covered-under-the-wellness-stipend_b048c799d22e_0000_b048c799d22e",
+            "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0005_error-codes_1f8a4940a22a_0000_2a378a5a89bd",
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0004_3-2-compensation_c6d602c0625f_0000_c6d602c0625f",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0009_is-the-stipend-taxable_807cd4023527_0000_807cd4023527",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0005_does-the-stipend-roll-over-year-to-year_f02dce898624_0000_f02dce898624"
+          ]
+        }
+      ]
+    },
+    "hybrid_rrf_rerank": {
+      "summary": {
+        "overall": {
+          "n": 24,
+          "hit_at_1": 18,
+          "hit_at_5": 23,
+          "mrr_at_5": 0.8403,
+          "all_labels_at_5": 23,
+          "median_ms": 51.24
+        },
+        "technical": {
+          "n": 10,
+          "hit_at_1": 8,
+          "hit_at_5": 10,
+          "mrr_at_5": 0.9,
+          "all_labels_at_5": 10,
+          "median_ms": 58.87
+        },
+        "hr": {
+          "n": 8,
+          "hit_at_1": 5,
+          "hit_at_5": 7,
+          "mrr_at_5": 0.7292,
+          "all_labels_at_5": 7,
+          "median_ms": 44.97
+        },
+        "support": {
+          "n": 6,
+          "hit_at_1": 5,
+          "hit_at_5": 6,
+          "mrr_at_5": 0.8889,
+          "all_labels_at_5": 6,
+          "median_ms": 51.99
+        }
+      },
+      "results": [
+        {
+          "id": "held_tech_01_refresh_reuse",
+          "category": "technical",
+          "chunk_ids": [
+            "chk_sec_doc_technical_session_management_00274fea9d66_0002_refresh-flow_1a8269980048_0000_1a8269980048",
+            "chk_sec_doc_technical_session_management_00274fea9d66_0003_session-expiration_faef83dd2a35_0001_9380c43c17e9",
+            "chk_sec_doc_technical_session_management_00274fea9d66_0003_session-expiration_faef83dd2a35_0000_b1d81fc03e36",
+            "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0005_symptom-5-token-refresh-fails-but-initial-login-works_d38cd6508b84_0000_d38cd6508b84",
+            "chk_sec_doc_technical_session_management_00274fea9d66_0004_token-revocation_b8289cac69c3_0000_b8289cac69c3"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_tech_02_concurrent_sessions",
+          "category": "technical",
+          "chunk_ids": [
+            "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0005_symptom-5-token-refresh-fails-but-initial-login-works_d38cd6508b84_0000_d38cd6508b84",
+            "chk_sec_doc_technical_session_management_00274fea9d66_0001_session-model_b6a1b3451f3a_0000_b6a1b3451f3a",
+            "chk_sec_doc_technical_auth_configuration_12f1c049312f_0003_key-rotation_35cb710ee9dd_0000_35cb710ee9dd",
+            "chk_sec_doc_technical_auth_configuration_12f1c049312f_0001_environment-variables_d37b4604f924_0000_7c32bf93fd24",
+            "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0004_get-auth-me_0ff8a41cc8a1_0000_0ff8a41cc8a1"
+          ],
+          "rank": 2,
+          "label_ranks": [
+            2
+          ]
+        },
+        {
+          "id": "held_tech_03_inactivity_vs_ttl",
+          "category": "technical",
+          "chunk_ids": [
+            "chk_sec_doc_technical_session_management_00274fea9d66_0003_session-expiration_faef83dd2a35_0000_b1d81fc03e36",
+            "chk_sec_doc_technical_session_management_00274fea9d66_0003_session-expiration_faef83dd2a35_0001_9380c43c17e9",
+            "chk_sec_doc_technical_auth_configuration_12f1c049312f_0001_environment-variables_d37b4604f924_0000_7c32bf93fd24",
+            "chk_sec_doc_technical_session_management_00274fea9d66_0002_refresh-flow_1a8269980048_0000_1a8269980048",
+            "chk_sec_doc_technical_session_management_00274fea9d66_0004_token-revocation_b8289cac69c3_0000_b8289cac69c3"
+          ],
+          "rank": 2,
+          "label_ranks": [
+            2
+          ]
+        },
+        {
+          "id": "held_tech_04_redis_fail_open",
+          "category": "technical",
+          "chunk_ids": [
+            "chk_sec_doc_technical_session_management_00274fea9d66_0004_token-revocation_b8289cac69c3_0000_b8289cac69c3",
+            "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0007_investigation_7a2e7f6bbffa_0000_7a2e7f6bbffa",
+            "chk_sec_doc_technical_session_management_00274fea9d66_0002_refresh-flow_1a8269980048_0000_1a8269980048",
+            "chk_sec_doc_technical_auth_configuration_12f1c049312f_0001_environment-variables_d37b4604f924_0001_0157062aa397",
+            "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0003_post-auth-logout_f8447a824b85_0000_f8447a824b85"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_tech_05_api_keys_vs_bearer",
+          "category": "technical",
+          "chunk_ids": [
+            "chk_sec_doc_technical_auth_overview_0d9882072fa0_0003_when-to-use-which-method_14ff12b0822b_0000_14ff12b0822b",
+            "chk_sec_doc_technical_auth_overview_0d9882072fa0_0002_supported-authentication-methods_f512876def22_0000_f512876def22",
+            "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0003_post-auth-logout_f8447a824b85_0000_f8447a824b85",
+            "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0002_post-auth-token_42bead2e4f30_0000_42bead2e4f30",
+            "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0001_post-auth-login_24449efd25be_0000_24449efd25be"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_tech_06_oauth_use",
+          "category": "technical",
+          "chunk_ids": [
+            "chk_sec_doc_technical_auth_overview_0d9882072fa0_0002_supported-authentication-methods_f512876def22_0000_f512876def22",
+            "chk_sec_doc_technical_auth_overview_0d9882072fa0_0003_when-to-use-which-method_14ff12b0822b_0000_14ff12b0822b",
+            "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0000_section_31b4c9fa9e1b_0000_31b4c9fa9e1b",
+            "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0003_symptom-3-login-succeeds-but-session-is-immediately-lost_ae37e8b5b438_0000_ae37e8b5b438",
+            "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0004_get-auth-me_0ff8a41cc8a1_0000_0ff8a41cc8a1"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_tech_07_get_auth_me",
+          "category": "technical",
+          "chunk_ids": [
+            "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0004_get-auth-me_0ff8a41cc8a1_0000_0ff8a41cc8a1",
+            "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0000_section_31b4c9fa9e1b_0000_31b4c9fa9e1b",
+            "chk_sec_doc_technical_auth_overview_0d9882072fa0_0001_authentication-vs-authorization_88c137672c2b_0000_88c137672c2b",
+            "chk_sec_doc_technical_auth_overview_0d9882072fa0_0000_section_bec3db635f9b_0000_bec3db635f9b",
+            "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0002_post-auth-token_42bead2e4f30_0000_42bead2e4f30"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_tech_08_signing_key_rotation",
+          "category": "technical",
+          "chunk_ids": [
+            "chk_sec_doc_technical_auth_configuration_12f1c049312f_0003_key-rotation_35cb710ee9dd_0000_35cb710ee9dd",
+            "chk_sec_doc_support_ticket_SUP-1108_a1bb46510493_0008_root-cause_05d9e89f9d97_0000_05d9e89f9d97",
+            "chk_sec_doc_technical_auth_configuration_12f1c049312f_0001_environment-variables_d37b4604f924_0000_7c32bf93fd24",
+            "chk_sec_doc_support_ticket_SUP-1108_a1bb46510493_0007_investigation_ad692aaa5f53_0000_ad692aaa5f53",
+            "chk_sec_doc_support_ticket_SUP-1108_a1bb46510493_0010_prevention_1985e395f4f5_0000_1985e395f4f5"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_tech_09_rate_limit_vs_auth",
+          "category": "technical",
+          "chunk_ids": [
+            "chk_sec_doc_technical_auth_overview_0d9882072fa0_0004_failure-modes_728cf0f89265_0000_728cf0f89265",
+            "chk_sec_doc_support_ticket_SUP-1203_71a1989f4209_0008_root-cause_595554599f09_0000_595554599f09",
+            "chk_sec_doc_technical_auth_configuration_12f1c049312f_0001_environment-variables_d37b4604f924_0001_0157062aa397",
+            "chk_sec_doc_technical_session_management_00274fea9d66_0002_refresh-flow_1a8269980048_0000_1a8269980048",
+            "chk_sec_doc_technical_session_management_00274fea9d66_0003_session-expiration_faef83dd2a35_0000_b1d81fc03e36"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_tech_10_refresh_rotation_and_reuse",
+          "category": "technical",
+          "chunk_ids": [
+            "chk_sec_doc_technical_session_management_00274fea9d66_0002_refresh-flow_1a8269980048_0000_1a8269980048",
+            "chk_sec_doc_technical_session_management_00274fea9d66_0003_session-expiration_faef83dd2a35_0000_b1d81fc03e36",
+            "chk_sec_doc_technical_session_management_00274fea9d66_0003_session-expiration_faef83dd2a35_0001_9380c43c17e9",
+            "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0003_post-auth-logout_f8447a824b85_0000_f8447a824b85",
+            "chk_sec_doc_technical_session_management_00274fea9d66_0004_token-revocation_b8289cac69c3_0000_b8289cac69c3"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "held_hr_01_parental_primary_weeks",
+          "category": "hr",
+          "chunk_ids": [
+            "chk_sec_doc_hr_policy_parental_leave_policy_52a6d686b758_0003_3-1-primary-caregiver_01c259203861_0000_01c259203861",
+            "chk_sec_doc_hr_policy_parental_leave_policy_52a6d686b758_0004_3-2-secondary-caregiver_d797d527aacd_0000_d797d527aacd",
+            "chk_sec_doc_hr_policy_parental_leave_policy_52a6d686b758_0002_2-eligibility_5a0aebacd82e_0000_5a0aebacd82e",
+            "chk_sec_doc_hr_policy_bereavment_leave_policy_80ed565d3c51_0003_3-1-immediate-family_2be2c3872536_0000_2be2c3872536",
+            "chk_sec_doc_hr_policy_parental_leave_policy_52a6d686b758_0006_5-return-to-work_1b440f25f9f8_0000_1b440f25f9f8"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_hr_02_sabbatical_eligibility",
+          "category": "hr",
+          "chunk_ids": [
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0006_4-notification-requirements_3ebefa05d450_0000_3ebefa05d450",
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0003_3-1-duration_b11036c75fd3_0000_b11036c75fd3",
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0002_2-eligibility_2c59fe7fe9f3_0000_2c59fe7fe9f3",
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0005_3-3-frequency_bb6867d38ff5_0000_bb6867d38ff5",
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0004_3-2-compensation_c6d602c0625f_0000_c6d602c0625f"
+          ],
+          "rank": 3,
+          "label_ranks": [
+            3
+          ]
+        },
+        {
+          "id": "held_hr_03_bereavement_immediate_family",
+          "category": "hr",
+          "chunk_ids": [
+            "chk_sec_doc_hr_policy_bereavment_leave_policy_80ed565d3c51_0003_3-1-immediate-family_2be2c3872536_0000_2be2c3872536",
+            "chk_sec_doc_hr_policy_parental_leave_policy_52a6d686b758_0003_3-1-primary-caregiver_01c259203861_0000_01c259203861",
+            "chk_sec_doc_hr_policy_bereavment_leave_policy_80ed565d3c51_0004_3-2-extended-family-and-close-relations_175e4850afc7_0000_175e4850afc7",
+            "chk_sec_doc_hr_policy_parental_leave_policy_52a6d686b758_0004_3-2-secondary-caregiver_d797d527aacd_0000_d797d527aacd",
+            "chk_sec_doc_hr_policy_bereavment_leave_policy_80ed565d3c51_0005_3-3-additional-unpaid-leave_0df79723bb92_0000_0df79723bb92"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_hr_04_wellness_stipend_amount",
+          "category": "hr",
+          "chunk_ids": [
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0002_what-s-covered-under-the-wellness-stipend_b048c799d22e_0000_b048c799d22e",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0009_is-the-stipend-taxable_807cd4023527_0000_807cd4023527",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0005_does-the-stipend-roll-over-year-to-year_f02dce898624_0000_f02dce898624",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0007_are-mental-health-benefits-covered_84b7348a7085_0000_84b7348a7085",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0003_what-is-not-covered_1fb979ae6c47_0000_1fb979ae6c47"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_hr_05_medical_leave_paid",
+          "category": "hr",
+          "chunk_ids": [
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0008_how-does-this-differ-from-medical-leave_e252fbd11599_0000_e252fbd11599",
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0003_is-medical-leave-paid_98fce249d511_0000_98fce249d511",
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0002_how-much-medical-leave-can-i-take_11ad68d18d03_0000_11ad68d18d03",
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0001_who-is-eligible-for-medical-leave_dc04a0e9078f_0000_dc04a0e9078f",
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0007_will-my-job-be-there-when-i-come-back_61e7be04c967_0000_61e7be04c967"
+          ],
+          "rank": 2,
+          "label_ranks": [
+            2
+          ]
+        },
+        {
+          "id": "held_hr_06_parental_vs_medical_tenure",
+          "category": "hr",
+          "chunk_ids": [
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0009_how-does-medical-leave-interact-with-parental-leave_32d0564336c3_0000_32d0564336c3",
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0002_2-eligibility_2c59fe7fe9f3_0000_2c59fe7fe9f3",
+            "chk_sec_doc_hr_policy_parental_leave_policy_52a6d686b758_0006_5-return-to-work_1b440f25f9f8_0000_1b440f25f9f8",
+            "chk_sec_doc_hr_faq_medical_leave_faq_2907ca20a9f8_0007_will-my-job-be-there-when-i-come-back_61e7be04c967_0000_61e7be04c967",
+            "chk_sec_doc_hr_policy_parental_leave_policy_52a6d686b758_0003_3-1-primary-caregiver_01c259203861_0000_01c259203861"
+          ],
+          "rank": null,
+          "label_ranks": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "held_hr_07_wellness_vs_medical_leave",
+          "category": "hr",
+          "chunk_ids": [
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0008_how-does-this-differ-from-medical-leave_e252fbd11599_0000_e252fbd11599",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0000_faq-preamble_334dd7f883c0_0000_334dd7f883c0",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0006_is-the-employee-assistance-programme-part-of-this_38cd8b70a50b_0000_38cd8b70a50b",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0001_who-is-eligible-for-wellness-benefits_2ad3292d0f48_0000_2ad3292d0f48",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0007_are-mental-health-benefits-covered_84b7348a7085_0000_84b7348a7085"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_hr_08_sabbatical_pay",
+          "category": "hr",
+          "chunk_ids": [
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0004_3-2-compensation_c6d602c0625f_0000_c6d602c0625f",
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0007_5-return-to-work_2f1ae32a807c_0000_2f1ae32a807c",
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0001_1-purpose_c5acdb47b619_0000_c5acdb47b619",
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0005_3-3-frequency_bb6867d38ff5_0000_bb6867d38ff5",
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0002_2-eligibility_2c59fe7fe9f3_0000_2c59fe7fe9f3"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_sup_01_sup_1042_cause",
+          "category": "support",
+          "chunk_ids": [
+            "chk_sec_doc_support_ticket_SUP-1042_14470d095e98_0006_description_29f5816e1767_0000_29f5816e1767",
+            "chk_sec_doc_support_ticket_SUP-1042_14470d095e98_0005_title_33ec3fa0738e_0000_33ec3fa0738e",
+            "chk_sec_doc_support_ticket_SUP-1042_14470d095e98_0007_investigation_ed4c339aace6_0000_ed4c339aace6",
+            "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0004_symptom-4-password-reset-flow-appears-broken_95694d0e4c34_0000_95694d0e4c34",
+            "chk_sec_doc_support_ticket_SUP-1203_71a1989f4209_0006_description_ef189f21a6ed_0000_ef189f21a6ed"
+          ],
+          "rank": 3,
+          "label_ranks": [
+            3
+          ]
+        },
+        {
+          "id": "held_sup_02_sup_1156",
+          "category": "support",
+          "chunk_ids": [
+            "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0003_status_a2e48caaf2f0_0000_a2e48caaf2f0",
+            "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0000_ticket-id_6e232a40c9b5_0000_6e232a40c9b5",
+            "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0001_date_7bafecd7759e_0000_7bafecd7759e",
+            "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0002_category_bf2d4f0d90ae_0000_bf2d4f0d90ae",
+            "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0004_priority_11d63a39d93a_0000_11d63a39d93a"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_sup_03_sup_1203",
+          "category": "support",
+          "chunk_ids": [
+            "chk_sec_doc_support_ticket_SUP-1203_71a1989f4209_0008_root-cause_595554599f09_0000_595554599f09",
+            "chk_sec_doc_support_ticket_SUP-1203_71a1989f4209_0006_description_ef189f21a6ed_0000_ef189f21a6ed",
+            "chk_sec_doc_support_ticket_SUP-1203_71a1989f4209_0007_investigation_06a2807cfcd8_0000_06a2807cfcd8",
+            "chk_sec_doc_support_ticket_SUP-1203_71a1989f4209_0009_resolution_6282266f6502_0000_6282266f6502",
+            "chk_sec_doc_support_ticket_SUP-1203_71a1989f4209_0005_title_d78d0954b40b_0000_d78d0954b40b"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_sup_04_reset_write_path",
+          "category": "support",
+          "chunk_ids": [
+            "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0004_symptom-4-password-reset-flow-appears-broken_95694d0e4c34_0000_95694d0e4c34",
+            "chk_sec_doc_support_ticket_SUP-1203_71a1989f4209_0006_description_ef189f21a6ed_0000_ef189f21a6ed",
+            "chk_sec_doc_support_ticket_SUP-1042_14470d095e98_0006_description_29f5816e1767_0000_29f5816e1767",
+            "chk_sec_doc_support_ticket_SUP-1042_14470d095e98_0005_title_33ec3fa0738e_0000_33ec3fa0738e",
+            "chk_sec_doc_support_ticket_SUP-1042_14470d095e98_0007_investigation_ed4c339aace6_0000_ed4c339aace6"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_sup_05_session_lost_after_login",
+          "category": "support",
+          "chunk_ids": [
+            "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0003_symptom-3-login-succeeds-but-session-is-immediately-lost_ae37e8b5b438_0000_ae37e8b5b438",
+            "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0006_description_f7c2babd542f_0000_f7c2babd542f",
+            "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0005_symptom-5-token-refresh-fails-but-initial-login-works_d38cd6508b84_0000_d38cd6508b84",
+            "chk_sec_doc_support_runbook_auth_troubleshooting_runbook_19f7eb0b16e7_0001_symptom-1-all-users-see-http-401-on-login_4e846050d508_0000_4e846050d508",
+            "chk_sec_doc_support_ticket_SUP-1042_14470d095e98_0006_description_29f5816e1767_0000_29f5816e1767"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_sup_06_sup_1042_id_only",
+          "category": "support",
+          "chunk_ids": [
+            "chk_sec_doc_support_ticket_SUP-1042_14470d095e98_0003_status_e581bfd0b077_0000_e581bfd0b077",
+            "chk_sec_doc_support_ticket_SUP-1042_14470d095e98_0000_ticket-id_9a4bad18e8fe_0000_9a4bad18e8fe",
+            "chk_sec_doc_support_ticket_SUP-1042_14470d095e98_0001_date_d2965d778a62_0000_d2965d778a62",
+            "chk_sec_doc_support_ticket_SUP-1042_14470d095e98_0002_category_7cc5c0dc50f3_0000_7cc5c0dc50f3",
+            "chk_sec_doc_support_ticket_SUP-1042_14470d095e98_0004_priority_d19a54a4656b_0000_d19a54a4656b"
+          ],
+          "rank": 1,
+          "label_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "held_unsup_01_retreat_budget",
+          "category": "unsupported",
+          "chunk_ids": [
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0002_what-s-covered-under-the-wellness-stipend_b048c799d22e_0000_b048c799d22e",
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0000_section_04999c2eec3f_0000_04999c2eec3f",
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0004_3-2-compensation_c6d602c0625f_0000_c6d602c0625f",
+            "chk_sec_doc_hr_policy_bereavment_leave_policy_80ed565d3c51_0000_section_bb46a4122cac_0000_bb46a4122cac",
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0005_3-3-frequency_bb6867d38ff5_0000_bb6867d38ff5"
+          ]
+        },
+        {
+          "id": "held_unsup_02_wifi_password",
+          "category": "unsupported",
+          "chunk_ids": [
+            "chk_sec_doc_support_ticket_SUP-1203_71a1989f4209_0005_title_d78d0954b40b_0000_d78d0954b40b",
+            "chk_sec_doc_support_ticket_SUP-1042_14470d095e98_0002_category_7cc5c0dc50f3_0000_7cc5c0dc50f3",
+            "chk_sec_doc_support_ticket_SUP-1108_a1bb46510493_0002_category_182cdbfbcb52_0000_182cdbfbcb52",
+            "chk_sec_doc_support_ticket_SUP-1042_14470d095e98_0007_investigation_ed4c339aace6_0000_ed4c339aace6",
+            "chk_sec_doc_support_ticket_SUP-1042_14470d095e98_0006_description_29f5816e1767_0000_29f5816e1767"
+          ]
+        },
+        {
+          "id": "held_unsup_03_stock_price",
+          "category": "unsupported",
+          "chunk_ids": [
+            "chk_sec_doc_support_ticket_SUP-1108_a1bb46510493_0001_date_399b6d4a45a6_0000_399b6d4a45a6",
+            "chk_sec_doc_support_ticket_SUP-1203_71a1989f4209_0001_date_214ebc1e40c8_0000_214ebc1e40c8",
+            "chk_sec_doc_support_ticket_SUP-1042_14470d095e98_0001_date_d2965d778a62_0000_d2965d778a62",
+            "chk_sec_doc_support_ticket_SUP-1156_fbf99bac340a_0001_date_7bafecd7759e_0000_7bafecd7759e",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0002_what-s-covered-under-the-wellness-stipend_b048c799d22e_0000_b048c799d22e"
+          ]
+        },
+        {
+          "id": "held_unsup_04_ceo_salary",
+          "category": "unsupported",
+          "chunk_ids": [
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0002_what-s-covered-under-the-wellness-stipend_b048c799d22e_0000_b048c799d22e",
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0004_3-2-compensation_c6d602c0625f_0000_c6d602c0625f",
+            "chk_sec_doc_hr_policy_parental_leave_policy_52a6d686b758_0003_3-1-primary-caregiver_01c259203861_0000_01c259203861",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0009_is-the-stipend-taxable_807cd4023527_0000_807cd4023527",
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0007_5-return-to-work_2f1ae32a807c_0000_2f1ae32a807c"
+          ]
+        },
+        {
+          "id": "held_unsup_05_parking",
+          "category": "unsupported",
+          "chunk_ids": [
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0006_4-notification-requirements_3ebefa05d450_0000_3ebefa05d450",
+            "chk_sec_doc_hr_policy_bereavment_leave_policy_80ed565d3c51_0005_3-3-additional-unpaid-leave_0df79723bb92_0000_0df79723bb92",
+            "chk_sec_doc_hr_policy_parental_leave_policy_52a6d686b758_0005_4-notification-requirements_34a790d47ed7_0000_34a790d47ed7",
+            "chk_sec_doc_hr_policy_parental_leave_policy_52a6d686b758_0007_6-contact_1868dabb2320_0000_1868dabb2320",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0002_what-s-covered-under-the-wellness-stipend_b048c799d22e_0000_b048c799d22e"
+          ]
+        },
+        {
+          "id": "held_unsup_06_401k_match",
+          "category": "unsupported",
+          "chunk_ids": [
+            "chk_sec_doc_support_ticket_SUP-1108_a1bb46510493_0006_description_2a3a162ed6fd_0000_2a3a162ed6fd",
+            "chk_sec_doc_hr_policy_sabbatical_policy_f0e6da46188b_0004_3-2-compensation_c6d602c0625f_0000_c6d602c0625f",
+            "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0005_error-codes_1f8a4940a22a_0000_2a378a5a89bd",
+            "chk_sec_doc_technical_auth_api_reference_dc1a3c5ed2f4_0004_get-auth-me_0ff8a41cc8a1_0000_0ff8a41cc8a1",
+            "chk_sec_doc_hr_faq_wellness_benefits_faq_836c88bfb414_0002_what-s-covered-under-the-wellness-stipend_b048c799d22e_0000_b048c799d22e"
+          ]
+        }
+      ]
+    }
+  }
+}
